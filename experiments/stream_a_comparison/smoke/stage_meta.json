@@ -1,0 +1,42 @@
+{
+  "minilm": {
+    "load_time_s": 0.6745743339997716,
+    "parameter_count": 22713216,
+    "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+    "rss_before_load_mb": 240.84375,
+    "rss_after_load_mb": 387.625,
+    "rss_peak_mb": 541.453125,
+    "memory_increase_mb": 300.609375,
+    "runtime_s": 7.663587584000197,
+    "device": "cpu",
+    "scoring_mode": "cosine_similarity_fallback"
+  },
+  "deberta": {
+    "load_time_s": 0.6322312089996558,
+    "parameter_count": 141897219,
+    "revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+    "rss_before_load_mb": 240.71875,
+    "rss_after_load_mb": 1082.109375,
+    "rss_peak_mb": 1155.921875,
+    "memory_increase_mb": 915.203125,
+    "runtime_s": 38.612986416999775,
+    "device": "cpu",
+    "label2id": {
+      "contradiction": 0,
+      "entailment": 1,
+      "neutral": 2
+    },
+    "snapshot": "/Users/yanu/Desktop/FYP/hallt/dual-stream-rag/data/hf_cache/models--cross-encoder--nli-deberta-v3-small/snapshots/fa2804872c3b4bd748f38c0185cc85775361e735"
+  },
+  "qwen": {
+    "load_time_s": 3.5657550000014453,
+    "parameter_count": 494032768,
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "rss_before_load_mb": 241.765625,
+    "rss_after_load_mb": 2199.578125,
+    "rss_peak_mb": 2365.296875,
+    "memory_increase_mb": 2123.53125,
+    "runtime_s": 79.09456095899986,
+    "device": "cpu"
+  }
+}

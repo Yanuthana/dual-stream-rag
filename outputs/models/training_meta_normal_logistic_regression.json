@@ -1,0 +1,124 @@
+{
+  "model_type": "logistic_regression",
+  "condition": "normal",
+  "train_n_examples": 360,
+  "val_n_examples": 120,
+  "train_class_dist": {
+    "0": 173,
+    "1": 187
+  },
+  "val_class_dist": {
+    "0": 45,
+    "1": 75
+  },
+  "feature_names": [
+    "stream_a_score",
+    "new_entity_count",
+    "new_entity_ratio",
+    "doc_overlap_ratio",
+    "new_doc_count",
+    "score_margin",
+    "saturation_flag",
+    "step"
+  ],
+  "best_threshold": 0.35,
+  "best_val_f1_stop": 0.7926829268292683,
+  "train_time_s": 0.099,
+  "threshold_sweep": [
+    {
+      "threshold": 0.05,
+      "f1_stop": 0.7692307692307693,
+      "premature_n": 45
+    },
+    {
+      "threshold": 0.1,
+      "f1_stop": 0.7692307692307693,
+      "premature_n": 45
+    },
+    {
+      "threshold": 0.15,
+      "f1_stop": 0.7692307692307693,
+      "premature_n": 45
+    },
+    {
+      "threshold": 0.2,
+      "f1_stop": 0.774869109947644,
+      "premature_n": 42
+    },
+    {
+      "threshold": 0.25,
+      "f1_stop": 0.7752808988764045,
+      "premature_n": 34
+    },
+    {
+      "threshold": 0.3,
+      "f1_stop": 0.7790697674418605,
+      "premature_n": 30
+    },
+    {
+      "threshold": 0.35,
+      "f1_stop": 0.7926829268292683,
+      "premature_n": 24
+    },
+    {
+      "threshold": 0.4,
+      "f1_stop": 0.7564102564102564,
+      "premature_n": 22
+    },
+    {
+      "threshold": 0.45,
+      "f1_stop": 0.704225352112676,
+      "premature_n": 17
+    },
+    {
+      "threshold": 0.5,
+      "f1_stop": 0.6617647058823529,
+      "premature_n": 16
+    },
+    {
+      "threshold": 0.55,
+      "f1_stop": 0.6614173228346457,
+      "premature_n": 10
+    },
+    {
+      "threshold": 0.6,
+      "f1_stop": 0.6166666666666667,
+      "premature_n": 8
+    },
+    {
+      "threshold": 0.65,
+      "f1_stop": 0.5046728971962616,
+      "premature_n": 5
+    },
+    {
+      "threshold": 0.7,
+      "f1_stop": 0.40816326530612246,
+      "premature_n": 3
+    },
+    {
+      "threshold": 0.75,
+      "f1_stop": 0.23529411764705882,
+      "premature_n": 0
+    },
+    {
+      "threshold": 0.8,
+      "f1_stop": 0.07692307692307693,
+      "premature_n": 0
+    },
+    {
+      "threshold": 0.85,
+      "f1_stop": 0.0,
+      "premature_n": 0
+    },
+    {
+      "threshold": 0.9,
+      "f1_stop": 0.0,
+      "premature_n": 0
+    },
+    {
+      "threshold": 0.95,
+      "f1_stop": 0.0,
+      "premature_n": 0
+    }
+  ]
+}

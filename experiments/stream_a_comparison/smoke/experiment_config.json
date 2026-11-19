@@ -1,0 +1,298 @@
+{
+  "profile": "smoke",
+  "results_are_official": false,
+  "seed": 42,
+  "eval_split": "smoke_test",
+  "val_split": "smoke_val",
+  "n_test_questions": 6,
+  "n_val_questions": 4,
+  "models": {
+    "minilm": "sentence-transformers/all-MiniLM-L6-v2",
+    "deberta": "cross-encoder/nli-deberta-v3-small",
+    "qwen": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "available_models": [
+    "minilm",
+    "deberta_oracle",
+    "deberta_non_oracle",
+    "qwen"
+  ],
+  "recommended_model": "deberta_non_oracle",
+  "recommendation_text": "These figures are from the smoke test and are not the controlled comparison. Deployment recommendation: `deberta_non_oracle`. Oracle-answer-conditioned DeBERTa is excluded because it uses the gold answer. These models predicted SUFFICIENT on fewer than 15% of truly sufficient test states, so their false-sufficient rate is not a useful win: ['minilm', 'qwen']. `deberta_non_oracle` has test false-sufficient rate 0.583, SUFFICIENT F1 0.471, mean latency 613.411 ms, and peak RSS 1155.922 MB. The priority order is false-sufficient rate, then SUFFICIENT F1, then latency. Overall accuracy alone is not the selection rule.",
+  "integration_text": "A later integration can score the accumulated evidence with DeBERTa against hypotheses built from evidence-only candidates, and pass the maximum entailment probability in place of the cosine score. That probability is still not a calibrated sufficiency probability. Leave Stream B's features unchanged. Replace only the scalar that currently comes from MiniLM cosine, then refit the logistic regression and its validation threshold, because the new score is on a different scale. Do not feed gold answers or supporting-fact ids into the controller.",
+  "dataset": {
+    "name": "HotpotQA",
+    "description": "100-question distractor-sample from the HotpotQA development set, seed 42, file hotpot_n100_seed42.gold.json.",
+    "path": "/Users/yanu/Desktop/FYP/hallt/dual-stream-rag/data/hotpot_n100_seed42.gold.json",
+    "sha256": "3fcdb4fbc9487aadf8b5ca5619221e2420e489c63f60b03f02c430689b176da2",
+    "splits_path": "/Users/yanu/Desktop/FYP/hallt/dual-stream-rag/data/splits.json",
+    "splits_sha256": "fa43d7d59140c62d2d16f8b16f9da86d6c9f5e2a4bddc6e6f000fa4cb1ef47cd"
+  },
+  "retrieval": {
+    "condition": "normal",
+    "trajectory_path": "/Users/yanu/Desktop/FYP/hallt/dual-stream-rag/outputs/trajectories/normal/trajectories.jsonl",
+    "trajectory_sha256": "19fef9117083483dd8687b1e9e24e7fc3497b272b2ed64829510746b76e39372",
+    "top_k": 3,
+    "max_loops": 6,
+    "followup_strategy": "entity_augmented",
+    "rerun": false,
+    "description": "Closed-corpus BM25Okapi over each question's own sentence corpus. Top 3 unseen sentences per iteration. spaCy en_core_web_sm entity-augmented follow-up queries."
+  },
+  "question_ids_by_split": {
+    "smoke_test": [
+      "5adcdf455542994ed6169c11",
+      "5a808c215542995d8a8ddf90",
+      "5a87c13f5542996e4f30890c",
+      "5ab6087a554299110f2199be",
+      "5ab6bf6d55429953192ad372",
+      "5ab941c2554299743d22ea88"
+    ],
+    "smoke_val": [
+      "5a8ee3a755429917b4a5be02",
+      "5ae788fa55429952e35ea964",
+      "5ab73b2e5542993667793f9b",
+      "5ae14b5c55429920d52343aa"
+    ]
+  },
+  "class_distribution": {
+    "overall": {
+      "INSUFFICIENT": 35,
+      "SUFFICIENT": 25
+    },
+    "by_split": {
+      "smoke_test": {
+        "INSUFFICIENT": 22,
+        "SUFFICIENT": 14
+      },
+      "smoke_val": {
+        "SUFFICIENT": 11,
+        "INSUFFICIENT": 13
+      }
+    },
+    "n_questions_by_split": {
+      "smoke_test": 6,
+      "smoke_val": 4
+    },
+    "n_examples": 60,
+    "n_truncation_hides_support": 4
+  },
+  "unsupported_oracle_question_ids": [
+    "5adcdf455542994ed6169c11"
+  ],
+  "evidence_char_limit": 2048,
+  "batch_size": 1,
+  "max_candidates": 4,
+  "false_sufficient_rate_cap": 0.25,
+  "high_similarity_score": 0.7,
+  "threshold_selection": "Validation split only. Maximise SUFFICIENT F1 subject to false-sufficient rate <= 0.25. Test labels are not an input to select_threshold.",
+  "thresholds": {
+    "minilm": {
+      "threshold": 0.95,
+      "selection_rule": "maximise validation SUFFICIENT F1 among thresholds with false-sufficient rate <= 0.25",
+      "validation_sufficient_f1": 0.0,
+      "validation_false_sufficient_rate": 0.0
+    },
+    "deberta_oracle": {
+      "threshold": 0.95,
+      "selection_rule": "maximise validation SUFFICIENT F1 among thresholds with false-sufficient rate <= 0.25",
+      "validation_sufficient_f1": 0.16666666666666669,
+      "validation_false_sufficient_rate": 0.0
+    },
+    "deberta_non_oracle": {
+      "threshold": 0.1,
+      "selection_rule": "maximise validation SUFFICIENT F1 among thresholds with false-sufficient rate <= 0.25",
+      "validation_sufficient_f1": 0.4705882352941177,
+      "validation_false_sufficient_rate": 0.15384615384615385
+    },
+    "qwen": {
+      "threshold": null,
+      "selection_rule": "Qwen emits categorical labels. No numeric threshold is fit. UNCERTAIN and invalid outputs are not mapped to SUFFICIENT.",
+      "validation_sufficient_f1": null,
+      "validation_false_sufficient_rate": null
+    }
+  },
+  "stages": {
+    "minilm": {
+      "load_time_s": 0.6745743339997716,
+      "parameter_count": 22713216,
+      "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+      "rss_before_load_mb": 240.84375,
+      "rss_after_load_mb": 387.625,
+      "rss_peak_mb": 541.453125,
+      "memory_increase_mb": 300.609375,
+      "runtime_s": 7.663587584000197,
+      "device": "cpu",
+      "scoring_mode": "cosine_similarity_fallback"
+    },
+    "deberta": {
+      "load_time_s": 0.6322312089996558,
+      "parameter_count": 141897219,
+      "revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+      "rss_before_load_mb": 240.71875,
+      "rss_after_load_mb": 1082.109375,
+      "rss_peak_mb": 1155.921875,
+      "memory_increase_mb": 915.203125,
+      "runtime_s": 38.612986416999775,
+      "device": "cpu",
+      "label2id": {
+        "contradiction": 0,
+        "entailment": 1,
+        "neutral": 2
+      },
+      "snapshot": "/Users/yanu/Desktop/FYP/hallt/dual-stream-rag/data/hf_cache/models--cross-encoder--nli-deberta-v3-small/snapshots/fa2804872c3b4bd748f38c0185cc85775361e735"
+    },
+    "qwen": {
+      "load_time_s": 3.5657550000014453,
+      "parameter_count": 494032768,
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "rss_before_load_mb": 241.765625,
+      "rss_after_load_mb": 2199.578125,
+      "rss_peak_mb": 2365.296875,
+      "memory_increase_mb": 2123.53125,
+      "runtime_s": 79.09456095899986,
+      "device": "cpu"
+    }
+  },
+  "hardware": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "processor": "Apple M1",
+    "machine": "arm64",
+    "python": "3.10.7",
+    "cuda_available": false,
+    "cuda_device": null,
+    "torch": "2.14.1"
+  },
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.1",
+    "sentence-transformers": "6.1.0",
+    "spacy": "3.8.16",
+    "scikit-learn": "1.7.2",
+    "numpy": "2.2.6"
+  },
+  "minilm_production_cache_used": false,
+  "stream_b_used": false,
+  "logistic_regression_used": false,
+  "production_code_modified": false,
+  "error_category_counts": {
+    "deberta_non_oracle|false_insufficient": 2,
+    "deberta_oracle|false_insufficient": 7,
+    "minilm|false_insufficient": 14,
+    "qwen|false_insufficient": 14,
+    "deberta_non_oracle|false_sufficient": 7,
+    "qwen|false_sufficient": 3,
+    "minilm|minilm_high_similarity_incomplete": 22,
+    "deberta_non_oracle|nli_incorrect_entailment": 27,
+    "deberta_oracle|nli_incorrect_entailment": 13,
+    "qwen|qwen_incorrect_or_invalid": 17
+  },
+  "error_samples": [
+    {
+      "question_id": "5ab941c2554299743d22ea88",
+      "retrieval_step": 4,
+      "model": "deberta_non_oracle",
+      "category": "false_insufficient",
+      "question": "What is the pen name of author Carolyn Janice Cherry, who wrote the Fortress Series?",
+      "ground_truth_coverage_label": "SUFFICIENT",
+      "predicted_label": "INSUFFICIENT",
+      "explanation": "The coverage label is SUFFICIENT because every annotated supporting fact is present: [['The Fortress Series', 0], ['C. J. Cherryh', 0]]. deberta_non_oracle predicted INSUFFICIENT."
+    },
+    {
+      "question_id": "5ab6087a554299110f2199be",
+      "retrieval_step": 2,
+      "model": "deberta_oracle",
+      "category": "false_insufficient",
+      "question": "Do both Korematsu v. United States and Chaplinsky v. New Hampshire cases regard the rights of U. S. citizens?",
+      "ground_truth_coverage_label": "SUFFICIENT",
+      "predicted_label": "INSUFFICIENT",
+      "explanation": "The coverage label is SUFFICIENT because every annotated supporting fact is present: [['Korematsu v. United States', 0], ['Chaplinsky v. New Hampshire', 0]]. The shared 2048-character evidence prefix omits at least one supporting sentence that is present in the full accumulated evidence. deberta_oracle predicted INSUFFICIENT."
+    },
+    {
+      "question_id": "5ab6087a554299110f2199be",
+      "retrieval_step": 2,
+      "model": "minilm",
+      "category": "false_insufficient",
+      "question": "Do both Korematsu v. United States and Chaplinsky v. New Hampshire cases regard the rights of U. S. citizens?",
+      "ground_truth_coverage_label": "SUFFICIENT",
+      "predicted_label": "INSUFFICIENT",
+      "explanation": "The coverage label is SUFFICIENT because every annotated supporting fact is present: [['Korematsu v. United States', 0], ['Chaplinsky v. New Hampshire', 0]]. The shared 2048-character evidence prefix omits at least one supporting sentence that is present in the full accumulated evidence. minilm predicted INSUFFICIENT."
+    },
+    {
+      "question_id": "5ab6087a554299110f2199be",
+      "retrieval_step": 2,
+      "model": "qwen",
+      "category": "false_insufficient",
+      "question": "Do both Korematsu v. United States and Chaplinsky v. New Hampshire cases regard the rights of U. S. citizens?",
+      "ground_truth_coverage_label": "SUFFICIENT",
+      "predicted_label": "INSUFFICIENT",
+      "explanation": "The coverage label is SUFFICIENT because every annotated supporting fact is present: [['Korematsu v. United States', 0], ['Chaplinsky v. New Hampshire', 0]]. The shared 2048-character evidence prefix omits at least one supporting sentence that is present in the full accumulated evidence. qwen predicted INSUFFICIENT."
+    },
+    {
+      "question_id": "5a808c215542995d8a8ddf90",
+      "retrieval_step": 3,
+      "model": "deberta_non_oracle",
+      "category": "false_sufficient",
+      "question": "Who's fifth album and debut single are Startin' Fires and Austin respectively?",
+      "ground_truth_coverage_label": "INSUFFICIENT",
+      "predicted_label": "SUFFICIENT",
+      "explanation": "The coverage label is INSUFFICIENT because these annotated supporting facts are absent from the accumulated evidence: [['Blake Shelton', 0]]. deberta_non_oracle predicted SUFFICIENT."
+    },
+    {
+      "question_id": "5a808c215542995d8a8ddf90",
+      "retrieval_step": 0,
+      "model": "qwen",
+      "category": "false_sufficient",
+      "question": "Who's fifth album and debut single are Startin' Fires and Austin respectively?",
+      "ground_truth_coverage_label": "INSUFFICIENT",
+      "predicted_label": "SUFFICIENT",
+      "explanation": "The coverage label is INSUFFICIENT because these annotated supporting facts are absent from the accumulated evidence: [['Blake Shelton', 0], ['Blake Shelton', 1]]. qwen predicted SUFFICIENT."
+    },
+    {
+      "question_id": "5a808c215542995d8a8ddf90",
+      "retrieval_step": 0,
+      "model": "minilm",
+      "category": "minilm_high_similarity_incomplete",
+      "question": "Who's fifth album and debut single are Startin' Fires and Austin respectively?",
+      "ground_truth_coverage_label": "INSUFFICIENT",
+      "predicted_label": "INSUFFICIENT",
+      "explanation": "The coverage label is INSUFFICIENT because these annotated supporting facts are absent from the accumulated evidence: [['Blake Shelton', 0], ['Blake Shelton', 1]]. MiniLM normalised cosine is 0.838, which is topical similarity on evidence that is still missing at least one supporting fact."
+    },
+    {
+      "question_id": "5a808c215542995d8a8ddf90",
+      "retrieval_step": 3,
+      "model": "deberta_non_oracle",
+      "category": "nli_incorrect_entailment",
+      "question": "Who's fifth album and debut single are Startin' Fires and Austin respectively?",
+      "ground_truth_coverage_label": "INSUFFICIENT",
+      "predicted_label": "SUFFICIENT",
+      "explanation": "The coverage label is INSUFFICIENT because these annotated supporting facts are absent from the accumulated evidence: [['Blake Shelton', 0]]. deberta_non_oracle predicted SUFFICIENT. Oracle or candidate hypothesis: February 2009 's fifth album and debut single are Startin ' Fires and Austin respectively. Entailment=0.8150294195983175, contradiction=0.04319238678900192, neutral=0.14177819361268074."
+    },
+    {
+      "question_id": "5ab6087a554299110f2199be",
+      "retrieval_step": 2,
+      "model": "deberta_oracle",
+      "category": "nli_incorrect_entailment",
+      "question": "Do both Korematsu v. United States and Chaplinsky v. New Hampshire cases regard the rights of U. S. citizens?",
+      "ground_truth_coverage_label": "SUFFICIENT",
+      "predicted_label": "INSUFFICIENT",
+      "explanation": "The coverage label is SUFFICIENT because every annotated supporting fact is present: [['Korematsu v. United States', 0], ['Chaplinsky v. New Hampshire', 0]]. The shared 2048-character evidence prefix omits at least one supporting sentence that is present in the full accumulated evidence. deberta_oracle predicted INSUFFICIENT. Oracle or candidate hypothesis: Both Korematsu v. United States and Chaplinsky v. New Hampshire cases do regard the rights of U. S. citizens. Entailment=0.0048071792300802595, contradiction=0.025670679630040594, neutral=0.9695221411398791."
+    },
+    {
+      "question_id": "5a808c215542995d8a8ddf90",
+      "retrieval_step": 0,
+      "model": "qwen",
+      "category": "qwen_incorrect_or_invalid",
+      "question": "Who's fifth album and debut single are Startin' Fires and Austin respectively?",
+      "ground_truth_coverage_label": "INSUFFICIENT",
+      "predicted_label": "SUFFICIENT",
+      "explanation": "The coverage label is INSUFFICIENT because these annotated supporting facts are absent from the accumulated evidence: [['Blake Shelton', 0], ['Blake Shelton', 1]]. qwen predicted SUFFICIENT. Raw output: '{\"label\": \"SUFFICIENT\"}'. UNCERTAIN is kept as its own label and is not counted as SUFFICIENT."
+    }
+  ],
+  "total_runtime_s": 1471.5403139591217,
+  "reproduction_commands": [
+    "python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && python -m spacy download en_core_web_sm",
+    "python experiments/stream_a_comparison/run_comparison.py --profile smoke",
+    "python experiments/stream_a_comparison/run_comparison.py --profile full",
+    "python experiments/stream_a_comparison/tests/test_stream_a_eval.py"
+  ]
+}

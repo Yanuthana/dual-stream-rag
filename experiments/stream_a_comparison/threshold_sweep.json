@@ -1,0 +1,441 @@
+{
+  "minilm": {
+    "threshold": 0.95,
+    "selection_rule": "maximise validation SUFFICIENT F1 among thresholds with false-sufficient rate <= 0.25",
+    "max_false_sufficient_rate": 0.25,
+    "validation_sufficient_f1": 0.0,
+    "validation_false_sufficient_rate": 0.0,
+    "sweep": [
+      {
+        "threshold": 0.05,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.1,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.15,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.2,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.25,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.45,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.55,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.6,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.65,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.7,
+        "sufficient_f1": 0.7692307692307693,
+        "sufficient_recall": 1.0,
+        "macro_f1": 0.38461538461538464,
+        "false_sufficient_rate": 1.0
+      },
+      {
+        "threshold": 0.75,
+        "sufficient_f1": 0.7486631016042781,
+        "sufficient_recall": 0.9333333333333333,
+        "macro_f1": 0.4309353243870447,
+        "false_sufficient_rate": 0.9333333333333333
+      },
+      {
+        "threshold": 0.8,
+        "sufficient_f1": 0.6419753086419753,
+        "sufficient_recall": 0.6933333333333334,
+        "macro_f1": 0.44919278252611583,
+        "false_sufficient_rate": 0.7777777777777778
+      },
+      {
+        "threshold": 0.85,
+        "sufficient_f1": 0.2376237623762376,
+        "sufficient_recall": 0.16,
+        "macro_f1": 0.34183346392193176,
+        "false_sufficient_rate": 0.3111111111111111
+      },
+      {
+        "threshold": 0.9,
+        "sufficient_f1": 0.0,
+        "sufficient_recall": 0.0,
+        "macro_f1": 0.2727272727272727,
+        "false_sufficient_rate": 0.0
+      },
+      {
+        "threshold": 0.95,
+        "sufficient_f1": 0.0,
+        "sufficient_recall": 0.0,
+        "macro_f1": 0.2727272727272727,
+        "false_sufficient_rate": 0.0
+      }
+    ],
+    "n_validation_examples": 120,
+    "positive_label": "SUFFICIENT",
+    "negative_label": "INSUFFICIENT"
+  },
+  "deberta_oracle": {
+    "threshold": 0.95,
+    "selection_rule": "maximise validation SUFFICIENT F1 among thresholds with false-sufficient rate <= 0.25",
+    "max_false_sufficient_rate": 0.25,
+    "validation_sufficient_f1": 0.06818181818181819,
+    "validation_false_sufficient_rate": 0.2222222222222222,
+    "sweep": [
+      {
+        "threshold": 0.05,
+        "sufficient_f1": 0.34146341463414637,
+        "sufficient_recall": 0.28,
+        "macro_f1": 0.32457786116322707,
+        "false_sufficient_rate": 0.6
+      },
+      {
+        "threshold": 0.1,
+        "sufficient_f1": 0.30769230769230765,
+        "sufficient_recall": 0.24,
+        "macro_f1": 0.32457786116322696,
+        "false_sufficient_rate": 0.5333333333333333
+      },
+      {
+        "threshold": 0.15,
+        "sufficient_f1": 0.26785714285714285,
+        "sufficient_recall": 0.2,
+        "macro_f1": 0.3136160714285714,
+        "false_sufficient_rate": 0.4888888888888889
+      },
+      {
+        "threshold": 0.2,
+        "sufficient_f1": 0.25225225225225223,
+        "sufficient_recall": 0.18666666666666668,
+        "macro_f1": 0.304420699769537,
+        "false_sufficient_rate": 0.4888888888888889
+      },
+      {
+        "threshold": 0.25,
+        "sufficient_f1": 0.2363636363636364,
+        "sufficient_recall": 0.17333333333333334,
+        "macro_f1": 0.2951048951048951,
+        "false_sufficient_rate": 0.4888888888888889
+      },
+      {
+        "threshold": 0.3,
+        "sufficient_f1": 0.2385321100917431,
+        "sufficient_recall": 0.17333333333333334,
+        "macro_f1": 0.30247216191610055,
+        "false_sufficient_rate": 0.4666666666666667
+      },
+      {
+        "threshold": 0.35,
+        "sufficient_f1": 0.24299065420560748,
+        "sufficient_recall": 0.17333333333333334,
+        "macro_f1": 0.316984048907315,
+        "false_sufficient_rate": 0.4222222222222222
+      },
+      {
+        "threshold": 0.4,
+        "sufficient_f1": 0.24299065420560748,
+        "sufficient_recall": 0.17333333333333334,
+        "macro_f1": 0.316984048907315,
+        "false_sufficient_rate": 0.4222222222222222
+      },
+      {
+        "threshold": 0.45,
+        "sufficient_f1": 0.24761904761904763,
+        "sufficient_recall": 0.17333333333333334,
+        "macro_f1": 0.3312169312169312,
+        "false_sufficient_rate": 0.37777777777777777
+      },
+      {
+        "threshold": 0.5,
+        "sufficient_f1": 0.24761904761904763,
+        "sufficient_recall": 0.17333333333333334,
+        "macro_f1": 0.3312169312169312,
+        "false_sufficient_rate": 0.37777777777777777
+      },
+      {
+        "threshold": 0.55,
+        "sufficient_f1": 0.23076923076923078,
+        "sufficient_recall": 0.16,
+        "macro_f1": 0.3212669683257919,
+        "false_sufficient_rate": 0.37777777777777777
+      },
+      {
+        "threshold": 0.6,
+        "sufficient_f1": 0.19801980198019803,
+        "sufficient_recall": 0.13333333333333333,
+        "macro_f1": 0.3076429945152789,
+        "false_sufficient_rate": 0.35555555555555557
+      },
+      {
+        "threshold": 0.65,
+        "sufficient_f1": 0.19801980198019803,
+        "sufficient_recall": 0.13333333333333333,
+        "macro_f1": 0.3076429945152789,
+        "false_sufficient_rate": 0.35555555555555557
+      },
+      {
+        "threshold": 0.7,
+        "sufficient_f1": 0.19801980198019803,
+        "sufficient_recall": 0.13333333333333333,
+        "macro_f1": 0.3076429945152789,
+        "false_sufficient_rate": 0.35555555555555557
+      },
+      {
+        "threshold": 0.75,
+        "sufficient_f1": 0.12371134020618556,
+        "sufficient_recall": 0.08,
+        "macro_f1": 0.26465287290029554,
+        "false_sufficient_rate": 0.35555555555555557
+      },
+      {
+        "threshold": 0.8,
+        "sufficient_f1": 0.08421052631578947,
+        "sufficient_recall": 0.05333333333333334,
+        "macro_f1": 0.24210526315789474,
+        "false_sufficient_rate": 0.35555555555555557
+      },
+      {
+        "threshold": 0.85,
+        "sufficient_f1": 0.08421052631578947,
+        "sufficient_recall": 0.05333333333333334,
+        "macro_f1": 0.24210526315789474,
+        "false_sufficient_rate": 0.35555555555555557
+      },
+      {
+        "threshold": 0.9,
+        "sufficient_f1": 0.06521739130434782,
+        "sufficient_recall": 0.04,
+        "macro_f1": 0.24206815511163335,
+        "false_sufficient_rate": 0.3111111111111111
+      },
+      {
+        "threshold": 0.95,
+        "sufficient_f1": 0.06818181818181819,
+        "sufficient_recall": 0.04,
+        "macro_f1": 0.26435406698564595,
+        "false_sufficient_rate": 0.2222222222222222
+      }
+    ],
+    "n_validation_examples": 120,
+    "positive_label": "SUFFICIENT",
+    "negative_label": "INSUFFICIENT"
+  },
+  "deberta_non_oracle": {
+    "threshold": 0.95,
+    "selection_rule": "maximise validation SUFFICIENT F1 among thresholds with false-sufficient rate <= 0.25",
+    "max_false_sufficient_rate": 0.25,
+    "validation_sufficient_f1": 0.09876543209876544,
+    "validation_false_sufficient_rate": 0.17777777777777778,
+    "sweep": [
+      {
+        "threshold": 0.05,
+        "sufficient_f1": 0.41600000000000004,
+        "sufficient_recall": 0.37681159420289856,
+        "macro_f1": 0.35363106796116506,
+        "false_sufficient_rate": 0.6666666666666666
+      },
+      {
+        "threshold": 0.1,
+        "sufficient_f1": 0.33898305084745767,
+        "sufficient_recall": 0.2898550724637681,
+        "macro_f1": 0.3149460708782743,
+        "false_sufficient_rate": 0.6444444444444445
+      },
+      {
+        "threshold": 0.15,
+        "sufficient_f1": 0.32758620689655177,
+        "sufficient_recall": 0.2753623188405797,
+        "macro_f1": 0.31557881773399016,
+        "false_sufficient_rate": 0.6222222222222222
+      },
+      {
+        "threshold": 0.2,
+        "sufficient_f1": 0.2522522522522523,
+        "sufficient_recall": 0.2028985507246377,
+        "macro_f1": 0.2714252714252714,
+        "false_sufficient_rate": 0.6222222222222222
+      },
+      {
+        "threshold": 0.25,
+        "sufficient_f1": 0.2522522522522523,
+        "sufficient_recall": 0.2028985507246377,
+        "macro_f1": 0.2714252714252714,
+        "false_sufficient_rate": 0.6222222222222222
+      },
+      {
+        "threshold": 0.3,
+        "sufficient_f1": 0.2522522522522523,
+        "sufficient_recall": 0.2028985507246377,
+        "macro_f1": 0.2714252714252714,
+        "false_sufficient_rate": 0.6222222222222222
+      },
+      {
+        "threshold": 0.35,
+        "sufficient_f1": 0.2545454545454545,
+        "sufficient_recall": 0.2028985507246377,
+        "macro_f1": 0.2798151001540832,
+        "false_sufficient_rate": 0.6
+      },
+      {
+        "threshold": 0.4,
+        "sufficient_f1": 0.2545454545454545,
+        "sufficient_recall": 0.2028985507246377,
+        "macro_f1": 0.2798151001540832,
+        "false_sufficient_rate": 0.6
+      },
+      {
+        "threshold": 0.45,
+        "sufficient_f1": 0.24074074074074076,
+        "sufficient_recall": 0.18840579710144928,
+        "macro_f1": 0.2787037037037037,
+        "false_sufficient_rate": 0.5777777777777777
+      },
+      {
+        "threshold": 0.5,
+        "sufficient_f1": 0.22641509433962265,
+        "sufficient_recall": 0.17391304347826086,
+        "macro_f1": 0.2771419733993195,
+        "false_sufficient_rate": 0.5555555555555556
+      },
+      {
+        "threshold": 0.55,
+        "sufficient_f1": 0.22641509433962265,
+        "sufficient_recall": 0.17391304347826086,
+        "macro_f1": 0.2771419733993195,
+        "false_sufficient_rate": 0.5555555555555556
+      },
+      {
+        "threshold": 0.6,
+        "sufficient_f1": 0.22641509433962265,
+        "sufficient_recall": 0.17391304347826086,
+        "macro_f1": 0.2771419733993195,
+        "false_sufficient_rate": 0.5555555555555556
+      },
+      {
+        "threshold": 0.65,
+        "sufficient_f1": 0.21359223300970873,
+        "sufficient_recall": 0.15942028985507245,
+        "macro_f1": 0.28279611650485437,
+        "false_sufficient_rate": 0.5111111111111111
+      },
+      {
+        "threshold": 0.7,
+        "sufficient_f1": 0.2156862745098039,
+        "sufficient_recall": 0.15942028985507245,
+        "macro_f1": 0.2903828197945845,
+        "false_sufficient_rate": 0.4888888888888889
+      },
+      {
+        "threshold": 0.75,
+        "sufficient_f1": 0.1616161616161616,
+        "sufficient_recall": 0.11594202898550725,
+        "macro_f1": 0.25910265445149167,
+        "false_sufficient_rate": 0.4888888888888889
+      },
+      {
+        "threshold": 0.8,
+        "sufficient_f1": 0.1473684210526316,
+        "sufficient_recall": 0.10144927536231885,
+        "macro_f1": 0.26917293233082706,
+        "false_sufficient_rate": 0.4222222222222222
+      },
+      {
+        "threshold": 0.85,
+        "sufficient_f1": 0.12903225806451613,
+        "sufficient_recall": 0.08695652173913043,
+        "macro_f1": 0.2645161290322581,
+        "false_sufficient_rate": 0.4
+      },
+      {
+        "threshold": 0.9,
+        "sufficient_f1": 0.11627906976744186,
+        "sufficient_recall": 0.07246376811594203,
+        "macro_f1": 0.29053390108090404,
+        "false_sufficient_rate": 0.26666666666666666
+      },
+      {
+        "threshold": 0.95,
+        "sufficient_f1": 0.09876543209876544,
+        "sufficient_recall": 0.057971014492753624,
+        "macro_f1": 0.30108339632149156,
+        "false_sufficient_rate": 0.17777777777777778
+      }
+    ],
+    "n_validation_examples": 114,
+    "positive_label": "SUFFICIENT",
+    "negative_label": "INSUFFICIENT"
+  },
+  "qwen": {
+    "threshold": null,
+    "selection_rule": "Qwen emits categorical labels. No numeric threshold is fit. UNCERTAIN and invalid outputs are not mapped to SUFFICIENT."
+  }
+}

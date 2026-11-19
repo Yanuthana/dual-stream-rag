@@ -1,0 +1,35 @@
+# Dual-Stream RAG PoC — Dependencies
+# Tested with Python 3.10, CPU only (M1 Mac / Google Colab free tier).
+# Install with: pip install -r requirements.txt
+
+# Retrieval
+rank-bm25>=0.2.2
+
+# NLP
+spacy>=3.7
+# After installing spacy, run: python -m spacy download en_core_web_sm
+
+# Semantic verification (Stream A)
+# cross-encoder/nli-deberta-v3-small is ~184 MB — CPU-compatible
+sentence-transformers>=2.2.0
+
+# Machine learning
+scikit-learn>=1.4
+numpy>=1.24
+pandas>=2.0
+
+# Plotting
+matplotlib>=3.8
+
+# Config
+pyyaml>=6.0
+
+# Progress bars
+tqdm>=4.66
+
+# HotpotQA loading (optional — not needed if gold JSON already present)
+datasets>=2.0
+
+# Note: PyTorch is NOT listed here intentionally. sentence-transformers will
+# pull in a CPU build of torch automatically. Do not install a CUDA build on
+# an M1 Mac or in a CPU-only Colab session.

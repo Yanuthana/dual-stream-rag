@@ -1,0 +1,76 @@
+{
+  "warning": "gold_answer is stored so the oracle-answer-conditioned NLI experiment can build a hypothesis. MiniLM and Qwen do not read it. Non-oracle NLI does not read it.",
+  "profile": "smoke",
+  "results_are_official": false,
+  "seed": 42,
+  "eval_split": "smoke_test",
+  "val_split": "smoke_val",
+  "smoke_override": {
+    "5ab6bf6d55429953192ad372": "smoke_test",
+    "5ae788fa55429952e35ea964": "smoke_val",
+    "5ab73b2e5542993667793f9b": "smoke_val",
+    "5adcdf455542994ed6169c11": "smoke_test",
+    "5a8ee3a755429917b4a5be02": "smoke_val",
+    "5a87c13f5542996e4f30890c": "smoke_test",
+    "5ab941c2554299743d22ea88": "smoke_test",
+    "5ae14b5c55429920d52343aa": "smoke_val",
+    "5ab6087a554299110f2199be": "smoke_test",
+    "5a808c215542995d8a8ddf90": "smoke_test"
+  },
+  "class_distribution": {
+    "overall": {
+      "INSUFFICIENT": 35,
+      "SUFFICIENT": 25
+    },
+    "by_split": {
+      "smoke_test": {
+        "INSUFFICIENT": 22,
+        "SUFFICIENT": 14
+      },
+      "smoke_val": {
+        "SUFFICIENT": 11,
+        "INSUFFICIENT": 13
+      }
+    },
+    "n_questions_by_split": {
+      "smoke_test": 6,
+      "smoke_val": 4
+    },
+    "n_examples": 60,
+    "n_truncation_hides_support": 4
+  },
+  "question_ids_by_split": {
+    "smoke_test": [
+      "5adcdf455542994ed6169c11",
+      "5a808c215542995d8a8ddf90",
+      "5a87c13f5542996e4f30890c",
+      "5ab6087a554299110f2199be",
+      "5ab6bf6d55429953192ad372",
+      "5ab941c2554299743d22ea88"
+    ],
+    "smoke_val": [
+      "5a8ee3a755429917b4a5be02",
+      "5ae788fa55429952e35ea964",
+      "5ab73b2e5542993667793f9b",
+      "5ae14b5c55429920d52343aa"
+    ]
+  },
+  "dataset": {
+    "name": "HotpotQA",
+    "description": "100-question distractor-sample from the HotpotQA development set, seed 42, file hotpot_n100_seed42.gold.json.",
+    "path": "/Users/yanu/Desktop/FYP/hallt/dual-stream-rag/data/hotpot_n100_seed42.gold.json",
+    "sha256": "3fcdb4fbc9487aadf8b5ca5619221e2420e489c63f60b03f02c430689b176da2",
+    "splits_path": "/Users/yanu/Desktop/FYP/hallt/dual-stream-rag/data/splits.json",
+    "splits_sha256": "fa43d7d59140c62d2d16f8b16f9da86d6c9f5e2a4bddc6e6f000fa4cb1ef47cd"
+  },
+  "retrieval": {
+    "condition": "normal",
+    "trajectory_path": "/Users/yanu/Desktop/FYP/hallt/dual-stream-rag/outputs/trajectories/normal/trajectories.jsonl",
+    "trajectory_sha256": "19fef9117083483dd8687b1e9e24e7fc3497b272b2ed64829510746b76e39372",
+    "top_k": 3,
+    "max_loops": 6,
+    "followup_strategy": "entity_augmented",
+    "rerun": false,
+    "description": "Closed-corpus BM25Okapi over each question's own sentence corpus. Top 3 unseen sentences per iteration. spaCy en_core_web_sm entity-augmented follow-up queries."
+  }
+}

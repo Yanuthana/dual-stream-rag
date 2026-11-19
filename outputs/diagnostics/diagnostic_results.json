@@ -1,0 +1,3566 @@
+{
+  "audit": {
+    "splits": {
+      "sizes": {
+        "train": 60,
+        "val": 20,
+        "test": 20
+      },
+      "overlaps": {
+        "train_val": [],
+        "train_test": [],
+        "val_test": []
+      },
+      "overlap_counts": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "union_size": 100,
+      "conditions_have_identical_question_ids": true,
+      "questions_per_condition": {
+        "normal": 100,
+        "distractor": 100,
+        "ranking_degraded": 100
+      },
+      "test_ids_missing_from_normal": []
+    },
+    "labels_normal": {
+      "n_steps": 600,
+      "trajectories_shorter_than_6": [],
+      "coverage_decreased_or_sufficiency_lost": 0,
+      "non_monotonic_examples": [],
+      "supporting_fact_checks": 1398,
+      "substring_match_without_annotated_doc_id": {
+        "n": 0,
+        "examples": []
+      },
+      "annotated_doc_id_present_but_text_not_found": {
+        "n": 0,
+        "examples": []
+      },
+      "steps_with_evidence_over_2048_chars": 158,
+      "fraction_steps_truncated_for_stream_a": 0.2633
+    },
+    "cache": {
+      "per_condition": {
+        "normal": {
+          "cache_path": "outputs/verifier_cache/normal/stream_a_cache.json",
+          "cache_entries": 600,
+          "enriched_steps": 600,
+          "cache_key_missing_for_enriched_step": 0,
+          "cache_score_disagrees_with_enriched": 0,
+          "score_distribution": {
+            "n": 600,
+            "mean": 0.8083,
+            "median": 0.8161,
+            "std": 0.0594,
+            "min": 0.5545,
+            "p25": 0.7752,
+            "p75": 0.8509,
+            "max": 0.945
+          },
+          "unique_scores_rounded_3dp": 166,
+          "cache_key_includes_evidence_hash": false,
+          "cache_key_format": "{question_id}|||{step}"
+        },
+        "distractor": {
+          "cache_path": "outputs/verifier_cache/distractor/stream_a_cache.json",
+          "cache_entries": 600,
+          "enriched_steps": 600,
+          "cache_key_missing_for_enriched_step": 0,
+          "cache_score_disagrees_with_enriched": 0,
+          "score_distribution": {
+            "n": 600,
+            "mean": 0.8012,
+            "median": 0.8134,
+            "std": 0.0645,
+            "min": 0.5559,
+            "p25": 0.7701,
+            "p75": 0.8471,
+            "max": 0.945
+          },
+          "unique_scores_rounded_3dp": 170,
+          "cache_key_includes_evidence_hash": false,
+          "cache_key_format": "{question_id}|||{step}"
+        },
+        "ranking_degraded": {
+          "cache_path": "outputs/verifier_cache/ranking_degraded/stream_a_cache.json",
+          "cache_entries": 600,
+          "enriched_steps": 600,
+          "cache_key_missing_for_enriched_step": 0,
+          "cache_score_disagrees_with_enriched": 0,
+          "score_distribution": {
+            "n": 600,
+            "mean": 0.8083,
+            "median": 0.8162,
+            "std": 0.0577,
+            "min": 0.549,
+            "p25": 0.7752,
+            "p75": 0.8494,
+            "max": 0.945
+          },
+          "unique_scores_rounded_3dp": 169,
+          "cache_key_includes_evidence_hash": false,
+          "cache_key_format": "{question_id}|||{step}"
+        }
+      },
+      "cross_condition": {
+        "normal_vs_distractor": {
+          "paired_steps": 600,
+          "same_evidence_same_score": 44,
+          "same_evidence_different_score": 0,
+          "different_evidence_same_score": 15,
+          "different_evidence_different_score": 541
+        },
+        "normal_vs_ranking_degraded": {
+          "paired_steps": 600,
+          "same_evidence_same_score": 271,
+          "same_evidence_different_score": 0,
+          "different_evidence_same_score": 62,
+          "different_evidence_different_score": 267
+        }
+      },
+      "stale_root_cache": {
+        "exists": false
+      }
+    },
+    "published_dual_stream_threshold": 0.35,
+    "semantic_only_threshold_from_normal_validation": 0.05
+  },
+  "stream_a_normal": {
+    "train": {
+      "n_steps": 360,
+      "n_sufficient": 187,
+      "n_insufficient": 173,
+      "sufficient": {
+        "n": 187,
+        "mean": 0.8071,
+        "median": 0.8112,
+        "std": 0.0548,
+        "min": 0.5545,
+        "p25": 0.7752,
+        "p75": 0.8436,
+        "max": 0.904
+      },
+      "insufficient": {
+        "n": 173,
+        "mean": 0.7996,
+        "median": 0.8055,
+        "std": 0.0601,
+        "min": 0.5545,
+        "p25": 0.7682,
+        "p75": 0.8452,
+        "max": 0.9104
+      },
+      "mean_gap_sufficient_minus_insufficient": 0.0075,
+      "roc_auc": 0.5303,
+      "average_precision": 0.543,
+      "positive_class_prevalence": 0.5194,
+      "confusion_at_threshold": {
+        "threshold": 0.05,
+        "labels": "rows [true CONTINUE, true STOP], cols [pred CONTINUE, pred STOP]",
+        "matrix": [
+          [
+            0,
+            173
+          ],
+          [
+            0,
+            187
+          ]
+        ],
+        "predicted_stop_n": 360,
+        "predicted_stop_rate": 1.0
+      },
+      "score_by_step": [
+        {
+          "step": 0,
+          "n": 60,
+          "sufficient_n": 10,
+          "score_all": {
+            "n": 60,
+            "mean": 0.8173,
+            "median": 0.8325,
+            "std": 0.0573,
+            "min": 0.5843,
+            "p25": 0.7935,
+            "p75": 0.8506,
+            "max": 0.9037
+          },
+          "score_insufficient": {
+            "n": 50,
+            "mean": 0.8111,
+            "median": 0.8206,
+            "std": 0.0591,
+            "min": 0.5843,
+            "p25": 0.7776,
+            "p75": 0.8476,
+            "max": 0.9035
+          },
+          "score_sufficient": {
+            "n": 10,
+            "mean": 0.8486,
+            "median": 0.8521,
+            "std": 0.0325,
+            "min": 0.7802,
+            "p25": 0.8299,
+            "p75": 0.8684,
+            "max": 0.9037
+          }
+        },
+        {
+          "step": 1,
+          "n": 60,
+          "sufficient_n": 23,
+          "score_all": {
+            "n": 60,
+            "mean": 0.8093,
+            "median": 0.8147,
+            "std": 0.0556,
+            "min": 0.5674,
+            "p25": 0.7802,
+            "p75": 0.8452,
+            "max": 0.9104
+          },
+          "score_insufficient": {
+            "n": 37,
+            "mean": 0.8022,
+            "median": 0.812,
+            "std": 0.0581,
+            "min": 0.5674,
+            "p25": 0.7761,
+            "p75": 0.8392,
+            "max": 0.9104
+          },
+          "score_sufficient": {
+            "n": 23,
+            "mean": 0.8209,
+            "median": 0.8282,
+            "std": 0.0493,
+            "min": 0.7094,
+            "p25": 0.7893,
+            "p75": 0.8457,
+            "max": 0.904
+          }
+        },
+        {
+          "step": 2,
+          "n": 60,
+          "sufficient_n": 33,
+          "score_all": {
+            "n": 60,
+            "mean": 0.8013,
+            "median": 0.8047,
+            "std": 0.0557,
+            "min": 0.5545,
+            "p25": 0.7727,
+            "p75": 0.8429,
+            "max": 0.8998
+          },
+          "score_insufficient": {
+            "n": 27,
+            "mean": 0.7896,
+            "median": 0.7899,
+            "std": 0.0653,
+            "min": 0.5545,
+            "p25": 0.7733,
+            "p75": 0.8259,
+            "max": 0.8998
+          },
+          "score_sufficient": {
+            "n": 33,
+            "mean": 0.8109,
+            "median": 0.8161,
+            "std": 0.0442,
+            "min": 0.7029,
+            "p25": 0.7728,
+            "p75": 0.8436,
+            "max": 0.891
+          }
+        },
+        {
+          "step": 3,
+          "n": 60,
+          "sufficient_n": 37,
+          "score_all": {
+            "n": 60,
+            "mean": 0.7979,
+            "median": 0.8033,
+            "std": 0.058,
+            "min": 0.5545,
+            "p25": 0.769,
+            "p75": 0.8436,
+            "max": 0.8998
+          },
+          "score_insufficient": {
+            "n": 23,
+            "mean": 0.7913,
+            "median": 0.7899,
+            "std": 0.0555,
+            "min": 0.6966,
+            "p25": 0.7538,
+            "p75": 0.8361,
+            "max": 0.8998
+          },
+          "score_sufficient": {
+            "n": 37,
+            "mean": 0.802,
+            "median": 0.8095,
+            "std": 0.0591,
+            "min": 0.5545,
+            "p25": 0.7728,
+            "p75": 0.8436,
+            "max": 0.891
+          }
+        },
+        {
+          "step": 4,
+          "n": 60,
+          "sufficient_n": 41,
+          "score_all": {
+            "n": 60,
+            "mean": 0.7975,
+            "median": 0.8033,
+            "std": 0.0578,
+            "min": 0.5545,
+            "p25": 0.769,
+            "p75": 0.8312,
+            "max": 0.8998
+          },
+          "score_insufficient": {
+            "n": 19,
+            "mean": 0.79,
+            "median": 0.7806,
+            "std": 0.0602,
+            "min": 0.6966,
+            "p25": 0.7409,
+            "p75": 0.8362,
+            "max": 0.8998
+          },
+          "score_sufficient": {
+            "n": 41,
+            "mean": 0.801,
+            "median": 0.8055,
+            "std": 0.0563,
+            "min": 0.5545,
+            "p25": 0.7752,
+            "p75": 0.826,
+            "max": 0.891
+          }
+        },
+        {
+          "step": 5,
+          "n": 60,
+          "sufficient_n": 43,
+          "score_all": {
+            "n": 60,
+            "mean": 0.7975,
+            "median": 0.8033,
+            "std": 0.0578,
+            "min": 0.5545,
+            "p25": 0.769,
+            "p75": 0.8312,
+            "max": 0.8998
+          },
+          "score_insufficient": {
+            "n": 17,
+            "mean": 0.7979,
+            "median": 0.7901,
+            "std": 0.0583,
+            "min": 0.6966,
+            "p25": 0.7637,
+            "p75": 0.8453,
+            "max": 0.8998
+          },
+          "score_sufficient": {
+            "n": 43,
+            "mean": 0.7974,
+            "median": 0.8039,
+            "std": 0.0576,
+            "min": 0.5545,
+            "p25": 0.7718,
+            "p75": 0.8252,
+            "max": 0.891
+          }
+        }
+      ],
+      "empirical_sufficiency_by_score_bin": [
+        {
+          "bin": "[0.5, 0.6)",
+          "n": 6,
+          "empirical_sufficiency_rate": 0.5,
+          "mean_score": 0.5616
+        },
+        {
+          "bin": "[0.6, 0.7)",
+          "n": 6,
+          "empirical_sufficiency_rate": 0.0,
+          "mean_score": 0.693
+        },
+        {
+          "bin": "[0.7, 0.8)",
+          "n": 135,
+          "empirical_sufficiency_rate": 0.4815,
+          "mean_score": 0.7621
+        },
+        {
+          "bin": "[0.8, 0.9)",
+          "n": 208,
+          "empirical_sufficiency_rate": 0.5577,
+          "mean_score": 0.8381
+        },
+        {
+          "bin": "[0.9, 1.0)",
+          "n": 5,
+          "empirical_sufficiency_rate": 0.6,
+          "mean_score": 0.9045
+        }
+      ],
+      "if_misread_as_probability": {
+        "warning": "Cosine scores are not probabilities. These numbers show the error of that reading.",
+        "brier_score": 0.3299,
+        "expected_calibration_error_10bin": 0.284,
+        "reliability_bins": [
+          {
+            "bin": "[0.5, 0.6]",
+            "n": 6,
+            "mean_score": 0.5616,
+            "empirical_positive_rate": 0.5,
+            "gap": -0.0616
+          },
+          {
+            "bin": "[0.6, 0.7]",
+            "n": 6,
+            "mean_score": 0.693,
+            "empirical_positive_rate": 0.0,
+            "gap": -0.693
+          },
+          {
+            "bin": "[0.7, 0.8]",
+            "n": 135,
+            "mean_score": 0.7621,
+            "empirical_positive_rate": 0.4815,
+            "gap": -0.2806
+          },
+          {
+            "bin": "[0.8, 0.9]",
+            "n": 208,
+            "mean_score": 0.8381,
+            "empirical_positive_rate": 0.5577,
+            "gap": -0.2804
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "n": 5,
+            "mean_score": 0.9045,
+            "empirical_positive_rate": 0.6,
+            "gap": -0.3045
+          }
+        ]
+      }
+    },
+    "val": {
+      "n_steps": 120,
+      "n_sufficient": 75,
+      "n_insufficient": 45,
+      "sufficient": {
+        "n": 75,
+        "mean": 0.815,
+        "median": 0.8271,
+        "std": 0.0388,
+        "min": 0.7363,
+        "p25": 0.7827,
+        "p75": 0.8426,
+        "max": 0.8858
+      },
+      "insufficient": {
+        "n": 45,
+        "mean": 0.8222,
+        "median": 0.8229,
+        "std": 0.04,
+        "min": 0.7279,
+        "p25": 0.8089,
+        "p75": 0.8563,
+        "max": 0.8962
+      },
+      "mean_gap_sufficient_minus_insufficient": -0.0073,
+      "roc_auc": 0.4347,
+      "average_precision": 0.6008,
+      "positive_class_prevalence": 0.625,
+      "confusion_at_threshold": {
+        "threshold": 0.05,
+        "labels": "rows [true CONTINUE, true STOP], cols [pred CONTINUE, pred STOP]",
+        "matrix": [
+          [
+            0,
+            45
+          ],
+          [
+            0,
+            75
+          ]
+        ],
+        "predicted_stop_n": 120,
+        "predicted_stop_rate": 1.0
+      },
+      "score_by_step": [
+        {
+          "step": 0,
+          "n": 20,
+          "sufficient_n": 6,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8314,
+            "median": 0.8324,
+            "std": 0.0346,
+            "min": 0.759,
+            "p25": 0.8131,
+            "p75": 0.8579,
+            "max": 0.8962
+          },
+          "score_insufficient": {
+            "n": 14,
+            "mean": 0.8397,
+            "median": 0.8402,
+            "std": 0.0334,
+            "min": 0.759,
+            "p25": 0.8187,
+            "p75": 0.8636,
+            "max": 0.8962
+          },
+          "score_sufficient": {
+            "n": 6,
+            "mean": 0.8122,
+            "median": 0.8114,
+            "std": 0.0294,
+            "min": 0.7768,
+            "p25": 0.7857,
+            "p75": 0.833,
+            "max": 0.8562
+          }
+        },
+        {
+          "step": 1,
+          "n": 20,
+          "sufficient_n": 10,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8196,
+            "median": 0.8293,
+            "std": 0.0383,
+            "min": 0.7279,
+            "p25": 0.8066,
+            "p75": 0.8359,
+            "max": 0.8797
+          },
+          "score_insufficient": {
+            "n": 10,
+            "mean": 0.8129,
+            "median": 0.826,
+            "std": 0.0406,
+            "min": 0.7279,
+            "p25": 0.8014,
+            "p75": 0.8324,
+            "max": 0.8786
+          },
+          "score_sufficient": {
+            "n": 10,
+            "mean": 0.8263,
+            "median": 0.8329,
+            "std": 0.0347,
+            "min": 0.762,
+            "p25": 0.8105,
+            "p75": 0.8531,
+            "max": 0.8797
+          }
+        },
+        {
+          "step": 2,
+          "n": 20,
+          "sufficient_n": 13,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8167,
+            "median": 0.8261,
+            "std": 0.0387,
+            "min": 0.7404,
+            "p25": 0.7817,
+            "p75": 0.8434,
+            "max": 0.8858
+          },
+          "score_insufficient": {
+            "n": 7,
+            "mean": 0.8048,
+            "median": 0.8183,
+            "std": 0.041,
+            "min": 0.7404,
+            "p25": 0.7735,
+            "p75": 0.8318,
+            "max": 0.8641
+          },
+          "score_sufficient": {
+            "n": 13,
+            "mean": 0.8232,
+            "median": 0.8296,
+            "std": 0.0359,
+            "min": 0.7598,
+            "p25": 0.8049,
+            "p75": 0.8432,
+            "max": 0.8858
+          }
+        },
+        {
+          "step": 3,
+          "n": 20,
+          "sufficient_n": 14,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8128,
+            "median": 0.8186,
+            "std": 0.0403,
+            "min": 0.7363,
+            "p25": 0.7817,
+            "p75": 0.8439,
+            "max": 0.8858
+          },
+          "score_insufficient": {
+            "n": 6,
+            "mean": 0.8076,
+            "median": 0.8141,
+            "std": 0.0434,
+            "min": 0.7404,
+            "p25": 0.7754,
+            "p75": 0.8471,
+            "max": 0.8566
+          },
+          "score_sufficient": {
+            "n": 14,
+            "mean": 0.815,
+            "median": 0.8226,
+            "std": 0.0387,
+            "min": 0.7363,
+            "p25": 0.7874,
+            "p75": 0.8425,
+            "max": 0.8858
+          }
+        },
+        {
+          "step": 4,
+          "n": 20,
+          "sufficient_n": 15,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8128,
+            "median": 0.8186,
+            "std": 0.0403,
+            "min": 0.7363,
+            "p25": 0.7817,
+            "p75": 0.8439,
+            "max": 0.8858
+          },
+          "score_insufficient": {
+            "n": 5,
+            "mean": 0.821,
+            "median": 0.8192,
+            "std": 0.0343,
+            "min": 0.7642,
+            "p25": 0.8089,
+            "p75": 0.8563,
+            "max": 0.8566
+          },
+          "score_sufficient": {
+            "n": 15,
+            "mean": 0.81,
+            "median": 0.8181,
+            "std": 0.0418,
+            "min": 0.7363,
+            "p25": 0.7807,
+            "p75": 0.8425,
+            "max": 0.8858
+          }
+        },
+        {
+          "step": 5,
+          "n": 20,
+          "sufficient_n": 17,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8128,
+            "median": 0.8186,
+            "std": 0.0403,
+            "min": 0.7363,
+            "p25": 0.7817,
+            "p75": 0.8439,
+            "max": 0.8858
+          },
+          "score_insufficient": {
+            "n": 3,
+            "mean": 0.844,
+            "median": 0.8563,
+            "std": 0.0176,
+            "min": 0.8192,
+            "p25": 0.8378,
+            "p75": 0.8564,
+            "max": 0.8566
+          },
+          "score_sufficient": {
+            "n": 17,
+            "mean": 0.8073,
+            "median": 0.8089,
+            "std": 0.0407,
+            "min": 0.7363,
+            "p25": 0.7787,
+            "p75": 0.8425,
+            "max": 0.8858
+          }
+        }
+      ],
+      "empirical_sufficiency_by_score_bin": [
+        {
+          "bin": "[0.7, 0.8)",
+          "n": 33,
+          "empirical_sufficiency_rate": 0.697,
+          "mean_score": 0.7641
+        },
+        {
+          "bin": "[0.8, 0.9)",
+          "n": 87,
+          "empirical_sufficiency_rate": 0.5977,
+          "mean_score": 0.838
+        }
+      ],
+      "if_misread_as_probability": {
+        "warning": "Cosine scores are not probabilities. These numbers show the error of that reading.",
+        "brier_score": 0.2765,
+        "expected_calibration_error_10bin": 0.1927,
+        "reliability_bins": [
+          {
+            "bin": "[0.7, 0.8]",
+            "n": 33,
+            "mean_score": 0.7641,
+            "empirical_positive_rate": 0.697,
+            "gap": -0.0671
+          },
+          {
+            "bin": "[0.8, 0.9]",
+            "n": 87,
+            "mean_score": 0.838,
+            "empirical_positive_rate": 0.5977,
+            "gap": -0.2403
+          }
+        ]
+      }
+    },
+    "test": {
+      "n_steps": 120,
+      "n_sufficient": 66,
+      "n_insufficient": 54,
+      "sufficient": {
+        "n": 66,
+        "mean": 0.8169,
+        "median": 0.8284,
+        "std": 0.0713,
+        "min": 0.5826,
+        "p25": 0.8019,
+        "p75": 0.8659,
+        "max": 0.945
+      },
+      "insufficient": {
+        "n": 54,
+        "mean": 0.8088,
+        "median": 0.8422,
+        "std": 0.0841,
+        "min": 0.5614,
+        "p25": 0.7718,
+        "p75": 0.8601,
+        "max": 0.9266
+      },
+      "mean_gap_sufficient_minus_insufficient": 0.0081,
+      "roc_auc": 0.5153,
+      "average_precision": 0.5634,
+      "positive_class_prevalence": 0.55,
+      "confusion_at_threshold": {
+        "threshold": 0.05,
+        "labels": "rows [true CONTINUE, true STOP], cols [pred CONTINUE, pred STOP]",
+        "matrix": [
+          [
+            0,
+            54
+          ],
+          [
+            0,
+            66
+          ]
+        ],
+        "predicted_stop_n": 120,
+        "predicted_stop_rate": 1.0
+      },
+      "score_by_step": [
+        {
+          "step": 0,
+          "n": 20,
+          "sufficient_n": 3,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8128,
+            "median": 0.8135,
+            "std": 0.0963,
+            "min": 0.5614,
+            "p25": 0.7723,
+            "p75": 0.9079,
+            "max": 0.945
+          },
+          "score_insufficient": {
+            "n": 17,
+            "mean": 0.8002,
+            "median": 0.7821,
+            "std": 0.0959,
+            "min": 0.5614,
+            "p25": 0.7656,
+            "p75": 0.8703,
+            "max": 0.9195
+          },
+          "score_sufficient": {
+            "n": 3,
+            "mean": 0.8838,
+            "median": 0.9076,
+            "std": 0.062,
+            "min": 0.7988,
+            "p25": 0.8532,
+            "p75": 0.9263,
+            "max": 0.945
+          }
+        },
+        {
+          "step": 1,
+          "n": 20,
+          "sufficient_n": 9,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8199,
+            "median": 0.8468,
+            "std": 0.0777,
+            "min": 0.5828,
+            "p25": 0.7894,
+            "p75": 0.8683,
+            "max": 0.9266
+          },
+          "score_insufficient": {
+            "n": 11,
+            "mean": 0.8089,
+            "median": 0.8465,
+            "std": 0.0914,
+            "min": 0.5828,
+            "p25": 0.7823,
+            "p75": 0.8596,
+            "max": 0.9266
+          },
+          "score_sufficient": {
+            "n": 9,
+            "mean": 0.8333,
+            "median": 0.8532,
+            "std": 0.0537,
+            "min": 0.7447,
+            "p25": 0.8029,
+            "p75": 0.8695,
+            "max": 0.9087
+          }
+        },
+        {
+          "step": 2,
+          "n": 20,
+          "sufficient_n": 11,
+          "score_all": {
+            "n": 20,
+            "mean": 0.813,
+            "median": 0.8389,
+            "std": 0.0723,
+            "min": 0.5814,
+            "p25": 0.7949,
+            "p75": 0.8621,
+            "max": 0.8954
+          },
+          "score_insufficient": {
+            "n": 9,
+            "mean": 0.8031,
+            "median": 0.855,
+            "std": 0.0942,
+            "min": 0.5814,
+            "p25": 0.7718,
+            "p75": 0.8611,
+            "max": 0.8954
+          },
+          "score_sufficient": {
+            "n": 11,
+            "mean": 0.8212,
+            "median": 0.8246,
+            "std": 0.0459,
+            "min": 0.7263,
+            "p25": 0.805,
+            "p75": 0.8611,
+            "max": 0.8702
+          }
+        },
+        {
+          "step": 3,
+          "n": 20,
+          "sufficient_n": 13,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8112,
+            "median": 0.8318,
+            "std": 0.0715,
+            "min": 0.5826,
+            "p25": 0.7944,
+            "p75": 0.8592,
+            "max": 0.8888
+          },
+          "score_insufficient": {
+            "n": 7,
+            "mean": 0.8194,
+            "median": 0.8483,
+            "std": 0.0526,
+            "min": 0.7162,
+            "p25": 0.7931,
+            "p75": 0.8562,
+            "max": 0.873
+          },
+          "score_sufficient": {
+            "n": 13,
+            "mean": 0.8068,
+            "median": 0.8153,
+            "std": 0.0795,
+            "min": 0.5826,
+            "p25": 0.8019,
+            "p75": 0.8649,
+            "max": 0.8888
+          }
+        },
+        {
+          "step": 4,
+          "n": 20,
+          "sufficient_n": 14,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8112,
+            "median": 0.8318,
+            "std": 0.0715,
+            "min": 0.5826,
+            "p25": 0.7944,
+            "p75": 0.8592,
+            "max": 0.8888
+          },
+          "score_insufficient": {
+            "n": 6,
+            "mean": 0.8274,
+            "median": 0.8517,
+            "std": 0.0528,
+            "min": 0.7162,
+            "p25": 0.8229,
+            "p75": 0.8568,
+            "max": 0.873
+          },
+          "score_sufficient": {
+            "n": 14,
+            "mean": 0.8043,
+            "median": 0.8114,
+            "std": 0.0771,
+            "min": 0.5826,
+            "p25": 0.7793,
+            "p75": 0.863,
+            "max": 0.8888
+          }
+        },
+        {
+          "step": 5,
+          "n": 20,
+          "sufficient_n": 16,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8112,
+            "median": 0.8318,
+            "std": 0.0715,
+            "min": 0.5826,
+            "p25": 0.7944,
+            "p75": 0.8592,
+            "max": 0.8888
+          },
+          "score_insufficient": {
+            "n": 4,
+            "mean": 0.8107,
+            "median": 0.8347,
+            "std": 0.0572,
+            "min": 0.7162,
+            "p25": 0.7898,
+            "p75": 0.8556,
+            "max": 0.8574
+          },
+          "score_sufficient": {
+            "n": 16,
+            "mean": 0.8113,
+            "median": 0.8318,
+            "std": 0.0747,
+            "min": 0.5826,
+            "p25": 0.7944,
+            "p75": 0.8651,
+            "max": 0.8888
+          }
+        }
+      ],
+      "empirical_sufficiency_by_score_bin": [
+        {
+          "bin": "[0.5, 0.6)",
+          "n": 6,
+          "empirical_sufficiency_rate": 0.5,
+          "mean_score": 0.5789
+        },
+        {
+          "bin": "[0.6, 0.7)",
+          "n": 1,
+          "empirical_sufficiency_rate": 0.0,
+          "mean_score": 0.6578
+        },
+        {
+          "bin": "[0.7, 0.8)",
+          "n": 28,
+          "empirical_sufficiency_rate": 0.4643,
+          "mean_score": 0.7478
+        },
+        {
+          "bin": "[0.8, 0.9)",
+          "n": 77,
+          "empirical_sufficiency_rate": 0.6104,
+          "mean_score": 0.8464
+        },
+        {
+          "bin": "[0.9, 1.0)",
+          "n": 8,
+          "empirical_sufficiency_rate": 0.375,
+          "mean_score": 0.9182
+        }
+      ],
+      "if_misread_as_probability": {
+        "warning": "Cosine scores are not probabilities. These numbers show the error of that reading.",
+        "brier_score": 0.3188,
+        "expected_calibration_error_10bin": 0.2632,
+        "reliability_bins": [
+          {
+            "bin": "[0.5, 0.6]",
+            "n": 6,
+            "mean_score": 0.5789,
+            "empirical_positive_rate": 0.5,
+            "gap": -0.0789
+          },
+          {
+            "bin": "[0.6, 0.7]",
+            "n": 1,
+            "mean_score": 0.6578,
+            "empirical_positive_rate": 0.0,
+            "gap": -0.6578
+          },
+          {
+            "bin": "[0.7, 0.8]",
+            "n": 28,
+            "mean_score": 0.7478,
+            "empirical_positive_rate": 0.4643,
+            "gap": -0.2835
+          },
+          {
+            "bin": "[0.8, 0.9]",
+            "n": 77,
+            "mean_score": 0.8464,
+            "empirical_positive_rate": 0.6104,
+            "gap": -0.236
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "n": 8,
+            "mean_score": 0.9182,
+            "empirical_positive_rate": 0.375,
+            "gap": -0.5432
+          }
+        ]
+      }
+    },
+    "test_distractor": {
+      "n_steps": 120,
+      "n_sufficient": 51,
+      "n_insufficient": 69,
+      "sufficient": {
+        "n": 51,
+        "mean": 0.8093,
+        "median": 0.817,
+        "std": 0.0761,
+        "min": 0.5816,
+        "p25": 0.7886,
+        "p75": 0.8489,
+        "max": 0.945
+      },
+      "insufficient": {
+        "n": 69,
+        "mean": 0.8121,
+        "median": 0.8507,
+        "std": 0.0819,
+        "min": 0.5614,
+        "p25": 0.7417,
+        "p75": 0.8655,
+        "max": 0.9261
+      },
+      "mean_gap_sufficient_minus_insufficient": -0.0027,
+      "roc_auc": 0.4196,
+      "average_precision": 0.4333,
+      "positive_class_prevalence": 0.425,
+      "confusion_at_threshold": {
+        "threshold": 0.05,
+        "labels": "rows [true CONTINUE, true STOP], cols [pred CONTINUE, pred STOP]",
+        "matrix": [
+          [
+            0,
+            69
+          ],
+          [
+            0,
+            51
+          ]
+        ],
+        "predicted_stop_n": 120,
+        "predicted_stop_rate": 1.0
+      },
+      "score_by_step": [
+        {
+          "step": 0,
+          "n": 20,
+          "sufficient_n": 2,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8231,
+            "median": 0.8574,
+            "std": 0.0908,
+            "min": 0.5614,
+            "p25": 0.787,
+            "p75": 0.8711,
+            "max": 0.945
+          },
+          "score_insufficient": {
+            "n": 18,
+            "mean": 0.8142,
+            "median": 0.8414,
+            "std": 0.0904,
+            "min": 0.5614,
+            "p25": 0.7787,
+            "p75": 0.8698,
+            "max": 0.9195
+          },
+          "score_sufficient": {
+            "n": 2,
+            "mean": 0.9032,
+            "median": 0.9032,
+            "std": 0.0418,
+            "min": 0.8614,
+            "p25": 0.8823,
+            "p75": 0.9241,
+            "max": 0.945
+          }
+        },
+        {
+          "step": 1,
+          "n": 20,
+          "sufficient_n": 6,
+          "score_all": {
+            "n": 20,
+            "mean": 0.812,
+            "median": 0.8466,
+            "std": 0.0867,
+            "min": 0.5828,
+            "p25": 0.799,
+            "p75": 0.8602,
+            "max": 0.9261
+          },
+          "score_insufficient": {
+            "n": 14,
+            "mean": 0.8031,
+            "median": 0.8485,
+            "std": 0.0983,
+            "min": 0.5828,
+            "p25": 0.7609,
+            "p75": 0.8585,
+            "max": 0.9261
+          },
+          "score_sufficient": {
+            "n": 6,
+            "mean": 0.8326,
+            "median": 0.8466,
+            "std": 0.0434,
+            "min": 0.7447,
+            "p25": 0.8237,
+            "p75": 0.8611,
+            "max": 0.8756
+          }
+        },
+        {
+          "step": 2,
+          "n": 20,
+          "sufficient_n": 8,
+          "score_all": {
+            "n": 20,
+            "mean": 0.8093,
+            "median": 0.8419,
+            "std": 0.0748,
+            "min": 0.5814,
+            "p25": 0.7803,
+            "p75": 0.8527,
+            "max": 0.9264
+          },
+          "score_insufficient": {
+            "n": 12,
+            "mean": 0.7988,
+            "median": 0.8463,
+            "std": 0.086,
+            "min": 0.5814,
+            "p25": 0.7365,
+            "p75": 0.8569,
+            "max": 0.8832
+          },
+          "score_sufficient": {
+            "n": 8,
+            "mean": 0.8251,
+            "median": 0.8204,
+            "std": 0.0498,
+            "min": 0.7499,
+            "p25": 0.7947,
+            "p75": 0.8472,
+            "max": 0.9264
+          }
+        },
+        {
+          "step": 3,
+          "n": 20,
+          "sufficient_n": 10,
+          "score_all": {
+            "n": 20,
+            "mean": 0.807,
+            "median": 0.8419,
+            "std": 0.0739,
+            "min": 0.5816,
+            "p25": 0.7775,
+            "p75": 0.8527,
+            "max": 0.9204
+          },
+          "score_insufficient": {
+            "n": 10,
+            "mean": 0.8176,
+            "median": 0.8495,
+            "std": 0.0599,
+            "min": 0.7205,
+            "p25": 0.7663,
+            "p75": 0.8589,
+            "max": 0.8696
+          },
+          "score_sufficient": {
+            "n": 10,
+            "mean": 0.7965,
+            "median": 0.7981,
+            "std": 0.0844,
+            "min": 0.5816,
+            "p25": 0.7884,
+            "p75": 0.8441,
+            "max": 0.9204
+          }
+        },
+        {
+          "step": 4,
+          "n": 20,
+          "sufficient_n": 12,
+          "score_all": {
+            "n": 20,
+            "mean": 0.807,
+            "median": 0.8419,
+            "std": 0.0739,
+            "min": 0.5816,
+            "p25": 0.7775,
+            "p75": 0.8527,
+            "max": 0.9204
+          },
+          "score_insufficient": {
+            "n": 8,
+            "mean": 0.8263,
+            "median": 0.8533,
+            "std": 0.056,
+            "min": 0.7207,
+            "p25": 0.8212,
+            "p75": 0.8613,
+            "max": 0.8696
+          },
+          "score_sufficient": {
+            "n": 12,
+            "mean": 0.7942,
+            "median": 0.7981,
+            "std": 0.0812,
+            "min": 0.5816,
+            "p25": 0.7775,
+            "p75": 0.8447,
+            "max": 0.9204
+          }
+        },
+        {
+          "step": 5,
+          "n": 20,
+          "sufficient_n": 13,
+          "score_all": {
+            "n": 20,
+            "mean": 0.807,
+            "median": 0.8419,
+            "std": 0.0739,
+            "min": 0.5816,
+            "p25": 0.7775,
+            "p75": 0.8527,
+            "max": 0.9204
+          },
+          "score_insufficient": {
+            "n": 7,
+            "mean": 0.8232,
+            "median": 0.8559,
+            "std": 0.0592,
+            "min": 0.7207,
+            "p25": 0.7955,
+            "p75": 0.8627,
+            "max": 0.8696
+          },
+          "score_sufficient": {
+            "n": 13,
+            "mean": 0.7983,
+            "median": 0.8015,
+            "std": 0.0794,
+            "min": 0.5816,
+            "p25": 0.7867,
+            "p75": 0.8457,
+            "max": 0.9204
+          }
+        }
+      ],
+      "empirical_sufficiency_by_score_bin": [
+        {
+          "bin": "[0.5, 0.6)",
+          "n": 6,
+          "empirical_sufficiency_rate": 0.5,
+          "mean_score": 0.5784
+        },
+        {
+          "bin": "[0.6, 0.7)",
+          "n": 2,
+          "empirical_sufficiency_rate": 0.0,
+          "mean_score": 0.6374
+        },
+        {
+          "bin": "[0.7, 0.8)",
+          "n": 34,
+          "empirical_sufficiency_rate": 0.5294,
+          "mean_score": 0.7553
+        },
+        {
+          "bin": "[0.8, 0.9)",
+          "n": 70,
+          "empirical_sufficiency_rate": 0.3571,
+          "mean_score": 0.8499
+        },
+        {
+          "bin": "[0.9, 1.0)",
+          "n": 8,
+          "empirical_sufficiency_rate": 0.625,
+          "mean_score": 0.9243
+        }
+      ],
+      "if_misread_as_probability": {
+        "warning": "Cosine scores are not probabilities. These numbers show the error of that reading.",
+        "brier_score": 0.401,
+        "expected_calibration_error_10bin": 0.3859,
+        "reliability_bins": [
+          {
+            "bin": "[0.5, 0.6]",
+            "n": 6,
+            "mean_score": 0.5784,
+            "empirical_positive_rate": 0.5,
+            "gap": -0.0784
+          },
+          {
+            "bin": "[0.6, 0.7]",
+            "n": 2,
+            "mean_score": 0.6374,
+            "empirical_positive_rate": 0.0,
+            "gap": -0.6374
+          },
+          {
+            "bin": "[0.7, 0.8]",
+            "n": 34,
+            "mean_score": 0.7553,
+            "empirical_positive_rate": 0.5294,
+            "gap": -0.2259
+          },
+          {
+            "bin": "[0.8, 0.9]",
+            "n": 70,
+            "mean_score": 0.8499,
+            "empirical_positive_rate": 0.3571,
+            "gap": -0.4927
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "n": 8,
+            "mean_score": 0.9243,
+            "empirical_positive_rate": 0.625,
+            "gap": -0.2993
+          }
+        ]
+      }
+    }
+  },
+  "stream_a_policy_behaviour": {
+    "val": {
+      "n_questions": 20,
+      "semantic_threshold": 0.05,
+      "step0_score_is_max_in_trajectory": 10,
+      "step0_score_meets_semantic_threshold": 20,
+      "score_drops_from_step0_to_step1": 11
+    },
+    "test": {
+      "n_questions": 20,
+      "semantic_threshold": 0.05,
+      "step0_score_is_max_in_trajectory": 9,
+      "step0_score_meets_semantic_threshold": 20,
+      "score_drops_from_step0_to_step1": 10
+    }
+  },
+  "classifier_diagnostics": {
+    "val": {
+      "n_steps": 120,
+      "threshold": 0.35,
+      "roc_auc": 0.7283,
+      "average_precision": 0.8222,
+      "brier_score": 0.2151,
+      "expected_calibration_error_10bin": 0.1345,
+      "reliability_bins": [
+        {
+          "bin": "[0.1, 0.2]",
+          "n": 4,
+          "mean_score": 0.1912,
+          "empirical_positive_rate": 0.25,
+          "gap": 0.0588
+        },
+        {
+          "bin": "[0.2, 0.3]",
+          "n": 19,
+          "mean_score": 0.2419,
+          "empirical_positive_rate": 0.3684,
+          "gap": 0.1265
+        },
+        {
+          "bin": "[0.3, 0.4]",
+          "n": 16,
+          "mean_score": 0.3478,
+          "empirical_positive_rate": 0.5,
+          "gap": 0.1522
+        },
+        {
+          "bin": "[0.4, 0.5]",
+          "n": 20,
+          "mean_score": 0.4431,
+          "empirical_positive_rate": 0.7,
+          "gap": 0.2569
+        },
+        {
+          "bin": "[0.5, 0.6]",
+          "n": 16,
+          "mean_score": 0.54,
+          "empirical_positive_rate": 0.5,
+          "gap": -0.04
+        },
+        {
+          "bin": "[0.6, 0.7]",
+          "n": 22,
+          "mean_score": 0.648,
+          "empirical_positive_rate": 0.7727,
+          "gap": 0.1247
+        },
+        {
+          "bin": "[0.7, 0.8]",
+          "n": 20,
+          "mean_score": 0.7501,
+          "empirical_positive_rate": 0.85,
+          "gap": 0.0999
+        },
+        {
+          "bin": "[0.8, 0.9]",
+          "n": 3,
+          "mean_score": 0.817,
+          "empirical_positive_rate": 1.0,
+          "gap": 0.183
+        }
+      ],
+      "confusion_matrix": {
+        "labels": "rows [true CONTINUE, true STOP], cols [pred CONTINUE, pred STOP]",
+        "matrix": [
+          [
+            21,
+            24
+          ],
+          [
+            10,
+            65
+          ]
+        ]
+      }
+    },
+    "test": {
+      "n_steps": 120,
+      "threshold": 0.35,
+      "roc_auc": 0.7099,
+      "average_precision": 0.7205,
+      "brier_score": 0.218,
+      "expected_calibration_error_10bin": 0.0864,
+      "reliability_bins": [
+        {
+          "bin": "[0.1, 0.2]",
+          "n": 10,
+          "mean_score": 0.1818,
+          "empirical_positive_rate": 0.0,
+          "gap": -0.1818
+        },
+        {
+          "bin": "[0.2, 0.3]",
+          "n": 13,
+          "mean_score": 0.2384,
+          "empirical_positive_rate": 0.3077,
+          "gap": 0.0693
+        },
+        {
+          "bin": "[0.3, 0.4]",
+          "n": 15,
+          "mean_score": 0.3458,
+          "empirical_positive_rate": 0.6,
+          "gap": 0.2542
+        },
+        {
+          "bin": "[0.4, 0.5]",
+          "n": 22,
+          "mean_score": 0.4454,
+          "empirical_positive_rate": 0.5,
+          "gap": 0.0546
+        },
+        {
+          "bin": "[0.5, 0.6]",
+          "n": 20,
+          "mean_score": 0.547,
+          "empirical_positive_rate": 0.6,
+          "gap": 0.053
+        },
+        {
+          "bin": "[0.6, 0.7]",
+          "n": 21,
+          "mean_score": 0.6579,
+          "empirical_positive_rate": 0.7143,
+          "gap": 0.0564
+        },
+        {
+          "bin": "[0.7, 0.8]",
+          "n": 13,
+          "mean_score": 0.7398,
+          "empirical_positive_rate": 0.7692,
+          "gap": 0.0295
+        },
+        {
+          "bin": "[0.8, 0.9]",
+          "n": 6,
+          "mean_score": 0.8356,
+          "empirical_positive_rate": 0.8333,
+          "gap": -0.0022
+        }
+      ],
+      "confusion_matrix": {
+        "labels": "rows [true CONTINUE, true STOP], cols [pred CONTINUE, pred STOP]",
+        "matrix": [
+          [
+            23,
+            31
+          ],
+          [
+            10,
+            56
+          ]
+        ]
+      }
+    },
+    "saved_model_coefficients": {
+      "threshold": 0.35,
+      "intercept": -1.0536,
+      "features": [
+        {
+          "name": "stream_a_score",
+          "coefficient": 0.8769,
+          "train_std": 0.0575,
+          "coef_times_train_std": 0.0504
+        },
+        {
+          "name": "new_entity_count",
+          "coefficient": 0.0349,
+          "train_std": 4.6196,
+          "coef_times_train_std": 0.1614
+        },
+        {
+          "name": "new_entity_ratio",
+          "coefficient": -1.5042,
+          "train_std": 0.1847,
+          "coef_times_train_std": -0.2778
+        },
+        {
+          "name": "doc_overlap_ratio",
+          "coefficient": 0.0,
+          "train_std": 1.0,
+          "coef_times_train_std": 0.0
+        },
+        {
+          "name": "new_doc_count",
+          "coefficient": 0.0046,
+          "train_std": 1.0,
+          "coef_times_train_std": 0.0046
+        },
+        {
+          "name": "score_margin",
+          "coefficient": 0.8152,
+          "train_std": 0.1861,
+          "coef_times_train_std": 0.1517
+        },
+        {
+          "name": "saturation_flag",
+          "coefficient": -0.1154,
+          "train_std": 0.1048,
+          "coef_times_train_std": -0.0121
+        },
+        {
+          "name": "step",
+          "coefficient": 0.4301,
+          "train_std": 1.7078,
+          "coef_times_train_std": 0.7346
+        }
+      ]
+    }
+  },
+  "ablation": {
+    "saved_controller_recomputed": {
+      "normal": {
+        "n_questions": 20,
+        "premature_stop_n": 9,
+        "premature_stop_rate": 0.45,
+        "premature_denominator": 20,
+        "successful_stop_n": 11,
+        "successful_stop_rate": 0.55,
+        "avg_retrieval_loops": 2.65,
+        "avg_coverage_at_stop": 0.8042,
+        "avg_unnecessary_loops": 0.625,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.45
+      },
+      "distractor": {
+        "n_questions": 20,
+        "premature_stop_n": 13,
+        "premature_stop_rate": 0.65,
+        "premature_denominator": 20,
+        "successful_stop_n": 7,
+        "successful_stop_rate": 0.35,
+        "avg_retrieval_loops": 2.6,
+        "avg_coverage_at_stop": 0.6792,
+        "avg_unnecessary_loops": 0.462,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.65
+      },
+      "ranking_degraded": {
+        "n_questions": 20,
+        "premature_stop_n": 8,
+        "premature_stop_rate": 0.4,
+        "premature_denominator": 20,
+        "successful_stop_n": 12,
+        "successful_stop_rate": 0.6,
+        "avg_retrieval_loops": 2.5,
+        "avg_coverage_at_stop": 0.8292,
+        "avg_unnecessary_loops": 0.529,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.4
+      }
+    },
+    "ablations": {
+      "A_stream_a_only": {
+        "features": [
+          "stream_a_score"
+        ],
+        "threshold_selected_on_validation_stop_f1": 0.05,
+        "validation_stop_f1": 0.7692,
+        "coefficients": {
+          "stream_a_score": 0.5218
+        },
+        "intercept": -0.4191,
+        "test_metrics": {
+          "normal": {
+            "n_questions": 20,
+            "premature_stop_n": 17,
+            "premature_stop_rate": 0.85,
+            "premature_denominator": 20,
+            "successful_stop_n": 3,
+            "successful_stop_rate": 0.15,
+            "avg_retrieval_loops": 1.0,
+            "avg_coverage_at_stop": 0.5167,
+            "avg_unnecessary_loops": 0.0,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.85
+          },
+          "distractor": {
+            "n_questions": 20,
+            "premature_stop_n": 18,
+            "premature_stop_rate": 0.9,
+            "premature_denominator": 20,
+            "successful_stop_n": 2,
+            "successful_stop_rate": 0.1,
+            "avg_retrieval_loops": 1.0,
+            "avg_coverage_at_stop": 0.4667,
+            "avg_unnecessary_loops": 0.0,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.9
+          },
+          "ranking_degraded": {
+            "n_questions": 20,
+            "premature_stop_n": 17,
+            "premature_stop_rate": 0.85,
+            "premature_denominator": 20,
+            "successful_stop_n": 3,
+            "successful_stop_rate": 0.15,
+            "avg_retrieval_loops": 1.0,
+            "avg_coverage_at_stop": 0.5167,
+            "avg_unnecessary_loops": 0.0,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.85
+          }
+        }
+      },
+      "B_stream_a_plus_new_entity": {
+        "features": [
+          "stream_a_score",
+          "new_entity_count",
+          "new_entity_ratio"
+        ],
+        "threshold_selected_on_validation_stop_f1": 0.4,
+        "validation_stop_f1": 0.7931,
+        "coefficients": {
+          "stream_a_score": 0.5836,
+          "new_entity_count": 0.0192,
+          "new_entity_ratio": -2.3336
+        },
+        "intercept": 1.2793,
+        "test_metrics": {
+          "normal": {
+            "n_questions": 20,
+            "premature_stop_n": 14,
+            "premature_stop_rate": 0.7,
+            "premature_denominator": 20,
+            "successful_stop_n": 6,
+            "successful_stop_rate": 0.3,
+            "avg_retrieval_loops": 1.65,
+            "avg_coverage_at_stop": 0.6333,
+            "avg_unnecessary_loops": 0.188,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.7
+          },
+          "distractor": {
+            "n_questions": 20,
+            "premature_stop_n": 15,
+            "premature_stop_rate": 0.75,
+            "premature_denominator": 20,
+            "successful_stop_n": 5,
+            "successful_stop_rate": 0.25,
+            "avg_retrieval_loops": 1.6,
+            "avg_coverage_at_stop": 0.5583,
+            "avg_unnecessary_loops": 0.231,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.75
+          },
+          "ranking_degraded": {
+            "n_questions": 20,
+            "premature_stop_n": 14,
+            "premature_stop_rate": 0.7,
+            "premature_denominator": 20,
+            "successful_stop_n": 6,
+            "successful_stop_rate": 0.3,
+            "avg_retrieval_loops": 1.65,
+            "avg_coverage_at_stop": 0.6583,
+            "avg_unnecessary_loops": 0.176,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.7
+          }
+        }
+      },
+      "C_stream_a_plus_doc_overlap": {
+        "features": [
+          "stream_a_score",
+          "doc_overlap_ratio",
+          "new_doc_count"
+        ],
+        "threshold_selected_on_validation_stop_f1": 0.05,
+        "validation_stop_f1": 0.7692,
+        "coefficients": {
+          "stream_a_score": 0.5024,
+          "doc_overlap_ratio": 0.0,
+          "new_doc_count": -0.1125
+        },
+        "intercept": -0.0656,
+        "test_metrics": {
+          "normal": {
+            "n_questions": 20,
+            "premature_stop_n": 17,
+            "premature_stop_rate": 0.85,
+            "premature_denominator": 20,
+            "successful_stop_n": 3,
+            "successful_stop_rate": 0.15,
+            "avg_retrieval_loops": 1.0,
+            "avg_coverage_at_stop": 0.5167,
+            "avg_unnecessary_loops": 0.0,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.85
+          },
+          "distractor": {
+            "n_questions": 20,
+            "premature_stop_n": 18,
+            "premature_stop_rate": 0.9,
+            "premature_denominator": 20,
+            "successful_stop_n": 2,
+            "successful_stop_rate": 0.1,
+            "avg_retrieval_loops": 1.0,
+            "avg_coverage_at_stop": 0.4667,
+            "avg_unnecessary_loops": 0.0,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.9
+          },
+          "ranking_degraded": {
+            "n_questions": 20,
+            "premature_stop_n": 17,
+            "premature_stop_rate": 0.85,
+            "premature_denominator": 20,
+            "successful_stop_n": 3,
+            "successful_stop_rate": 0.15,
+            "avg_retrieval_loops": 1.0,
+            "avg_coverage_at_stop": 0.5167,
+            "avg_unnecessary_loops": 0.0,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.85
+          }
+        }
+      },
+      "D_stream_a_plus_score_margin": {
+        "features": [
+          "stream_a_score",
+          "score_margin"
+        ],
+        "threshold_selected_on_validation_stop_f1": 0.05,
+        "validation_stop_f1": 0.7692,
+        "coefficients": {
+          "stream_a_score": 0.5212,
+          "score_margin": 0.7647
+        },
+        "intercept": -0.5899,
+        "test_metrics": {
+          "normal": {
+            "n_questions": 20,
+            "premature_stop_n": 17,
+            "premature_stop_rate": 0.85,
+            "premature_denominator": 20,
+            "successful_stop_n": 3,
+            "successful_stop_rate": 0.15,
+            "avg_retrieval_loops": 1.0,
+            "avg_coverage_at_stop": 0.5167,
+            "avg_unnecessary_loops": 0.0,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.85
+          },
+          "distractor": {
+            "n_questions": 20,
+            "premature_stop_n": 18,
+            "premature_stop_rate": 0.9,
+            "premature_denominator": 20,
+            "successful_stop_n": 2,
+            "successful_stop_rate": 0.1,
+            "avg_retrieval_loops": 1.0,
+            "avg_coverage_at_stop": 0.4667,
+            "avg_unnecessary_loops": 0.0,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.9
+          },
+          "ranking_degraded": {
+            "n_questions": 20,
+            "premature_stop_n": 17,
+            "premature_stop_rate": 0.85,
+            "premature_denominator": 20,
+            "successful_stop_n": 3,
+            "successful_stop_rate": 0.15,
+            "avg_retrieval_loops": 1.0,
+            "avg_coverage_at_stop": 0.5167,
+            "avg_unnecessary_loops": 0.0,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.85
+          }
+        }
+      },
+      "E_stream_a_plus_all_trajectory": {
+        "features": [
+          "stream_a_score",
+          "new_entity_count",
+          "new_entity_ratio",
+          "doc_overlap_ratio",
+          "new_doc_count",
+          "score_margin",
+          "saturation_flag",
+          "step"
+        ],
+        "threshold_selected_on_validation_stop_f1": 0.35,
+        "validation_stop_f1": 0.7927,
+        "coefficients": {
+          "stream_a_score": 0.8769,
+          "new_entity_count": 0.0349,
+          "new_entity_ratio": -1.5042,
+          "doc_overlap_ratio": 0.0,
+          "new_doc_count": 0.0046,
+          "score_margin": 0.8152,
+          "saturation_flag": -0.1154,
+          "step": 0.4301
+        },
+        "intercept": -1.0536,
+        "test_metrics": {
+          "normal": {
+            "n_questions": 20,
+            "premature_stop_n": 9,
+            "premature_stop_rate": 0.45,
+            "premature_denominator": 20,
+            "successful_stop_n": 11,
+            "successful_stop_rate": 0.55,
+            "avg_retrieval_loops": 2.65,
+            "avg_coverage_at_stop": 0.8042,
+            "avg_unnecessary_loops": 0.625,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.45
+          },
+          "distractor": {
+            "n_questions": 20,
+            "premature_stop_n": 13,
+            "premature_stop_rate": 0.65,
+            "premature_denominator": 20,
+            "successful_stop_n": 7,
+            "successful_stop_rate": 0.35,
+            "avg_retrieval_loops": 2.6,
+            "avg_coverage_at_stop": 0.6792,
+            "avg_unnecessary_loops": 0.462,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.65
+          },
+          "ranking_degraded": {
+            "n_questions": 20,
+            "premature_stop_n": 8,
+            "premature_stop_rate": 0.4,
+            "premature_denominator": 20,
+            "successful_stop_n": 12,
+            "successful_stop_rate": 0.6,
+            "avg_retrieval_loops": 2.5,
+            "avg_coverage_at_stop": 0.8292,
+            "avg_unnecessary_loops": 0.529,
+            "stopped_at_final_step_n": 0,
+            "insufficient_including_final_step_rate": 0.4
+          }
+        }
+      }
+    }
+  },
+  "threshold_sensitivity_validation_only": {
+    "split": "validation",
+    "condition": "normal",
+    "n_questions": 20,
+    "published_threshold": 0.35,
+    "selection_rule": "Published threshold maximises step-level STOP F1, not question-level premature-stop rate.",
+    "rows": [
+      {
+        "n_questions": 20,
+        "premature_stop_n": 14,
+        "premature_stop_rate": 0.7,
+        "premature_denominator": 20,
+        "successful_stop_n": 6,
+        "successful_stop_rate": 0.3,
+        "avg_retrieval_loops": 1.0,
+        "avg_coverage_at_stop": 0.6417,
+        "avg_unnecessary_loops": 0.0,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.7,
+        "validation_step_level_stop_f1": 0.7692,
+        "threshold": 0.05,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 14,
+        "premature_stop_rate": 0.7,
+        "premature_denominator": 20,
+        "successful_stop_n": 6,
+        "successful_stop_rate": 0.3,
+        "avg_retrieval_loops": 1.0,
+        "avg_coverage_at_stop": 0.6417,
+        "avg_unnecessary_loops": 0.0,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.7,
+        "validation_step_level_stop_f1": 0.7692,
+        "threshold": 0.1,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 14,
+        "premature_stop_rate": 0.7,
+        "premature_denominator": 20,
+        "successful_stop_n": 6,
+        "successful_stop_rate": 0.3,
+        "avg_retrieval_loops": 1.0,
+        "avg_coverage_at_stop": 0.6417,
+        "avg_unnecessary_loops": 0.0,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.7,
+        "validation_step_level_stop_f1": 0.7692,
+        "threshold": 0.15,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 14,
+        "premature_stop_rate": 0.7,
+        "premature_denominator": 20,
+        "successful_stop_n": 6,
+        "successful_stop_rate": 0.3,
+        "avg_retrieval_loops": 1.2,
+        "avg_coverage_at_stop": 0.6417,
+        "avg_unnecessary_loops": 0.059,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.7,
+        "validation_step_level_stop_f1": 0.7749,
+        "threshold": 0.2,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 12,
+        "premature_stop_rate": 0.6,
+        "premature_denominator": 20,
+        "successful_stop_n": 8,
+        "successful_stop_rate": 0.4,
+        "avg_retrieval_loops": 1.85,
+        "avg_coverage_at_stop": 0.7167,
+        "avg_unnecessary_loops": 0.353,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.6,
+        "validation_step_level_stop_f1": 0.7753,
+        "threshold": 0.25,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 10,
+        "premature_stop_rate": 0.5,
+        "premature_denominator": 20,
+        "successful_stop_n": 10,
+        "successful_stop_rate": 0.5,
+        "avg_retrieval_loops": 2.15,
+        "avg_coverage_at_stop": 0.7667,
+        "avg_unnecessary_loops": 0.471,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.5,
+        "validation_step_level_stop_f1": 0.7791,
+        "threshold": 0.3,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 8,
+        "premature_stop_rate": 0.4,
+        "premature_denominator": 20,
+        "successful_stop_n": 12,
+        "successful_stop_rate": 0.6,
+        "avg_retrieval_loops": 2.45,
+        "avg_coverage_at_stop": 0.825,
+        "avg_unnecessary_loops": 0.588,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.4,
+        "validation_step_level_stop_f1": 0.7927,
+        "threshold": 0.35,
+        "is_published_threshold": true
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 8,
+        "premature_stop_rate": 0.4,
+        "premature_denominator": 20,
+        "successful_stop_n": 12,
+        "successful_stop_rate": 0.6,
+        "avg_retrieval_loops": 2.85,
+        "avg_coverage_at_stop": 0.825,
+        "avg_unnecessary_loops": 0.941,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.4,
+        "validation_step_level_stop_f1": 0.7564,
+        "threshold": 0.4,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 7,
+        "premature_stop_rate": 0.35,
+        "premature_denominator": 20,
+        "successful_stop_n": 13,
+        "successful_stop_rate": 0.65,
+        "avg_retrieval_loops": 3.6,
+        "avg_coverage_at_stop": 0.8417,
+        "avg_unnecessary_loops": 1.471,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.35,
+        "validation_step_level_stop_f1": 0.7042,
+        "threshold": 0.45,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 7,
+        "premature_stop_rate": 0.35,
+        "premature_denominator": 20,
+        "successful_stop_n": 13,
+        "successful_stop_rate": 0.65,
+        "avg_retrieval_loops": 3.9,
+        "avg_coverage_at_stop": 0.8417,
+        "avg_unnecessary_loops": 1.765,
+        "stopped_at_final_step_n": 0,
+        "insufficient_including_final_step_rate": 0.35,
+        "validation_step_level_stop_f1": 0.6618,
+        "threshold": 0.5,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 5,
+        "premature_stop_rate": 0.25,
+        "premature_denominator": 20,
+        "successful_stop_n": 14,
+        "successful_stop_rate": 0.7,
+        "avg_retrieval_loops": 4.3,
+        "avg_coverage_at_stop": 0.8667,
+        "avg_unnecessary_loops": 1.941,
+        "stopped_at_final_step_n": 1,
+        "insufficient_including_final_step_rate": 0.3,
+        "validation_step_level_stop_f1": 0.6614,
+        "threshold": 0.55,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 4,
+        "premature_stop_rate": 0.2,
+        "premature_denominator": 20,
+        "successful_stop_n": 14,
+        "successful_stop_rate": 0.7,
+        "avg_retrieval_loops": 4.65,
+        "avg_coverage_at_stop": 0.8667,
+        "avg_unnecessary_loops": 2.235,
+        "stopped_at_final_step_n": 2,
+        "insufficient_including_final_step_rate": 0.3,
+        "validation_step_level_stop_f1": 0.6167,
+        "threshold": 0.6,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 2,
+        "premature_stop_rate": 0.1,
+        "premature_denominator": 20,
+        "successful_stop_n": 10,
+        "successful_stop_rate": 0.5,
+        "avg_retrieval_loops": 5.35,
+        "avg_coverage_at_stop": 0.9167,
+        "avg_unnecessary_loops": 2.765,
+        "stopped_at_final_step_n": 8,
+        "insufficient_including_final_step_rate": 0.2,
+        "validation_step_level_stop_f1": 0.5047,
+        "threshold": 0.65,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 2,
+        "premature_stop_rate": 0.1,
+        "premature_denominator": 20,
+        "successful_stop_n": 5,
+        "successful_stop_rate": 0.25,
+        "avg_retrieval_loops": 5.65,
+        "avg_coverage_at_stop": 0.9167,
+        "avg_unnecessary_loops": 3.118,
+        "stopped_at_final_step_n": 13,
+        "insufficient_including_final_step_rate": 0.2,
+        "validation_step_level_stop_f1": 0.4082,
+        "threshold": 0.7,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 0,
+        "premature_stop_rate": 0.0,
+        "premature_denominator": 20,
+        "successful_stop_n": 1,
+        "successful_stop_rate": 0.05,
+        "avg_retrieval_loops": 5.95,
+        "avg_coverage_at_stop": 0.9417,
+        "avg_unnecessary_loops": 3.353,
+        "stopped_at_final_step_n": 19,
+        "insufficient_including_final_step_rate": 0.15,
+        "validation_step_level_stop_f1": 0.2353,
+        "threshold": 0.75,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 0,
+        "premature_stop_rate": 0.0,
+        "premature_denominator": 20,
+        "successful_stop_n": 0,
+        "successful_stop_rate": 0.0,
+        "avg_retrieval_loops": 6.0,
+        "avg_coverage_at_stop": 0.9417,
+        "avg_unnecessary_loops": 3.412,
+        "stopped_at_final_step_n": 20,
+        "insufficient_including_final_step_rate": 0.15,
+        "validation_step_level_stop_f1": 0.0769,
+        "threshold": 0.8,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 0,
+        "premature_stop_rate": 0.0,
+        "premature_denominator": 20,
+        "successful_stop_n": 0,
+        "successful_stop_rate": 0.0,
+        "avg_retrieval_loops": 6.0,
+        "avg_coverage_at_stop": 0.9417,
+        "avg_unnecessary_loops": 3.412,
+        "stopped_at_final_step_n": 20,
+        "insufficient_including_final_step_rate": 0.15,
+        "validation_step_level_stop_f1": 0.0,
+        "threshold": 0.85,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 0,
+        "premature_stop_rate": 0.0,
+        "premature_denominator": 20,
+        "successful_stop_n": 0,
+        "successful_stop_rate": 0.0,
+        "avg_retrieval_loops": 6.0,
+        "avg_coverage_at_stop": 0.9417,
+        "avg_unnecessary_loops": 3.412,
+        "stopped_at_final_step_n": 20,
+        "insufficient_including_final_step_rate": 0.15,
+        "validation_step_level_stop_f1": 0.0,
+        "threshold": 0.9,
+        "is_published_threshold": false
+      },
+      {
+        "n_questions": 20,
+        "premature_stop_n": 0,
+        "premature_stop_rate": 0.0,
+        "premature_denominator": 20,
+        "successful_stop_n": 0,
+        "successful_stop_rate": 0.0,
+        "avg_retrieval_loops": 6.0,
+        "avg_coverage_at_stop": 0.9417,
+        "avg_unnecessary_loops": 3.412,
+        "stopped_at_final_step_n": 20,
+        "insufficient_including_final_step_rate": 0.15,
+        "validation_step_level_stop_f1": 0.0,
+        "threshold": 0.95,
+        "is_published_threshold": false
+      }
+    ]
+  },
+  "failure_analysis": {
+    "semantic_only_threshold_selected_on_normal_validation": 0.05,
+    "heuristic_thresholds_selected_on_normal_validation": {
+      "overlap_min": 0.0,
+      "min_semantic": 0.1
+    },
+    "counts": {
+      "test_questions": 20,
+      "dual_premature": 9,
+      "dual_premature_but_later_step_becomes_sufficient": 5,
+      "dual_premature_and_never_sufficient_within_budget": 4,
+      "semantic_premature_and_dual_not": 8
+    },
+    "normal_test_premature_cases": [
+      {
+        "question_id": "5a77e96c5542995d8318132d",
+        "question": "Which super bowl that took place at the Miami Dolphins home stadium, featured the San Francisco 49ers defeating the San Diego Chargers?",
+        "answer_not_used_as_a_feature": "Super Bowl XXIX",
+        "stopping_step": 1,
+        "n_loops": 2,
+        "coverage_at_stop": 0.6666666666666666,
+        "stream_a_score": 0.8781768083572388,
+        "stream_a_mode": "cosine_similarity_fallback",
+        "stream_b": {
+          "new_entity_count": 18.0,
+          "new_entity_ratio": 0.782608695652174,
+          "doc_overlap_ratio": 0.0,
+          "new_doc_count": 3.0,
+          "score_margin": 0.03218711059500998,
+          "saturation_flag": 0.0,
+          "step": 1.0
+        },
+        "stop_probability": 0.41058674301903697,
+        "threshold": 0.35,
+        "decision": "STOP",
+        "covered_facts": [
+          {
+            "title": "Super Bowl XXIX",
+            "sent_idx": 0,
+            "text": "Super Bowl XXIX was an American football game between the American Football Conference (AFC) champion San Diego Chargers and the National Football Conference (NFC) champion San Francisco 49ers to decide the National Football League (NFL) champion for the 1994 season."
+          },
+          {
+            "title": "Hard Rock Stadium",
+            "sent_idx": 1,
+            "text": " It is the home stadium of the Miami Dolphins of the National Football League (NFL), and the Miami Hurricanes from the University of Miami."
+          }
+        ],
+        "missing_facts": [
+          {
+            "title": "Super Bowl XXIX",
+            "sent_idx": 1,
+            "text": " The 49ers defeated the Chargers by the score of 49\u201326, becoming the first team to win five Super Bowls."
+          }
+        ],
+        "retrieved_so_far": [
+          {
+            "step": 0,
+            "query": "Which super bowl that took place at the Miami Dolphins home stadium, featured the San Francisco 49ers defeating the San Diego Chargers?",
+            "doc_ids": [
+              "1994\u201395 NFL playoffs|||1",
+              "1984\u201385 NFL playoffs|||1",
+              "Hard Rock Stadium|||1"
+            ],
+            "texts": [
+              " The postseason tournament concluded with the San Francisco 49ers defeating the San Diego Chargers in Super Bowl XXIX, 49\u201326, on January 29, 1995, at Joe Robbie Stadium in Miami, Florida.",
+              " The postseason tournament concluded with the San Francisco 49ers defeating the Miami Dolphins in Super Bowl XIX, 38\u201316, on January 20, 1985, at Stanford Stadium in Stanford, California.",
+              " It is the home stadium of the Miami Dolphins of the National Football League (NFL), and the Miami Hurricanes from the University of Miami."
+            ],
+            "stream_a_score": 0.9102
+          },
+          {
+            "step": 1,
+            "query": "Which super bowl that took place at the Miami Dolphins home stadium, featured the San Francisco 49ers defeating the San Diego Chargers? the San Francisco 49ers the San Diego Chargers Super Bowl XXIX 49\u201326 January 29, 1995",
+            "doc_ids": [
+              "Super Bowl XXIX|||0",
+              "Norv Turner|||1",
+              "Steve Hendrickson|||5"
+            ],
+            "texts": [
+              "Super Bowl XXIX was an American football game between the American Football Conference (AFC) champion San Diego Chargers and the National Football Conference (NFC) champion San Francisco 49ers to decide the National Football League (NFL) champion for the 1994 season.",
+              " Turner has also served as offensive coordinator for the San Diego Chargers, Miami Dolphins, San Francisco 49ers, Cleveland Browns and the Dallas Cowboys, where he won two Super Bowls, both over the Buffalo Bills.",
+              " He played seven NFL seasons for the San Francisco 49ers, Dallas Cowboys, San Diego Chargers, Houston Oilers and Philadelphia Eagles."
+            ],
+            "stream_a_score": 0.8782
+          }
+        ],
+        "later_steps_in_saved_trajectory": [
+          {
+            "step": 2,
+            "coverage_fraction": 0.6666666666666666,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.873
+          },
+          {
+            "step": 3,
+            "coverage_fraction": 0.6666666666666666,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.873
+          },
+          {
+            "step": 4,
+            "coverage_fraction": 0.6666666666666666,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.873
+          },
+          {
+            "step": 5,
+            "coverage_fraction": 1.0,
+            "evidence_sufficient": true,
+            "stream_a_score": 0.873
+          }
+        ],
+        "evidence_eventually_sufficient_within_budget": true,
+        "first_later_sufficient_step": 5,
+        "semantic_only_stopping_step": 0,
+        "semantic_only_sufficient": false
+      },
+      {
+        "question_id": "5ab985eb554299131ca42360",
+        "question": "Between Greyia and Calibanus, which genus contains more species?",
+        "answer_not_used_as_a_feature": "Greyia",
+        "stopping_step": 1,
+        "n_loops": 2,
+        "coverage_at_stop": 0.6666666666666666,
+        "stream_a_score": 0.9266029894351959,
+        "stream_a_mode": "cosine_similarity_fallback",
+        "stream_b": {
+          "new_entity_count": 6.0,
+          "new_entity_ratio": 0.75,
+          "doc_overlap_ratio": 0.0,
+          "new_doc_count": 3.0,
+          "score_margin": 0.40127085528507866,
+          "saturation_flag": 0.0,
+          "step": 1.0
+        },
+        "stop_probability": 0.40408271604753176,
+        "threshold": 0.35,
+        "decision": "STOP",
+        "covered_facts": [
+          {
+            "title": "Greyia",
+            "sent_idx": 0,
+            "text": "Greyia is a genus of plant in family Melianthaceae."
+          },
+          {
+            "title": "Calibanus",
+            "sent_idx": 0,
+            "text": "Calibanus is a genus of two species of flowering plants, both evergreen succulents from dry areas of northeastern Mexico."
+          }
+        ],
+        "missing_facts": [
+          {
+            "title": "Greyia",
+            "sent_idx": 1,
+            "text": " It contains three species:"
+          }
+        ],
+        "retrieved_so_far": [
+          {
+            "step": 0,
+            "query": "Between Greyia and Calibanus, which genus contains more species?",
+            "doc_ids": [
+              "Greyia|||0",
+              "Calibanus|||0",
+              "Lophodermium|||1"
+            ],
+            "texts": [
+              "Greyia is a genus of plant in family Melianthaceae.",
+              "Calibanus is a genus of two species of flowering plants, both evergreen succulents from dry areas of northeastern Mexico.",
+              " The genus contains 145 species and has a global distribution."
+            ],
+            "stream_a_score": 0.9195
+          },
+          {
+            "step": 1,
+            "query": "Between Greyia and Calibanus, which genus contains more species? Greyia Melianthaceae two Mexico 145",
+            "doc_ids": [
+              "Ceratozamia|||1",
+              "Ceratozamia|||2",
+              "Megalurus|||2"
+            ],
+            "texts": [
+              " The genus contains 27 known currently living species and one or two fossil species.",
+              " Most species are endemic to mountainous areas of Mexico, while few species extend into the mountains of Guatemala, Honduras and Belize.",
+              " The genus contains six species also known as the typical grassbirds."
+            ],
+            "stream_a_score": 0.9266
+          }
+        ],
+        "later_steps_in_saved_trajectory": [
+          {
+            "step": 2,
+            "coverage_fraction": 0.6666666666666666,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.8954
+          },
+          {
+            "step": 3,
+            "coverage_fraction": 1.0,
+            "evidence_sufficient": true,
+            "stream_a_score": 0.8888
+          },
+          {
+            "step": 4,
+            "coverage_fraction": 1.0,
+            "evidence_sufficient": true,
+            "stream_a_score": 0.8888
+          },
+          {
+            "step": 5,
+            "coverage_fraction": 1.0,
+            "evidence_sufficient": true,
+            "stream_a_score": 0.8888
+          }
+        ],
+        "evidence_eventually_sufficient_within_budget": true,
+        "first_later_sufficient_step": 3,
+        "semantic_only_stopping_step": 0,
+        "semantic_only_sufficient": false
+      },
+      {
+        "question_id": "5ae46b615542995dadf24327",
+        "question": "Who has more scope of profession, Edward Dmytryk or Otto Preminger?",
+        "answer_not_used_as_a_feature": "Otto Ludwig Preminger",
+        "stopping_step": 2,
+        "n_loops": 3,
+        "coverage_at_stop": 0.5,
+        "stream_a_score": 0.5813966020941734,
+        "stream_a_mode": "cosine_similarity_fallback",
+        "stream_b": {
+          "new_entity_count": 11.0,
+          "new_entity_ratio": 0.7333333333333333,
+          "doc_overlap_ratio": 0.0,
+          "new_doc_count": 3.0,
+          "score_margin": 0.3328745803082905,
+          "saturation_flag": 0.0,
+          "step": 2.0
+        },
+        "stop_probability": 0.47077216701429825,
+        "threshold": 0.35,
+        "decision": "STOP",
+        "covered_facts": [
+          {
+            "title": "Otto Preminger",
+            "sent_idx": 0,
+            "text": "Otto Ludwig Preminger ( , ] ; 5 December 1905 \u2013 23 April 1986) was an American theatre and film director, originally from Austria-Hungary."
+          }
+        ],
+        "missing_facts": [
+          {
+            "title": "Edward Dmytryk",
+            "sent_idx": 0,
+            "text": "Edward Dmytryk (September 4, 1908 \u2013 July 1, 1999) was a Canadian-born American film director."
+          }
+        ],
+        "retrieved_so_far": [
+          {
+            "step": 0,
+            "query": "Who has more scope of profession, Edward Dmytryk or Otto Preminger?",
+            "doc_ids": [
+              "Fallen Angel (1945 film)|||0",
+              "The Hawk (1935 film)|||0",
+              "Cornered (1945 film)|||0"
+            ],
+            "texts": [
+              "Fallen Angel is a 1945 black-and-white film noir directed by Otto Preminger, with cinematography by Joseph LaShelle, who had also worked with Preminger on \"Laura\" a year before.",
+              "The Hawk is a 1935 American Western film directed by Edward Dmytryk.",
+              "Cornered is a 1945 film noir starring Dick Powell and directed by Edward Dmytryk."
+            ],
+            "stream_a_score": 0.5614
+          },
+          {
+            "step": 1,
+            "query": "Who has more scope of profession, Edward Dmytryk or Otto Preminger? Fallen Angel 1945 Otto Preminger Joseph LaShelle Laura",
+            "doc_ids": [
+              "Ingo Preminger|||2",
+              "Rosebud (film)|||1",
+              "Rosebud (film)|||0"
+            ],
+            "texts": [
+              " He was brother of actor-director-producer Otto Preminger.",
+              " The script was by Otto's son, Erik Lee Preminger, based on the novel by Joan Hemingway and .",
+              "Rosebud is a 1975 film directed by Otto Preminger, and starring Peter O'Toole, Richard Attenborough, and Peter Lawford."
+            ],
+            "stream_a_score": 0.5828
+          },
+          {
+            "step": 2,
+            "query": "Who has more scope of profession, Edward Dmytryk or Otto Preminger? Otto Erik Lee Preminger Joan Hemingway 1975 Peter O'Toole",
+            "doc_ids": [
+              "The &quot;Human&quot; Factor (1975 film)|||0",
+              "Otto Preminger|||0",
+              "The Moon Is Blue|||0"
+            ],
+            "texts": [
+              "The Human Factor is a 1975 drama film directed by Edward Dmytryk and starring George Kennedy and John Mills.",
+              "Otto Ludwig Preminger ( , ] ; 5 December 1905 \u2013 23 April 1986) was an American theatre and film director, originally from Austria-Hungary.",
+              "The Moon Is Blue is a 1953 American romantic comedy film produced and directed by Otto Preminger and starring William Holden, David Niven, and Maggie McNamara."
+            ],
+            "stream_a_score": 0.5814
+          }
+        ],
+        "later_steps_in_saved_trajectory": [
+          {
+            "step": 3,
+            "coverage_fraction": 1.0,
+            "evidence_sufficient": true,
+            "stream_a_score": 0.5826
+          },
+          {
+            "step": 4,
+            "coverage_fraction": 1.0,
+            "evidence_sufficient": true,
+            "stream_a_score": 0.5826
+          },
+          {
+            "step": 5,
+            "coverage_fraction": 1.0,
+            "evidence_sufficient": true,
+            "stream_a_score": 0.5826
+          }
+        ],
+        "evidence_eventually_sufficient_within_budget": true,
+        "first_later_sufficient_step": 3,
+        "semantic_only_stopping_step": 0,
+        "semantic_only_sufficient": false
+      },
+      {
+        "question_id": "5a86578755429960ec39b668",
+        "question": "What is the name of the company which acquired, in 2008, the world's largest beer producer that broke a distribution aggreement with Shangy's?",
+        "answer_not_used_as_a_feature": "Anheuser-Busch",
+        "stopping_step": 1,
+        "n_loops": 2,
+        "coverage_at_stop": 0.5,
+        "stream_a_score": 0.8465180695056915,
+        "stream_a_mode": "cosine_similarity_fallback",
+        "stream_b": {
+          "new_entity_count": 7.0,
+          "new_entity_ratio": 0.7777777777777778,
+          "doc_overlap_ratio": 0.0,
+          "new_doc_count": 3.0,
+          "score_margin": 0.5217837675266638,
+          "saturation_flag": 0.0,
+          "step": 1.0
+        },
+        "stop_probability": 0.4091938453533392,
+        "threshold": 0.35,
+        "decision": "STOP",
+        "covered_facts": [
+          {
+            "title": "Javad Hadian",
+            "sent_idx": 4,
+            "text": " In 2004, Hadian sued InBev, the world's largest beer producer, for allegedly violating the 1998 agreement."
+          }
+        ],
+        "missing_facts": [
+          {
+            "title": "InBev",
+            "sent_idx": 1,
+            "text": " It existed independently until the acquisition of Anheuser-Busch in 2008, that formed Anheuser-Busch InBev (abbreviated AB InBev)."
+          }
+        ],
+        "retrieved_so_far": [
+          {
+            "step": 0,
+            "query": "What is the name of the company which acquired, in 2008, the world's largest beer producer that broke a distribution aggreement with Shangy's?",
+            "doc_ids": [
+              "Javad Hadian|||3",
+              "Javad Hadian|||4",
+              "Javad Hadian|||2"
+            ],
+            "texts": [
+              " The agreement entitled Shangy's to distribution rights to seventeen Pennsylvania counties.",
+              " In 2004, Hadian sued InBev, the world's largest beer producer, for allegedly violating the 1998 agreement.",
+              " In 1998, Shangy's became the distributor of Hoegaarden, a popular Belgian beer."
+            ],
+            "stream_a_score": 0.8378
+          },
+          {
+            "step": 1,
+            "query": "What is the name of the company which acquired, in 2008, the world's largest beer producer that broke a distribution aggreement with Shangy's? Shangy seventeen Pennsylvania 2004 Hadian",
+            "doc_ids": [
+              "Javad Hadian|||0",
+              "All or Nothing Brewhouse|||1",
+              "All or Nothing Brewhouse|||6"
+            ],
+            "texts": [
+              "Javad Hadian is an American entrepreneur and owner of Shangy's, a beer distributor founded in 1980 in Emmaus, Pennsylvania.",
+              " The company's mission is to be the #1 wheat beer producer in Canada.",
+              " The company was founded as Underdog's Brewhouse but, due to a trademark dispute with another craft beer producer, All or Nothing choose to change their name to All or Nothing Brewhouse to avoid a lengthy court battle."
+            ],
+            "stream_a_score": 0.8465
+          }
+        ],
+        "later_steps_in_saved_trajectory": [
+          {
+            "step": 2,
+            "coverage_fraction": 0.5,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.8611
+          },
+          {
+            "step": 3,
+            "coverage_fraction": 0.5,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.8483
+          },
+          {
+            "step": 4,
+            "coverage_fraction": 0.5,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.8483
+          },
+          {
+            "step": 5,
+            "coverage_fraction": 1.0,
+            "evidence_sufficient": true,
+            "stream_a_score": 0.8483
+          }
+        ],
+        "evidence_eventually_sufficient_within_budget": true,
+        "first_later_sufficient_step": 5,
+        "semantic_only_stopping_step": 0,
+        "semantic_only_sufficient": false
+      },
+      {
+        "question_id": "5ab6aa4c55429953192ad359",
+        "question": "In the NASA mission where Moon trees were taken into space, what was the nickname of the Command Module?",
+        "answer_not_used_as_a_feature": "\"Kitty Hawk\"",
+        "stopping_step": 1,
+        "n_loops": 2,
+        "coverage_at_stop": 0.5,
+        "stream_a_score": 0.8200744986534119,
+        "stream_a_mode": "cosine_similarity_fallback",
+        "stream_b": {
+          "new_entity_count": 15.0,
+          "new_entity_ratio": 0.8333333333333334,
+          "doc_overlap_ratio": 0.0,
+          "new_doc_count": 3.0,
+          "score_margin": 0.2731578665231667,
+          "saturation_flag": 0.0,
+          "step": 1.0
+        },
+        "stop_probability": 0.4019907377485153,
+        "threshold": 0.35,
+        "decision": "STOP",
+        "covered_facts": [
+          {
+            "title": "Moon tree",
+            "sent_idx": 0,
+            "text": "Moon trees are trees grown from 500 seeds taken into orbit around the Moon by Stuart Roosa during the Apollo 14 mission in 1971."
+          }
+        ],
+        "missing_facts": [
+          {
+            "title": "Stuart Roosa",
+            "sent_idx": 2,
+            "text": " While Shepard and Mitchell spent two days on the lunar surface, Roosa conducted experiments from orbit in the Command Module \"Kitty Hawk\"."
+          }
+        ],
+        "retrieved_so_far": [
+          {
+            "step": 0,
+            "query": "In the NASA mission where Moon trees were taken into space, what was the nickname of the Command Module?",
+            "doc_ids": [
+              "Moon tree|||0",
+              "Moon tree|||2",
+              "Moon Machines|||2"
+            ],
+            "texts": [
+              "Moon trees are trees grown from 500 seeds taken into orbit around the Moon by Stuart Roosa during the Apollo 14 mission in 1971.",
+              " Seeds for the experiment were chosen from five different types of trees: Loblolly Pine, Sycamore, Sweetgum, Redwood, and Douglas Fir.",
+              " It was created by the team who made \"In the Shadow of the Moon\" in association with NASA to commemorate the agency's fiftieth anniversary in 2008."
+            ],
+            "stream_a_score": 0.7772
+          },
+          {
+            "step": 1,
+            "query": "In the NASA mission where Moon trees were taken into space, what was the nickname of the Command Module? Moon 500 Stuart Roosa Apollo 1971",
+            "doc_ids": [
+              "Stuart Roosa|||0",
+              "Stuart Roosa|||1",
+              "Apollo 16|||0"
+            ],
+            "texts": [
+              "Stuart Allen \"Stu\" Roosa (August 16, 1933 \u2013 December 12, 1994), (Col, USAF), was an American aeronautical engineer, United States Air Force pilot, test pilot, and NASA astronaut, who was the Command Module Pilot for the Apollo 14 mission.",
+              " The mission lasted from January 31 to February 9, 1971 and was the third mission to land astronauts (Alan Shepard and Edgar Mitchell) on the Moon.",
+              "Apollo 16 was the tenth manned mission in the United States Apollo space program, the fifth and penultimate to land on the Moon and the first to land in the lunar highlands."
+            ],
+            "stream_a_score": 0.8201
+          }
+        ],
+        "later_steps_in_saved_trajectory": [
+          {
+            "step": 2,
+            "coverage_fraction": 0.5,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.8144
+          },
+          {
+            "step": 3,
+            "coverage_fraction": 0.5,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.8144
+          },
+          {
+            "step": 4,
+            "coverage_fraction": 0.5,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.8144
+          },
+          {
+            "step": 5,
+            "coverage_fraction": 0.5,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.8144
+          }
+        ],
+        "evidence_eventually_sufficient_within_budget": false,
+        "first_later_sufficient_step": null,
+        "semantic_only_stopping_step": 0,
+        "semantic_only_sufficient": false
+      },
+      {
+        "question_id": "5ae528ed5542993aec5ec16e",
+        "question": "What is the name of the film directed by Alex Cox  adapted from a 1606 play starring Diana Quick as the Dutchess?",
+        "answer_not_used_as_a_feature": "Revengers Tragedy",
+        "stopping_step": 2,
+        "n_loops": 3,
+        "coverage_at_stop": 0.3333333333333333,
+        "stream_a_score": 0.771791398525238,
+        "stream_a_mode": "cosine_similarity_fallback",
+        "stream_b": {
+          "new_entity_count": 14.0,
+          "new_entity_ratio": 0.8235294117647058,
+          "doc_overlap_ratio": 0.0,
+          "new_doc_count": 3.0,
+          "score_margin": 0.11444602942754942,
+          "saturation_flag": 0.0,
+          "step": 2.0
+        },
+        "stop_probability": 0.46033520096398184,
+        "threshold": 0.35,
+        "decision": "STOP",
+        "covered_facts": [
+          {
+            "title": "Diana Quick",
+            "sent_idx": 0,
+            "text": "Diana Marilyn Quick (born 23 November 1946) is an English actress."
+          }
+        ],
+        "missing_facts": [
+          {
+            "title": "Revengers Tragedy",
+            "sent_idx": 0,
+            "text": "Revengers Tragedy is a film adaptation of the 1606 play \"The Revenger's Tragedy\" (attributed to Thomas Middleton in the credits, following the current scholarly consensus)."
+          },
+          {
+            "title": "Revengers Tragedy",
+            "sent_idx": 2,
+            "text": " The film stars Christopher Eccleston as the revenge-obsessed Vindice, with Derek Jacobi as the evil Duke, Eddie Izzard as his lecherous son Lussurioso, Diana Quick as the Duchess, Andrew Schofield as Vindice's brother Carlo (a version of the play's Hippolito), Carla Henry as his virtuous sister Castiza, and Marc Warren and Justin Salinger as the Duchess's sons Supervacuo and Ambitioso."
+          }
+        ],
+        "retrieved_so_far": [
+          {
+            "step": 0,
+            "query": "What is the name of the film directed by Alex Cox  adapted from a 1606 play starring Diana Quick as the Dutchess?",
+            "doc_ids": [
+              "Revengers Tragedy|||1",
+              "Searchers 2.0|||0",
+              "Repo Chick|||0"
+            ],
+            "texts": [
+              " It was directed by Alex Cox and adapted for the screen by Cox's fellow Liverpudlian, Frank Cottrell Boyce.",
+              "Searchers 2.0 is a 2007 road film directed by Alex Cox.",
+              "Repo Chick is a 2009 American comedy film written and directed by Alex Cox."
+            ],
+            "stream_a_score": 0.6578
+          },
+          {
+            "step": 1,
+            "query": "What is the name of the film directed by Alex Cox  adapted from a 1606 play starring Diana Quick as the Dutchess? Alex Cox Cox Liverpudlian Frank Cottrell Boyce 2.0",
+            "doc_ids": [
+              "Antony and Cleopatra (1974 TV drama)|||0",
+              "The Orchid House (TV serial)|||1",
+              "Diana Quick|||0"
+            ],
+            "texts": [
+              "Antony and Cleopatra is a 1974 British videotaped television production of William Shakespeare's 1606 play of the same name, produced by ATV (which was distributed internationally by ITC) starring Richard Johnson as Mark Antony, Janet Suzman as Cleopatra, and Patrick Stewart as Enobarbus.",
+              " Its cast featured Diana Quick, Madge Sinclair, Nigel Terry, Elizabeth Hurley, Kate Buffery and Frances Barber, and was based on Phyllis Shand Allfrey's only novel of the same name.",
+              "Diana Marilyn Quick (born 23 November 1946) is an English actress."
+            ],
+            "stream_a_score": 0.7445
+          },
+          {
+            "step": 2,
+            "query": "What is the name of the film directed by Alex Cox  adapted from a 1606 play starring Diana Quick as the Dutchess? Antony Cleopatra 1974 British William Shakespeare's",
+            "doc_ids": [
+              "King Lear (1916 film)|||1",
+              "Where Sinners Meet|||1",
+              "Tread Softly Stranger|||0"
+            ],
+            "texts": [
+              " Based on the 1606 play, the film is one of a spate of Shakespearean films produced at the time to coincide with the 300th anniversary celebrations of William Shakespeare's death.",
+              " It was adapted by writer Henry William Hanemann from Clara Beranger's 1927 movie \"The Little Adventuress\", which in turn was a rewrite from the 1921 British play \"The Dover Road\" by A. A. Milne.",
+              "Tread Softly Stranger is a 1958 British crime drama directed by Gordon Parry and starring Diana Dors, George Baker and Terence Morgan."
+            ],
+            "stream_a_score": 0.7718
+          }
+        ],
+        "later_steps_in_saved_trajectory": [
+          {
+            "step": 3,
+            "coverage_fraction": 0.6666666666666666,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.7718
+          },
+          {
+            "step": 4,
+            "coverage_fraction": 1.0,
+            "evidence_sufficient": true,
+            "stream_a_score": 0.7718
+          },
+          {
+            "step": 5,
+            "coverage_fraction": 1.0,
+            "evidence_sufficient": true,
+            "stream_a_score": 0.7718
+          }
+        ],
+        "evidence_eventually_sufficient_within_budget": true,
+        "first_later_sufficient_step": 4,
+        "semantic_only_stopping_step": 0,
+        "semantic_only_sufficient": false
+      },
+      {
+        "question_id": "5a8b99a45542997f31a41d7f",
+        "question": "Who played the female lead in a 2007 Indian Telugu film that was an unofficial copy of a remake of Lina Wertmuller's 1974 film?",
+        "answer_not_used_as_a_feature": "Neha Sharma",
+        "stopping_step": 2,
+        "n_loops": 3,
+        "coverage_at_stop": 0.6666666666666666,
+        "stream_a_score": 0.7187389433383942,
+        "stream_a_mode": "cosine_similarity_fallback",
+        "stream_b": {
+          "new_entity_count": 11.0,
+          "new_entity_ratio": 0.8461538461538461,
+          "doc_overlap_ratio": 0.0,
+          "new_doc_count": 3.0,
+          "score_margin": 0.04273001688907724,
+          "saturation_flag": 0.0,
+          "step": 2.0
+        },
+        "stop_probability": 0.40062821115021735,
+        "threshold": 0.35,
+        "decision": "STOP",
+        "covered_facts": [
+          {
+            "title": "Chirutha",
+            "sent_idx": 1,
+            "text": " This film is an unofficial copy of Guy Ritchie's 2002 film, \"Swept Away\"."
+          },
+          {
+            "title": "Swept Away (2002 film)",
+            "sent_idx": 1,
+            "text": " The film is a remake of Lina Wertm\u00fcller's 1974 Italian film of the same name."
+          }
+        ],
+        "missing_facts": [
+          {
+            "title": "Chirutha",
+            "sent_idx": 3,
+            "text": " Delhi-based model Neha Sharma plays the female lead with Ashish Vidyarthi, Prakash Raj and Brahmanandam playing supporting roles."
+          }
+        ],
+        "retrieved_so_far": [
+          {
+            "step": 0,
+            "query": "Who played the female lead in a 2007 Indian Telugu film that was an unofficial copy of a remake of Lina Wertmuller's 1974 film?",
+            "doc_ids": [
+              "Swept Away (2002 film)|||1",
+              "Chirutha|||1",
+              "Vijayadasami (film)|||0"
+            ],
+            "texts": [
+              " The film is a remake of Lina Wertm\u00fcller's 1974 Italian film of the same name.",
+              " This film is an unofficial copy of Guy Ritchie's 2002 film, \"Swept Away\".",
+              "Vijayadasami is a 2007 Indian Telugu action film directed by V. Samudra."
+            ],
+            "stream_a_score": 0.7116
+          },
+          {
+            "step": 1,
+            "query": "Who played the female lead in a 2007 Indian Telugu film that was an unofficial copy of a remake of Lina Wertmuller's 1974 film? Lina Wertm\u00fcller's 1974 Italian Guy Ritchie's 2002",
+            "doc_ids": [
+              "Swept Away (2002 film)|||0",
+              "Swept Away (2002 film)|||2",
+              "Shruti Haasan filmography|||4"
+            ],
+            "texts": [
+              "Swept Away is a 2002 romantic comedy film written and directed by Guy Ritchie.",
+              " The film stars Ritchie's then-wife Madonna and Adriano Giannini (the son of Giancarlo Giannini, the actor who played the role in the original film) with a supporting cast featuring Bruce Greenwood, Jeanne Tripplehorn, and Elizabeth Banks.",
+              " Haasan's first major appearance was in Soham Shah's Hindi film \"Luck\" (2009), in which she played a dual role of a woman avenging her twin sister's death."
+            ],
+            "stream_a_score": 0.7109
+          },
+          {
+            "step": 2,
+            "query": "Who played the female lead in a 2007 Indian Telugu film that was an unofficial copy of a remake of Lina Wertmuller's 1974 film? Swept Away Guy Ritchie Ritchie Madonna Adriano Giannini",
+            "doc_ids": [
+              "Anushka Shetty filmography|||7",
+              "Chirutha|||0",
+              "Simhasanam (1986 film)|||0"
+            ],
+            "texts": [
+              " Her next release that year was \"Billa\", a Telugu remake of the 2007 Tamil film of the same name.",
+              "Chirutha (English: \"Leopard\") is a 2007 Indian Telugu action film directed by Puri Jagannadh.",
+              "Simhasanam or Simhaasanam is a South Indian Telugu film released in 1986 starring super star Krishna, who also directed the film."
+            ],
+            "stream_a_score": 0.7187
+          }
+        ],
+        "later_steps_in_saved_trajectory": [
+          {
+            "step": 3,
+            "coverage_fraction": 0.6666666666666666,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.7162
+          },
+          {
+            "step": 4,
+            "coverage_fraction": 0.6666666666666666,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.7162
+          },
+          {
+            "step": 5,
+            "coverage_fraction": 0.6666666666666666,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.7162
+          }
+        ],
+        "evidence_eventually_sufficient_within_budget": false,
+        "first_later_sufficient_step": null,
+        "semantic_only_stopping_step": 0,
+        "semantic_only_sufficient": false
+      },
+      {
+        "question_id": "5ae588cb55429960a22e0300",
+        "question": "Which plant, the Chaerophyllum or the Cryptanthus, can be found in various places across the world?",
+        "answer_not_used_as_a_feature": "Chaerophyllum",
+        "stopping_step": 2,
+        "n_loops": 3,
+        "coverage_at_stop": 0.5,
+        "stream_a_score": 0.857357919216156,
+        "stream_a_mode": "cosine_similarity_fallback",
+        "stream_b": {
+          "new_entity_count": 14.0,
+          "new_entity_ratio": 0.9333333333333333,
+          "doc_overlap_ratio": 0.0,
+          "new_doc_count": 3.0,
+          "score_margin": 0.053684184528987065,
+          "saturation_flag": 0.0,
+          "step": 2.0
+        },
+        "stop_probability": 0.42588509784905243,
+        "threshold": 0.35,
+        "decision": "STOP",
+        "covered_facts": [
+          {
+            "title": "Chaerophyllum",
+            "sent_idx": 0,
+            "text": "Chaerophyllum is a genus of flowering plant in the Apiaceae, with 35 species native to Europe, Asia, North America, and northern Africa."
+          }
+        ],
+        "missing_facts": [
+          {
+            "title": "Cryptanthus",
+            "sent_idx": 3,
+            "text": " All species of this genus are endemic to Brazil."
+          }
+        ],
+        "retrieved_so_far": [
+          {
+            "step": 0,
+            "query": "Which plant, the Chaerophyllum or the Cryptanthus, can be found in various places across the world?",
+            "doc_ids": [
+              "Chaerophyllum elegans|||0",
+              "Leontodon taraxacoides|||1",
+              "Ground stable barn|||0"
+            ],
+            "texts": [
+              "Chaerophyllum elegans is a flowering plant species in the genus \"Chaerophyllum\" found in the Alps from Switzerland, France and Italy.",
+              " It is native to Europe and North Africa but it can be found in many other places across the globe as an introduced species and often a noxious weed.",
+              "Ground stable barns are a relatively modern type of barn design found in many places across the United States."
+            ],
+            "stream_a_score": 0.8281
+          },
+          {
+            "step": 1,
+            "query": "Which plant, the Chaerophyllum or the Cryptanthus, can be found in various places across the world? Chaerophyllum Alps Switzerland France Italy",
+            "doc_ids": [
+              "Chaerophyllum|||0",
+              "Chaerophyllum|||1",
+              "Angiopteris evecta|||1"
+            ],
+            "texts": [
+              "Chaerophyllum is a genus of flowering plant in the Apiaceae, with 35 species native to Europe, Asia, North America, and northern Africa.",
+              " It includes the cultivated root vegetable \"Chaerophyllum bulbosum\" (turnip rooted chervil).",
+              " Also found growing in nearby islands such as Borneo, Sumatra, New Guinea and various places in Polynesia, Melanesia and Madagascar."
+            ],
+            "stream_a_score": 0.8606
+          },
+          {
+            "step": 2,
+            "query": "Which plant, the Chaerophyllum or the Cryptanthus, can be found in various places across the world? Apiaceae 35 Asia North America Africa",
+            "doc_ids": [
+              "Quakers in Europe|||1",
+              "Hindu Jarrals in Jammu|||14",
+              "Mary Hanford Ford|||6"
+            ],
+            "texts": [
+              " Small Quaker groups were planted in various places across Europe during this early period (For instance, see the Stephen Crisp article).",
+              " Doda ,Chak Jarralan in nowshera and across the rajouri and some places in jammu the main families of Hindu Jarral Rajput are found and the Muslim Jarrals are found in Azad Kashmir, Noweshra and Rajouri-poonch.",
+              " In 1907 Ford went on Bah\u00e1'\u00ed pilgrimage, in 1910 she started writing Bah\u00e1'\u00ed books such as \"The Oriental Rose\", and traveled with `Abdu'l-Bah\u00e1 during some of his journeys in various places in Europe and then America."
+            ],
+            "stream_a_score": 0.8574
+          }
+        ],
+        "later_steps_in_saved_trajectory": [
+          {
+            "step": 3,
+            "coverage_fraction": 0.5,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.8574
+          },
+          {
+            "step": 4,
+            "coverage_fraction": 0.5,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.8574
+          },
+          {
+            "step": 5,
+            "coverage_fraction": 0.5,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.8574
+          }
+        ],
+        "evidence_eventually_sufficient_within_budget": false,
+        "first_later_sufficient_step": null,
+        "semantic_only_stopping_step": 0,
+        "semantic_only_sufficient": false
+      },
+      {
+        "question_id": "5ae5cf625542996de7b71a22",
+        "question": "What sports team included both of the brothers Case McCoy and Colt McCoy during different years?",
+        "answer_not_used_as_a_feature": "University of Texas Longhorns",
+        "stopping_step": 1,
+        "n_loops": 2,
+        "coverage_at_stop": 0.75,
+        "stream_a_score": 0.8586379885673523,
+        "stream_a_mode": "cosine_similarity_fallback",
+        "stream_b": {
+          "new_entity_count": 24.0,
+          "new_entity_ratio": 0.8888888888888888,
+          "doc_overlap_ratio": 0.0,
+          "new_doc_count": 3.0,
+          "score_margin": 0.4236787068404022,
+          "saturation_flag": 0.0,
+          "step": 1.0
+        },
+        "stop_probability": 0.4975735285860042,
+        "threshold": 0.35,
+        "decision": "STOP",
+        "covered_facts": [
+          {
+            "title": "Case McCoy",
+            "sent_idx": 0,
+            "text": "Casey Burl \"Case\" McCoy (born February 12, 1990) is a former American football quarterback for the University of Texas Longhorns football team."
+          },
+          {
+            "title": "Case McCoy",
+            "sent_idx": 2,
+            "text": " He is also known as the younger brother of NFL quarterback Colt McCoy."
+          },
+          {
+            "title": "Colt McCoy",
+            "sent_idx": 0,
+            "text": "Daniel \"Colt\" McCoy (born September 5, 1986) is an American football quarterback for the Washington Redskins of the National Football League (NFL)."
+          }
+        ],
+        "missing_facts": [
+          {
+            "title": "Colt McCoy",
+            "sent_idx": 1,
+            "text": " He was drafted by the Cleveland Browns in the third round of the 2010 NFL Draft, after playing college football for the University of Texas."
+          }
+        ],
+        "retrieved_so_far": [
+          {
+            "step": 0,
+            "query": "What sports team included both of the brothers Case McCoy and Colt McCoy during different years?",
+            "doc_ids": [
+              "Case McCoy|||2",
+              "Case McCoy|||0",
+              "David Neill|||2"
+            ],
+            "texts": [
+              " He is also known as the younger brother of NFL quarterback Colt McCoy.",
+              "Casey Burl \"Case\" McCoy (born February 12, 1990) is a former American football quarterback for the University of Texas Longhorns football team.",
+              " This record was tied in 2006 by Colt McCoy of the Texas Longhorns, and broken the following season by Sam Bradford of Oklahoma."
+            ],
+            "stream_a_score": 0.8672
+          },
+          {
+            "step": 1,
+            "query": "What sports team included both of the brothers Case McCoy and Colt McCoy during different years? NFL Colt McCoy Casey Burl February 12, 1990 American",
+            "doc_ids": [
+              "Colt McCoy|||0",
+              "Walter Camp Award|||1",
+              "Colt clan incest case|||0"
+            ],
+            "texts": [
+              "Daniel \"Colt\" McCoy (born September 5, 1986) is an American football quarterback for the Washington Redskins of the National Football League (NFL).",
+              " Three players have won the award twice: Colt McCoy of the University of Texas in 2008 and 2009, Archie Griffin of Ohio State in 1974 and 1975, and O. J. Simpson of USC in 1967 and 1968.",
+              "The Colt family incest case, dubbed by media as the Colt incest clan, is an Australian family discovered in 2012 to have been engaging in four generations of incest beginning with \"Tim and June Colt,\" a brother and sister who emigrated from New Zealand in the 1970s."
+            ],
+            "stream_a_score": 0.8586
+          }
+        ],
+        "later_steps_in_saved_trajectory": [
+          {
+            "step": 2,
+            "coverage_fraction": 0.75,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.855
+          },
+          {
+            "step": 3,
+            "coverage_fraction": 0.75,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.855
+          },
+          {
+            "step": 4,
+            "coverage_fraction": 0.75,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.855
+          },
+          {
+            "step": 5,
+            "coverage_fraction": 0.75,
+            "evidence_sufficient": false,
+            "stream_a_score": 0.855
+          }
+        ],
+        "evidence_eventually_sufficient_within_budget": false,
+        "first_later_sufficient_step": null,
+        "semantic_only_stopping_step": 0,
+        "semantic_only_sufficient": false
+      }
+    ],
+    "normal_test_dual_better_than_semantic_only": [
+      {
+        "question_id": "5a8d12ca5542994ba4e3dbe2",
+        "question": "In what city is the company that Fastjet Tanzania was originally founded as a part of prior to rebranding based?",
+        "semantic_only_step": 0,
+        "semantic_only_coverage": 0.5,
+        "semantic_only_score": 0.9087829291820526,
+        "dual_step": 2,
+        "dual_coverage": 1.0,
+        "dual_sufficient": true,
+        "dual_success_early_stop": true,
+        "dual_stop_probability": 0.41048512901303236,
+        "why_dual_waited": [
+          {
+            "step": 0,
+            "stream_a_score": 0.9088,
+            "new_entity_count": 7.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": false,
+            "semantic_only_would_have_stopped_here": true
+          },
+          {
+            "step": 1,
+            "stream_a_score": 0.8695,
+            "new_entity_count": 11.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          },
+          {
+            "step": 2,
+            "stream_a_score": 0.8649,
+            "new_entity_count": 14.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          }
+        ]
+      },
+      {
+        "question_id": "5ab7f6d35542993667794070",
+        "question": "What is the name of the Australian specialist electronic music magazine that features avant-rock, experimental sound art, and experimental hip hop?",
+        "semantic_only_step": 0,
+        "semantic_only_coverage": 0.6666666666666666,
+        "semantic_only_score": 0.7374351620674133,
+        "dual_step": 3,
+        "dual_coverage": 1.0,
+        "dual_sufficient": true,
+        "dual_success_early_stop": true,
+        "dual_stop_probability": 0.6397505396966484,
+        "why_dual_waited": [
+          {
+            "step": 0,
+            "stream_a_score": 0.7374,
+            "new_entity_count": 2.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": false,
+            "semantic_only_would_have_stopped_here": true
+          },
+          {
+            "step": 1,
+            "stream_a_score": 0.8323,
+            "new_entity_count": 1.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          },
+          {
+            "step": 2,
+            "stream_a_score": 0.8026,
+            "new_entity_count": 5.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          },
+          {
+            "step": 3,
+            "stream_a_score": 0.8026,
+            "new_entity_count": 1.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          }
+        ]
+      },
+      {
+        "question_id": "5a86769c5542994775f60776",
+        "question": "Armageddon in Retrospect was written by the author who was best known for what 1969 satire novel?",
+        "semantic_only_step": 0,
+        "semantic_only_coverage": 0.5,
+        "semantic_only_score": 0.8702735900878906,
+        "dual_step": 3,
+        "dual_coverage": 1.0,
+        "dual_sufficient": true,
+        "dual_success_early_stop": true,
+        "dual_stop_probability": 0.5641571246651903,
+        "why_dual_waited": [
+          {
+            "step": 0,
+            "stream_a_score": 0.8703,
+            "new_entity_count": 5.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": false,
+            "semantic_only_would_have_stopped_here": true
+          },
+          {
+            "step": 1,
+            "stream_a_score": 0.8222,
+            "new_entity_count": 10.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": false,
+            "semantic_only_would_have_stopped_here": false
+          },
+          {
+            "step": 2,
+            "stream_a_score": 0.8074,
+            "new_entity_count": 5.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          },
+          {
+            "step": 3,
+            "stream_a_score": 0.8074,
+            "new_entity_count": 13.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          }
+        ]
+      },
+      {
+        "question_id": "5a7b68525542997c3ec97151",
+        "question": "What band has been around longer, Mazzy Star of Pendragon?",
+        "semantic_only_step": 0,
+        "semantic_only_coverage": 0.5,
+        "semantic_only_score": 0.7752284407615662,
+        "dual_step": 2,
+        "dual_coverage": 1.0,
+        "dual_sufficient": true,
+        "dual_success_early_stop": true,
+        "dual_stop_probability": 0.4410659000103765,
+        "why_dual_waited": [
+          {
+            "step": 0,
+            "stream_a_score": 0.7752,
+            "new_entity_count": 10.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": false,
+            "semantic_only_would_have_stopped_here": true
+          },
+          {
+            "step": 1,
+            "stream_a_score": 0.8471,
+            "new_entity_count": 5.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": false,
+            "semantic_only_would_have_stopped_here": false
+          },
+          {
+            "step": 2,
+            "stream_a_score": 0.8246,
+            "new_entity_count": 9.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          }
+        ]
+      },
+      {
+        "question_id": "5a7e618155429949594199b0",
+        "question": "New York State Route 9R rejoins its parent in a hamlet located  in what New York County?",
+        "semantic_only_step": 0,
+        "semantic_only_coverage": 0.6666666666666666,
+        "semantic_only_score": 0.9191009998321533,
+        "dual_step": 1,
+        "dual_coverage": 1.0,
+        "dual_sufficient": true,
+        "dual_success_early_stop": true,
+        "dual_stop_probability": 0.4590293235929519,
+        "why_dual_waited": [
+          {
+            "step": 0,
+            "stream_a_score": 0.9191,
+            "new_entity_count": 12.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": false,
+            "semantic_only_would_have_stopped_here": true
+          },
+          {
+            "step": 1,
+            "stream_a_score": 0.8679,
+            "new_entity_count": 7.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          }
+        ]
+      },
+      {
+        "question_id": "5a7796e05542992a6e59df0f",
+        "question": "What country is the theme park served by the Huis Ten Bosch train service themed on?",
+        "semantic_only_step": 0,
+        "semantic_only_coverage": 0.3333333333333333,
+        "semantic_only_score": 0.7656013071537018,
+        "dual_step": 1,
+        "dual_coverage": 1.0,
+        "dual_sufficient": true,
+        "dual_success_early_stop": true,
+        "dual_stop_probability": 0.3855490277222852,
+        "why_dual_waited": [
+          {
+            "step": 0,
+            "stream_a_score": 0.7656,
+            "new_entity_count": 5.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": false,
+            "semantic_only_would_have_stopped_here": true
+          },
+          {
+            "step": 1,
+            "stream_a_score": 0.8532,
+            "new_entity_count": 10.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          }
+        ]
+      },
+      {
+        "question_id": "5a8ed10b5542995085b374a0",
+        "question": "Olivia DeJonge starred in an American horror film directed by Shyamalan called what",
+        "semantic_only_step": 0,
+        "semantic_only_coverage": 0.5,
+        "semantic_only_score": 0.774545818567276,
+        "dual_step": 1,
+        "dual_coverage": 1.0,
+        "dual_sufficient": true,
+        "dual_success_early_stop": true,
+        "dual_stop_probability": 0.4010448064988382,
+        "why_dual_waited": [
+          {
+            "step": 0,
+            "stream_a_score": 0.7745,
+            "new_entity_count": 19.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": false,
+            "semantic_only_would_have_stopped_here": true
+          },
+          {
+            "step": 1,
+            "stream_a_score": 0.7447,
+            "new_entity_count": 17.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          }
+        ]
+      },
+      {
+        "question_id": "5a7f296f55429934daa2fd10",
+        "question": "Live Wire Radio will possibly be considered as a replacement for a variety show created in what year?",
+        "semantic_only_step": 0,
+        "semantic_only_coverage": 0.5,
+        "semantic_only_score": 0.7820834815502167,
+        "dual_step": 1,
+        "dual_coverage": 1.0,
+        "dual_sufficient": true,
+        "dual_success_early_stop": true,
+        "dual_stop_probability": 0.3947725388461184,
+        "why_dual_waited": [
+          {
+            "step": 0,
+            "stream_a_score": 0.7821,
+            "new_entity_count": 11.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": false,
+            "semantic_only_would_have_stopped_here": true
+          },
+          {
+            "step": 1,
+            "stream_a_score": 0.7487,
+            "new_entity_count": 10.0,
+            "doc_overlap_ratio": 0.0,
+            "saturation_flag": 0.0,
+            "evidence_sufficient": true,
+            "semantic_only_would_have_stopped_here": false
+          }
+        ]
+      }
+    ]
+  }
+}

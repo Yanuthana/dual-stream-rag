@@ -1,7 +1,11 @@
 """data_loader.py — Load and partition HotpotQA questions from the pre-sampled gold JSON.
 
-The gold JSON ships with this project at:
-  data/hotpot_n100_seed42.gold.json
+The prototype gold JSON is:
+  data/hotpot_n200_seed42.gold.json
+
+The first 100 records are the original seed-42 development sample
+(data/hotpot_n100_seed42.gold.json). The next 40 are validation and the
+last 60 are test. scripts/prepare_data.py writes that file.
 
 Each record contains:
   _id, question, answer, type, level, supporting_facts, context
@@ -32,7 +36,7 @@ def load_gold_json(path: str | Path) -> list[HotpotRecord]:
     """Load the pre-sampled HotpotQA gold JSON.
 
     Args:
-        path: Absolute or relative path to hotpot_n100_seed42.gold.json.
+        path: Absolute or relative path to the HotpotQA gold JSON.
 
     Returns:
         List of dicts, one per question.  Order is preserved (seed-42 order).
@@ -45,7 +49,7 @@ def load_gold_json(path: str | Path) -> list[HotpotRecord]:
     if not path.exists():
         raise FileNotFoundError(
             f"Gold JSON not found at {path}.\n"
-            "Expected data/hotpot_n100_seed42.gold.json inside this project."
+            "Run scripts/prepare_data.py to build data/hotpot_n200_seed42.gold.json."
         )
 
     with path.open("r", encoding="utf-8") as fh:
@@ -202,7 +206,7 @@ if __name__ == "__main__":
     import sys
     from pathlib import Path
 
-    gold_path = Path(__file__).parent.parent / "data" / "hotpot_n100_seed42.gold.json"
+    gold_path = Path(__file__).parent.parent / "data" / "hotpot_n200_seed42.gold.json"
     print(f"Loading from {gold_path}")
     records = load_gold_json(gold_path)
     print(f"Loaded {len(records)} records.")

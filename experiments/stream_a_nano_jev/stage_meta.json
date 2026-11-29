@@ -1,0 +1,27 @@
+{
+  "nano_jev": {
+    "load_time_s": 2.591662291999455,
+    "parameter_count": 33360385,
+    "version": "1.0",
+    "repo": "sdmlai/nano-jev",
+    "revision_requested": "v1.0",
+    "max_length": 512,
+    "temperatures": {
+      "grounded": 1.3809279203414917,
+      "relevance": 1.2952309846878052,
+      "sufficient": 1.3471229076385498
+    },
+    "device": "cpu",
+    "rss_before_load_mb": 361.28125,
+    "question_template": "Does the context contain enough information to answer: {query}",
+    "options": [
+      "yes",
+      "no"
+    ],
+    "instructions": "Uses Nano-JEV built-in sufficient decision. State is formatted passages `[i] title: text`. No gold answer or supporting-fact ids are provided. Score = calibrated P(yes).",
+    "rss_after_load_mb": 694.859375,
+    "rss_peak_mb": 707.796875,
+    "memory_increase_mb": 346.515625,
+    "runtime_s": 227.8081877909999
+  }
+}

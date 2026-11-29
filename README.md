@@ -12,6 +12,10 @@ Retrieval-Augmented Generation (RAG) under changing retrieval conditions.
 > system. All results are from real HotpotQA questions with annotated supporting facts.
 > No values are hardcoded or fabricated.
 
+The original 100-question run, its settings, and the read-only check that leaves
+`outputs/` unchanged are documented in [REPRODUCTION.md](REPRODUCTION.md).
+`config.yaml` in this tree is the later 200-question setup.
+
 ---
 
 ## Architecture
@@ -74,10 +78,11 @@ python -m spacy download en_core_web_sm
 
 ### 2. Verify the gold data is present
 
-The 100 HotpotQA questions (context and supporting facts, seed 42) ship with this project:
+The 200-question prototype is built from the HotpotQA development distractor split. The original 100 seed-42 questions are the training set. Preparation draws 40 validation and 60 test questions from the remaining development questions:
 
 ```bash
-ls data/hotpot_n100_seed42.gold.json
+python scripts/prepare_data.py --config config.yaml --force
+ls data/hotpot_n200_seed42.gold.json data/splits.json
 ```
 
 ### 3. Debug run (20 questions — ~3 minutes total)
@@ -92,7 +97,7 @@ python scripts/train_controller.py --config config.yaml --condition ranking_degr
 python scripts/run_experiments.py --config config.yaml
 ```
 
-### 4. Full run (100 questions — ~10 minutes total)
+### 4. Full run (200 questions)
 
 ```bash
 # Edit config.yaml: set mode: full
@@ -153,7 +158,7 @@ print(df.to_string(index=False))
 Edit `config.yaml` to change experiment settings:
 
 ```yaml
-mode: full      # "debug" (20 questions) | "full" (100 questions)
+mode: full      # "debug" (20 questions) | "full" (200 questions)
 
 retrieval:
   top_k: 3       # documents per BM25 loop
@@ -192,9 +197,9 @@ After a full run:
 ## Experimental Design
 
 ### Dataset
-- HotpotQA development set (distractor split), 100 questions, seed 42.
-- Source: `data/hotpot_n100_seed42.gold.json` (pre-sampled).
-- Split: 60 train / 20 val / 20 test (question-level; no question appears in two splits).
+- HotpotQA development set (distractor split), 200 questions, seed 42.
+- Source: `data/hotpot_n200_seed42.gold.json`.
+- Split: 100 train / 40 validation / 60 test. Train is the original 100-question development sample. Validation and test are held-out questions from the same development split. No question appears in two splits.
 
 ### Ground-Truth Label
 `evidence_sufficient = True` iff **all** annotated supporting sentences from HotpotQA
@@ -224,7 +229,7 @@ steps. This underestimates the real benefit of early stopping in a live system.
 
 2. **Closed corpus:** Results do not generalise to open-corpus Wikipedia retrieval.
 
-3. **Small test set:** 20 test questions gives high statistical variance. All reported
+3. **Small test set:** 60 test questions still gives high statistical variance. All reported
    numbers should be treated as exploratory, not definitive.
 
 4. **No HALT comparison:** HALT requires a CUDA GPU with ≥16 GB VRAM and a 3B

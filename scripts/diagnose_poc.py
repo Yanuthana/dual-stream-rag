@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import yaml
 from sklearn.metrics import (
     average_precision_score,
     brier_score_loss,
@@ -789,7 +790,9 @@ def stream_a_policy_behaviour(trajectories, splits, sem_threshold: float) -> dic
 
 def main() -> None:
     splits = load_splits(ROOT / "data" / "splits.json")
-    records = load_gold_json(ROOT / "data" / "hotpot_n100_seed42.gold.json")
+    with (ROOT / "config.yaml").open(encoding="utf-8") as fh:
+        cfg = yaml.safe_load(fh)
+    records = load_gold_json(ROOT / cfg["data"]["gold_json"])
     records_by_id = {r["_id"]: r for r in records}
     trajectories = {cond: load_condition(cond) for cond in CONDITIONS}
     controller = DualStreamController.load(

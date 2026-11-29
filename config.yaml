@@ -1,14 +1,19 @@
 # Dual-Stream RAG PoC — Experiment Configuration
-# Edit this file to switch between debug (20 questions) and full (100 questions) modes.
+# Edit this file to switch between debug (20 questions) and full (200 questions) modes.
 
 mode: full  # "debug" | "full"
 
 data:
-  gold_json: "data/hotpot_n100_seed42.gold.json"
+  # 200-question prototype: the original seed-42 100, plus 100 held-out questions.
+  gold_json: "data/hotpot_n200_seed42.gold.json"
+  # Development/training questions. These stay out of validation and test.
+  development_json: "data/hotpot_n100_seed42.gold.json"
+  # Official HotpotQA development distractor split, used only to draw the extra 100.
+  hotpot_parquet: "../HALT/data/hotpotqa/hotpot_dev_distractor_validation.parquet"
   splits_file: "data/splits.json"
   seed: 42
   debug_n: 20        # number of questions used in debug mode
-  full_n: 100        # number of questions used in full mode
+  full_n: 200        # number of questions used in full mode
 
 retrieval:
   top_k: 3
@@ -44,9 +49,10 @@ classifier:
   threshold_metric: "f1_stop"
 
 splits:
-  train_frac: 0.60
-  val_frac: 0.20
-  test_frac: 0.20
+  # Prototype sizes. Counts are exact; they are not a 60/20/20 fraction of 200.
+  train_n: 100       # development set: develop the approach
+  val_n: 40          # choose score thresholds
+  test_n: 60         # measure final performance
   seed: 42
 
 robustness:

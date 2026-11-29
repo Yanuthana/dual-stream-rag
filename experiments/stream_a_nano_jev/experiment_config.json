@@ -1,0 +1,227 @@
+{
+  "profile": "full",
+  "results_are_official": true,
+  "seed": 42,
+  "eval_split": "test",
+  "val_split": "val",
+  "model": {
+    "name": "nano_jev",
+    "repo": "sdmlai/nano-jev",
+    "version_tag": "v1.0",
+    "package_version": "1.0.1",
+    "decision": "sufficient",
+    "score": "calibrated P(yes)",
+    "max_length": 512,
+    "temperatures": {
+      "grounded": 1.3809279203414917,
+      "relevance": 1.2952309846878052,
+      "sufficient": 1.3471229076385498
+    },
+    "question_template": "Does the context contain enough information to answer: {query}",
+    "device": "cpu",
+    "paid_api": false
+  },
+  "threshold": {
+    "selected_on": "normal validation only",
+    "threshold": 0.85,
+    "selection_rule": "maximise validation SUFFICIENT F1 among thresholds with false-sufficient rate <= 0.25",
+    "validation_sufficient_f1": 0.45045045045045046,
+    "validation_false_sufficient_rate": 0.24444444444444444,
+    "false_sufficient_rate_cap": 0.25
+  },
+  "truncation_summary": {
+    "normal": {
+      "n": 600,
+      "n_truncated": 246,
+      "n_support_hidden": 246,
+      "rate_truncated": 0.41
+    },
+    "distractor": {
+      "n": 600,
+      "n_truncated": 250,
+      "n_support_hidden": 242,
+      "rate_truncated": 0.4166666666666667
+    },
+    "ranking_degraded": {
+      "n": 600,
+      "n_truncated": 244,
+      "n_support_hidden": 244,
+      "rate_truncated": 0.4066666666666667
+    }
+  },
+  "contamination": {
+    "training_leakage": false,
+    "calibration_or_indist_test_overlap_n": 13,
+    "our_official_test_overlap_n": 1,
+    "notes": [
+      "Zero overlap with Nano-JEV training questions is required for a clean train/test story.",
+      "Overlap with Nano-JEV calib/test means those HotpotQA validation questions influenced temperature fitting or Nano-JEV's reported in-distribution scores. Thresholds in THIS experiment are still fit only on our validation split labels."
+    ]
+  },
+  "contamination_detail_path": "experiments/stream_a_nano_jev/contamination_audit.json",
+  "recommended_model": "nano_jev",
+  "recommendation_text": "On the saved normal test split, the best eligible deployment candidate among MiniLM, DeBERTa non-oracle, Qwen, and Nano-JEV is `nano_jev` (false-sufficient rate 0.130, SUFFICIENT F1 0.610, mean latency 104.7 ms). Contamination note: 13 of the 100 PoC questions overlap Nano-JEV's HotpotQA validation calib/test halves; none overlap its training set. Nano-JEV itself: false-sufficient rate 0.130, SUFFICIENT F1 0.610, recall 0.485. Recommendation: Nano-JEV may replace MiniLM cosine as Stream A on this evidence, after refitting the controller threshold, provided the contamination sensitivity check remains consistent.",
+  "stages": {
+    "nano_jev": {
+      "load_time_s": 2.591662291999455,
+      "parameter_count": 33360385,
+      "version": "1.0",
+      "repo": "sdmlai/nano-jev",
+      "revision_requested": "v1.0",
+      "max_length": 512,
+      "temperatures": {
+        "grounded": 1.3809279203414917,
+        "relevance": 1.2952309846878052,
+        "sufficient": 1.3471229076385498
+      },
+      "device": "cpu",
+      "rss_before_load_mb": 361.28125,
+      "question_template": "Does the context contain enough information to answer: {query}",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "instructions": "Uses Nano-JEV built-in sufficient decision. State is formatted passages `[i] title: text`. No gold answer or supporting-fact ids are provided. Score = calibrated P(yes).",
+      "rss_after_load_mb": 694.859375,
+      "rss_peak_mb": 707.796875,
+      "memory_increase_mb": 346.515625,
+      "runtime_s": 227.8081877909999
+    }
+  },
+  "hardware": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "processor": "Apple M1",
+    "machine": "arm64",
+    "python": "3.13.5",
+    "cuda_available": false,
+    "torch": "2.15.0"
+  },
+  "dataset": {
+    "name": "HotpotQA",
+    "description": "Same 100-question distractor sample and frozen splits as experiments/stream_a_comparison.",
+    "path": "data/hotpot_n100_seed42.gold.json",
+    "sha256": "3fcdb4fbc9487aadf8b5ca5619221e2420e489c63f60b03f02c430689b176da2",
+    "previous_manifest_sha256": "a065382f000cf5876e5affe49af42ad25544b14949ac80964ac12a83b2a1bb68"
+  },
+  "question_ids_by_split": {
+    "val": [
+      "5ac43e0f554299076e296d8e",
+      "5a8753d95542994846c1cd63",
+      "5ab97d0a5542996be202051e",
+      "5a7b1023554299042af8f6c2",
+      "5ac19f405542991316484b5b",
+      "5ab2659e554299340b5254b2",
+      "5adcbb815542994ed6169bde",
+      "5ae1443855429920d5234362",
+      "5adbd70c55429947ff173843",
+      "5a8b3de95542997f31a41cc3",
+      "5ae1d4e8554299234fd04312",
+      "5add566b5542995b365fab14",
+      "5a72224755429971e9dc92be",
+      "5a7e05ba5542995f4f402392",
+      "5a85f2f55542997b5ce40036",
+      "5a7a112a5542990783324e2b",
+      "5a78e9a2554299148911f995",
+      "5a84995d5542997b5ce3fee4",
+      "5a81141855429938b61422ad",
+      "5a7c8ae855429935c91b5207"
+    ],
+    "train": [
+      "5abc19705542993a06baf86e",
+      "5ac3e0f7554299194317388b",
+      "5adef1b35542993a75d263af",
+      "5abb14d85542996cc5e49f92",
+      "5ae80919554299540e5a56f6",
+      "5adc46665542994650320cc8",
+      "5a75227955429929fddd8508",
+      "5ac3d9135542995c82c4ac4c",
+      "5ae129115542990adbacf722",
+      "5ab31864554299233954ff06",
+      "5ae382ee5542992e3233c430",
+      "5adcdf455542994ed6169c11",
+      "5ac35a7e554299741d48a257",
+      "5a74f8bd5542993748c8976a",
+      "5ae22eae554299495565da30",
+      "5adf3e835542993a75d26442",
+      "5a8ee3a755429917b4a5be02",
+      "5ac0dcf25542996f0d89cc2c",
+      "5abae1055542996cc5e49ec9",
+      "5a808c215542995d8a8ddf90",
+      "5a87c13f5542996e4f30890c",
+      "5adf51e05542995534e8c78a",
+      "5aba8d4655429901930fa82b",
+      "5ae788fa55429952e35ea964",
+      "5a90997b5542995651fb51af",
+      "5ac54c435542993e66e822d1",
+      "5a7a77425542995eb53be83e",
+      "5a7153d05542994082a3e7dc",
+      "5ae361805542992e3233c3c9",
+      "5a77789d55429949eeb29e4e",
+      "5a7ce0ce554299452d57ba92",
+      "5a83411655429966c78a6b5d",
+      "5a877dd65542993e715abf79",
+      "5ab6087a554299110f2199be",
+      "5add6cf45542992ae4cec55f",
+      "5a7bb7f2554299042af8f7b6",
+      "5ab3bfd3554299233954ff99",
+      "5a70f4695542994082a3e435",
+      "5ab6bf6d55429953192ad372",
+      "5adbd1d25542994650320bf6",
+      "5ab1d6545542997061209588",
+      "5addcb215542997dc7907033",
+      "5a8c7ced5542995e66a4761c",
+      "5a72f74a55429901807daf59",
+      "5a80aeef5542992097ad301a",
+      "5ac238c555429951e9e684ab",
+      "5a8563c05542997b5ce3fff4",
+      "5a89f58f5542992e4fca84af",
+      "5a8fae205542997ba9cb32ec",
+      "5a75e62f5542992d0ec06013",
+      "5a82fe5055429966c78a6ad3",
+      "5add2df85542992ae4cec4d6",
+      "5a86ab7755429960ec39b6bf",
+      "5ac15f6c5542994d76dccdf3",
+      "5ab73b2e5542993667793f9b",
+      "5ab941c2554299743d22ea88",
+      "5ab7f2d05542993667794064",
+      "5a87106555429960ec39b71f",
+      "5ae14b5c55429920d52343aa",
+      "5ae6fee3554299572ea54670"
+    ],
+    "test": [
+      "5a77e96c5542995d8318132d",
+      "5ab985eb554299131ca42360",
+      "5ab959905542996be2020497",
+      "5a8d12ca5542994ba4e3dbe2",
+      "5ab7f6d35542993667794070",
+      "5a86769c5542994775f60776",
+      "5ae46b615542995dadf24327",
+      "5a86578755429960ec39b668",
+      "5a7b68525542997c3ec97151",
+      "5ab6aa4c55429953192ad359",
+      "5a7e618155429949594199b0",
+      "5a7796e05542992a6e59df0f",
+      "5ae528ed5542993aec5ec16e",
+      "5a8b99a45542997f31a41d7f",
+      "5ae588cb55429960a22e0300",
+      "5a8ed10b5542995085b374a0",
+      "5a8810485542997e5c09a590",
+      "5a86399e5542994775f60733",
+      "5ae5cf625542996de7b71a22",
+      "5a7f296f55429934daa2fd10"
+    ]
+  },
+  "conditions_evaluated": [
+    "normal",
+    "distractor",
+    "ranking_degraded"
+  ],
+  "production_code_modified": false,
+  "previous_stream_a_results_modified": false,
+  "api_cost_usd": 0.0,
+  "reproduction_commands": [
+    "python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && pip install nano-jev && python -m spacy download en_core_web_sm",
+    "python experiments/stream_a_nano_jev/run_nano_jev.py --profile smoke",
+    "python experiments/stream_a_nano_jev/run_nano_jev.py --profile full"
+  ]
+}

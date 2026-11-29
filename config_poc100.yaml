@@ -1,0 +1,63 @@
+# Dual-Stream RAG PoC — Experiment Configuration
+# Edit this file to switch between debug (20 questions) and full (100 questions) modes.
+
+mode: full  # "debug" | "full"
+
+data:
+  gold_json: "data/hotpot_n100_seed42.gold.json"
+  splits_file: "data/splits.json"
+  seed: 42
+  debug_n: 20        # number of questions used in debug mode
+  full_n: 100        # number of questions used in full mode
+
+retrieval:
+  top_k: 3
+  max_loops: 6
+  # Follow-up query strategy: "entity_augmented" | "offset"
+  # entity_augmented: append new spaCy NER entities from prev step to original question
+  # offset: retrieve next unseen ranked passages (pure BM25 offset)
+  followup_strategy: "entity_augmented"
+
+stream_a:
+  # primary: cross-encoder/nli-deberta-v3-small  (~184 MB, NLI entailment)
+  # fallback: sentence-transformers/all-MiniLM-L6-v2 (cosine similarity, already cached)
+  # NOTE: For the initial PoC run we use the cosine fallback (already cached).
+  # Switch model back to "cross-encoder/nli-deberta-v3-small" after downloading it.
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  fallback_model: "sentence-transformers/all-MiniLM-L6-v2"
+  cache_dir: "outputs/verifier_cache"
+  # IMPORTANT: The NLI entailment score is NOT a calibrated evidence-sufficiency
+  # probability. It is an approximation. Document this in all reports.
+
+stream_b:
+  spacy_model: "en_core_web_sm"
+  saturation_window: 2          # rolling window size for saturation detection
+  saturation_threshold: 1.0     # new entity count below this → saturated
+
+classifier:
+  model: "logistic_regression"   # "logistic_regression" | "gradient_boosting"
+  class_weight: "balanced"       # handles class imbalance (more CONTINUE than STOP steps)
+  max_iter: 1000
+  random_state: 42
+  # Threshold is selected on the validation set by maximising STOP-class F1.
+  # It is NOT chosen after looking at test results.
+  threshold_metric: "f1_stop"
+
+splits:
+  train_frac: 0.60
+  val_frac: 0.20
+  test_frac: 0.20
+  seed: 42
+
+robustness:
+  distractor_n: 20              # extra passages added per question (Condition B)
+  distractor_seed: 42
+  ranking_perturbation_prob: 0.3  # probability of shuffling a step's ranking (Condition C)
+  ranking_perturbation_seed: 42
+
+output:
+  trajectories_dir: "outputs/trajectories"
+  models_dir: "outputs/models"
+  metrics_dir: "outputs/metrics"
+  plots_dir: "outputs/plots"
+  reports_dir: "reports"

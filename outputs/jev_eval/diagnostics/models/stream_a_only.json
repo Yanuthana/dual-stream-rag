@@ -1,0 +1,19 @@
+{
+  "variant": "stream_a_only",
+  "feature_names": [
+    "stream_a_score"
+  ],
+  "threshold": 0.6,
+  "intercept": -2.455624,
+  "coefficients": {
+    "stream_a_score": 3.986608
+  },
+  "classes": [
+    0,
+    1
+  ],
+  "class_weight": "balanced",
+  "solver": "lbfgs",
+  "max_iter": 1000,
+  "random_state": 42
+}

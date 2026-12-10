@@ -1,0 +1,7 @@
+threshold,n_questions,independent_stop_precision,independent_stop_recall,independent_stop_f1,independent_false_sufficient_rate,sequential_stop_precision,sequential_stop_recall,sequential_stop_f1,false_sufficient_rate,false_sufficient_n,insufficient_n,premature_stop_n,premature_stop_rate,recoverable_premature_n,recoverable_premature_stop_rate,successful_early_n,successful_early_stop_rate,avg_retrieval_loops,avg_unnecessary_loops,unnecessary_loops_n,supporting_fact_coverage,n_never_complete,method
+0.55,40,0.757282,0.757282,0.757282,0.182482,0.715517,0.805825,0.757991,0.240876,33,137,8,0.2,3,0.075,17,0.425,4.1,0.769231,26,0.813393,14,saved_dual_stream
+0.6,40,0.729167,0.679612,0.703518,0.189781,0.685039,0.84466,0.756522,0.291971,40,137,9,0.225,5,0.125,12,0.3,3.825,0.615385,26,0.782143,14,stream_a_only
+0.45,40,0.557971,0.747573,0.639004,0.445255,0.557971,0.747573,0.639004,0.445255,61,137,24,0.6,10,0.25,16,0.4,3.55,1.0,26,0.734226,14,stream_b_only
+0.55,40,0.757282,0.757282,0.757282,0.182482,0.715517,0.805825,0.757991,0.240876,33,137,8,0.2,3,0.075,17,0.425,4.1,0.769231,26,0.813393,14,dual_stream_refit
+0.7,40,0.74,0.718447,0.729064,0.189781,0.689922,0.864078,0.767241,0.291971,40,137,9,0.225,5,0.125,13,0.325,3.775,0.538462,26,0.782143,14,raw_jev
+,40,,,,,0.65,0.252427,0.363636,0.10219,14,137,0,0.0,0,0.0,0,0.0,6.0,2.961538,26,0.850893,14,fixed_budget

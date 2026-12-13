@@ -2,6 +2,30 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+env/
 .DS_Store
 data/hf_cache/
 *.log
+
+# Credentials and local secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+credentials*.json
+secrets.json
+secrets*.json
+
+# Downloaded model weights. GitHub rejects files over 100 MB.
+# Restore them from the model hub; see REPRODUCTION.md.
+*.safetensors
+*.bin
+*.ot
+*.msgpack
+*.h5
+
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/

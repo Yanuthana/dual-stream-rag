@@ -53,6 +53,15 @@ def _build_report(
 
     mode = cfg.get("mode", "unknown")
     n = cfg["data"].get("debug_n" if mode == "debug" else "full_n", "?")
+    split_cfg = cfg.get("splits", {})
+    if {"train_n", "val_n", "test_n"} <= set(split_cfg):
+        split_text = (
+            f"{split_cfg['train_n']} train / {split_cfg['val_n']} val / "
+            f"{split_cfg['test_n']} test (question-level, seed {split_cfg.get('seed', 42)})"
+        )
+    else:
+        split_text = "question-level, seed 42"
+    gold_name = Path(str(cfg["data"].get("gold_json", "data/hotpot_n200_seed42.gold.json"))).name
 
     return f"""# PoC Research Findings: Dual-Stream Evidence-Aware Retrieval Stopping Controller
 
@@ -83,7 +92,7 @@ controlled HotpotQA retrieval conditions?
 | Parameter | Value |
 |---|---|
 | Dataset | HotpotQA development set (distractor split) |
-| Questions | {n} (seed 42 sample; pre-selected in `hotpot_n100_seed42.gold.json`) |
+| Questions | {n} (seed 42 sample in `{gold_name}`) |
 | Mode | {mode} |
 | Retrieval | BM25 over per-question context passages (closed corpus) |
 | Top-K | {cfg["retrieval"]["top_k"]} |
@@ -91,7 +100,7 @@ controlled HotpotQA retrieval conditions?
 | Stream A model | {cfg["stream_a"]["model"]} |
 | Stream B | spaCy {cfg["stream_b"]["spacy_model"]} NER + 3 trajectory statistics |
 | Classifier | {cfg["classifier"]["model"]} (class_weight={cfg["classifier"]["class_weight"]}) |
-| Train/Val/Test split | 60% / 20% / 20% (question-level, seed 42) |
+| Train/Val/Test split | {split_text} |
 | Hardware | CPU-only (M1 Mac or Google Colab) |
 | Offline replay | Yes — trajectories pre-generated, all policies evaluated on same data |
 

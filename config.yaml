@@ -24,15 +24,14 @@ retrieval:
   followup_strategy: "entity_augmented"
 
 stream_a:
-  # primary: cross-encoder/nli-deberta-v3-small  (~184 MB, NLI entailment)
-  # fallback: sentence-transformers/all-MiniLM-L6-v2 (cosine similarity, already cached)
-  # NOTE: For the initial PoC run we use the cosine fallback (already cached).
-  # Switch model back to "cross-encoder/nli-deberta-v3-small" after downloading it.
-  model: "sentence-transformers/all-MiniLM-L6-v2"
+  # Jev, TypeSafe's System One model. Alias jev-latest points at jev-1.14.0.
+  # Package: typesafe-sdk. Requires TYPESAFE_API_KEY. This is not Nano-JEV.
+  # Docs: https://docs.typesafe.ai/models
+  model: "jev-latest"
   fallback_model: "sentence-transformers/all-MiniLM-L6-v2"
   cache_dir: "outputs/verifier_cache"
-  # IMPORTANT: The NLI entailment score is NOT a calibrated evidence-sufficiency
-  # probability. It is an approximation. Document this in all reports.
+  # Jev returns a Noul probability that the retrieved paragraphs contain every
+  # fact needed to answer the question. There is no local-model fallback.
 
 stream_b:
   spacy_model: "en_core_web_sm"

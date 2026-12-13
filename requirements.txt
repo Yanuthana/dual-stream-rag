@@ -12,6 +12,9 @@ spacy>=3.7
 # Semantic verification (Stream A)
 # cross-encoder/nli-deberta-v3-small is ~184 MB — CPU-compatible
 sentence-transformers>=2.2.0
+# Jev (TypeSafe System One). Official package is typesafe-sdk, not nano-jev.
+# Requires Python 3.11+ and TYPESAFE_API_KEY. Docs: https://docs.typesafe.ai/sdk/python
+typesafe-sdk>=0.7.6
 
 # Machine learning
 scikit-learn>=1.4

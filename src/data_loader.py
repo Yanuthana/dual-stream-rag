@@ -32,20 +32,40 @@ from typing import Any
 HotpotRecord = dict[str, Any]
 
 
-def load_gold_json(path: str | Path) -> list[HotpotRecord]:
+def _is_sealed_dataset(path: Path) -> bool:
+    """True when a path is under a directory named ``sealed``.
+
+    The expanded fresh-test split lives in ``data/expanded/sealed/``.
+    Development scripts must not load it while features, thresholds, or
+    controllers are still being chosen.
+    """
+    return "sealed" in path.parts
+
+
+def load_gold_json(path: str | Path, *, allow_sealed: bool = False) -> list[HotpotRecord]:
     """Load the pre-sampled HotpotQA gold JSON.
 
     Args:
         path: Absolute or relative path to the HotpotQA gold JSON.
+        allow_sealed: Required to read a file under a ``sealed`` directory.
+            Leave this false during development.
 
     Returns:
         List of dicts, one per question.  Order is preserved (seed-42 order).
 
     Raises:
         FileNotFoundError: if the file does not exist.
+        PermissionError: if the path is the sealed fresh-test split and
+            ``allow_sealed`` is false.
         ValueError: if the file is empty or not a valid JSON list.
     """
     path = Path(path).resolve()
+    if _is_sealed_dataset(path) and not allow_sealed:
+        raise PermissionError(
+            f"Refusing to load the sealed held-out dataset at {path}. "
+            "Fresh-test questions are not available to development scripts. "
+            "Pass allow_sealed=True only for a final, pre-registered evaluation."
+        )
     if not path.exists():
         raise FileNotFoundError(
             f"Gold JSON not found at {path}.\n"

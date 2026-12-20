@@ -1,0 +1,41 @@
+# Expanded HotpotQA splits for the final study.
+# Development questions are drawn from the official training partition.
+# The fresh test is drawn from the official validation partition and stored
+# under data/expanded/sealed/. Do not load that file during development.
+
+seed: 42
+
+dataset:
+  name: hotpotqa/hotpot_qa
+  subset: distractor
+  revision: 1908d6afbbead072334abe2965f91bd2709910ab
+
+counts:
+  train: 1000
+  validation: 300
+  test: 500
+
+# Token Jaccard at or above this value, after normalisation, is a near-duplicate.
+# Exact normalised matches are always rejected. This threshold is high on purpose:
+# HotpotQA comparison questions share templates, and a lower cutoff would drop
+# distinct questions that only share function words.
+near_duplicate_jaccard: 0.92
+
+# Nano-JEV v1.0 default preset, reconstructed with numpy Generator(seed=0),
+# which matches datasets.Dataset.shuffle(seed=0) on this cache.
+# Calibration and in-distribution test questions are excluded from the fresh
+# test. They are not used to filter the development sample.
+nano_jev:
+  exclude_calibration_and_indist_test_from_fresh_test: true
+  shuffle_seed: 0
+  train_count: 6000
+  calibration_range: [0, 500]
+  indist_test_range: [500, 1000]
+
+outputs:
+  train: data/expanded/train.json
+  validation: data/expanded/validation.json
+  fresh_test: data/expanded/sealed/fresh_test.json
+  registry: data/expanded/exposed_question_registry.json
+  manifest: data/expanded/split_manifest.json
+  report: reports/dataset_preparation_report.md

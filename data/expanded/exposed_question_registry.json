@@ -1,0 +1,3368 @@
+{
+  "description": "Every HotpotQA question already used by this project, with the experimental purpose and whether the expanded dataset reuses it.",
+  "n_questions": 200,
+  "reuse_counts": {
+    "train": 60,
+    "quarantined": 80,
+    "validation": 60
+  },
+  "previously_reserved_unused": [],
+  "questions": [
+    {
+      "question_id": "5a70f4695542994082a3e435",
+      "question": "Which canal was built between 1836 and 1847, Washington City Canal or Whitewater Canal?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a71380c5542994082a3e68b",
+      "question": "What iron-hulled steamship designed by Theodore Timby was The Orleans County Monitor Newspaper named after? ",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7153d05542994082a3e7dc",
+      "question": "Which Istanbul mosque is unique for retaining a Baroque style of architecture, the Bayezid II Mosque or the Nusretiye Mosque?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a72224755429971e9dc92be",
+      "question": "Which was founded first, Dain Rauscher Wessels or Berenberg Bank?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a72abb95542992359bc3162",
+      "question": "Which film was not a 3D computer-animation Cars 3 or Smith!?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a72f1cf5542994cef4bc414",
+      "question": "Which English actor starred in the 1995 american romantic drama film The Scarlet Letter alongside Demi Moore and Robert Duvall?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a72f74a55429901807daf59",
+      "question": "Which American comedian born on March 21, 1962, appeared in the movie \"Sleepless in Seattle?\"",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a74f8235542993748c89766",
+      "question": "The Havanese and the Black Mouth Cur are both which kind of animal?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a74f8bd5542993748c8976a",
+      "question": "Which head coach has led their team for a longer period of time, Tim Cluess or Steve Prohm?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a75227955429929fddd8508",
+      "question": "What is the name of the largest shopping center in the City of Tea Tree Gully? ",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_calibration_overlap",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a75e62f5542992d0ec06013",
+      "question": "Johnny Mathis: Wonderful Wonderful aired at what luxury hotel, casino and spa resort located in Atlantic City, New Jersey?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7616755542992d0ec06028",
+      "question": "Where is the county seat for people living in Henderson Point, Mississippi?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7651825542992d0ec060a3",
+      "question": "Which university has more schools, Ateneo de Davao University or University of Rochester?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7653d25542992db9473765",
+      "question": "Nick Hexum of which American rock band helped produce Decomposer by The Matches?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7736d85542994aec3b722b",
+      "question": "Which film director is younger, Manoel de Oliveira or Alfonso Cuarón?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a77414155429972597f14d7",
+      "question": "Who starred in Umm-e-Kulsoom whose mother was Afshan Qureshi?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a77789d55429949eeb29e4e",
+      "question": "License to Drive featured what future president of the Screen Actors Guild?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7796e05542992a6e59df0f",
+      "question": "What country is the theme park served by the Huis Ten Bosch train service themed on?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a779be75542995d83181215",
+      "question": "The Lance Todd Trophy is presented at a stadium located in what country?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a77b0395542997042120ae1",
+      "question": "Which star in the movie Hush was born April 20, 1949?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a77c15f5542997042120b1c",
+      "question": "In the British experimental jazz band Polar Bear, who handles digital devices?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a77e96c5542995d8318132d",
+      "question": "Which super bowl that took place at the Miami Dolphins home stadium, featured the San Francisco 49ers defeating the San Diego Chargers?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis",
+        "jev_debug_probe"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a78caa955429970f5fffd83",
+      "question": "Which civilization instigated a war with Rome and significantly influenced the Latin language?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a78e9a2554299148911f995",
+      "question": "Minor league baseball games that were played between the rivalling teams of the Sooners and the Cowboys were played at the stadium formerly known as what?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a791a97554299148911f9f2",
+      "question": "Which Netflix series \"Unbreakable\" character is Elizabeth Claire Kemper known for playing?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a79c9395542994bb94570a2",
+      "question": "Which two occupations does Ronnie Dunn and Annie Lennox have in common?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7a0a2d5542990783324e06",
+      "question": "The Dressing Point massacre occurred 2 years after which important document was passed in Mexican Texas?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7a112a5542990783324e2b",
+      "question": "What kind of musicians are Mark Gaudet and Jan Axel Blomberg?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_calibration_overlap",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7a77425542995eb53be83e",
+      "question": "Who has released more solo albums, Nick Carter or Brady Seals?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7b1023554299042af8f6c2",
+      "question": " Which movie did Disney produce first,  The Many Adventures of Winnie the Pooh or Ride a Wild Pony?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7b68525542997c3ec97151",
+      "question": "What band has been around longer, Mazzy Star of Pendragon?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_indist_test_overlap",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7b8749554299294a54a9db",
+      "question": "Which author has won more Pulitzer Prizes, Thomas Friedman or Henri Bergson?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7bb7f2554299042af8f7b6",
+      "question": "What Cantonese slang term can mean both \"ghost man\" and to refer to Westerners?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7c8ae855429935c91b5207",
+      "question": "Which member of The New Russian School was both a doctor and a chemist besides being a composer?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7c9f325542990527d554e6",
+      "question": "What act for Innocent Records achieved Platinum sales and shares its name with a primary color in the RGB color model?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7caae75542996dd594b971",
+      "question": "What, known as AAS, is commonly used in bodybuilding?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7ce0ce554299452d57ba92",
+      "question": "Which of the four US Presidents who have been assinated was shot on the grounds of the Pan-American Exposition at the Temple of Music in Buffalo, New York?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7e05ba5542995f4f402392",
+      "question": "For One Night Only was hosted by the man most well-known for hosting what show from 1962 until 1999?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7e618155429949594199b0",
+      "question": "New York State Route 9R rejoins its parent in a hamlet located  in what New York County?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7ec6f355429934daa2fc61",
+      "question": "Which magazine is based out of more countries, Adventist World or Baseball Digest?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7f244255429934daa2fcec",
+      "question": "St. John's College, Belize offers an education in a tradition in which what three subjects were the core?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7f296f55429934daa2fd10",
+      "question": "Live Wire Radio will possibly be considered as a replacement for a variety show created in what year?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a7f5e0455429969796c1a12",
+      "question": "Spill.com gave their final review for a movie directed by who?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a802bf05542992bc0c4a6b7",
+      "question": "Dru Decaro is the lead guitarist for the RnB artist who began creating music at what age?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a808c215542995d8a8ddf90",
+      "question": "Who's fifth album and debut single are Startin' Fires and Austin respectively?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "stream_a_smoke",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a80ad19554299485f5986a8",
+      "question": "In addition to his role in The Fattest Man in Britain, Bobby Ball is best known for his half of the doublt act Cannon and Ball with which other comedian?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a80aeef5542992097ad301a",
+      "question": "What American indie rock group first had Jesse Sandoval as the drummer and now has Jon Sortland on drums?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_calibration_overlap",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a81141855429938b61422ad",
+      "question": "What team does the third place winner from the 2006 San Marino Grand Prix currently compete with?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a82fe5055429966c78a6ad3",
+      "question": "The Company They Keep is a book written by Diana Pavlac Glyer, who is a professor at a university in Azusa, California, that was founded in 1899, and is under the auspices of what religion?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a83411655429966c78a6b5d",
+      "question": "Who created the NBC sitcom that Johnny Pemberton appears in as the character Bo Thompson?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8351fd55429954d2e2ec98",
+      "question": "What superhero is followed in the American comic book series that started as a horror comics anthology and introduced the fictional realm based on Norse mythology?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8389445542996488c2e450",
+      "question": "Which is longer, Hampshire and Hampden Canal or Tennessee–Tombigbee Waterway?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a84995d5542997b5ce3fee4",
+      "question": "Cooperative Living Organization is located in a city that is the county seat of what county in Florida?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_calibration_overlap",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a84c6df5542997b5ce3ff61",
+      "question": "Did both Alan Crosland and Chris Columbus work as stage actor?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8563c05542997b5ce3fff4",
+      "question": "Do Chestnut and Arenga trees both grow in the northern hemisphere?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a85f2f55542997b5ce40036",
+      "question": "Which genus of flowering plants has the most species, Caesalpinia or Achimenes?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a862f985542991e771815af",
+      "question": "Who wrote and directed the American film, Elephant?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a86399e5542994775f60733",
+      "question": "Jihad: A Story of the Others is a documentary by the director who is of what descent?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a86578755429960ec39b668",
+      "question": "What is the name of the company which acquired, in 2008, the world's largest beer producer that broke a distribution aggreement with Shangy's?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a865bbf5542991e77181615",
+      "question": "what movie starring Melissa McCarthy features a character named Slimer?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a86769c5542994775f60776",
+      "question": "Armageddon in Retrospect was written by the author who was best known for what 1969 satire novel?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a86ab7755429960ec39b6bf",
+      "question": "What genre is the novel from which the fast-food restaurant specializing in seafood derives its name?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a86f2fb554299211dda2b64",
+      "question": "The Look of Love\" is a popular song which appeared in the 1967 spoof James Bond film \"Casino Royale\", a film based on the novel of the same name by which author?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a87106555429960ec39b71f",
+      "question": "Susanna Thompson appeared in the courtroom drama film Ghosts of Mississippi, directed by who?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_calibration_overlap",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a87144155429960ec39b72b",
+      "question": "What topic does GeekDad cover that pertains to a line of plastic construction toys that are manufactured by a privately held company based in Billund, Denmark?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8753d95542994846c1cd63",
+      "question": "Did John Updike and Tom Clancy both publish more than 15 bestselling novels?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8765ad5542996e4f3087cf",
+      "question": "Who is affiliated with more countries as a director, Robert Florey and R. G. Springsteen?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a877dd65542993e715abf79",
+      "question": "Were Halldór Laxness and Timothy Leary from the same country?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a87868c5542996e4f308828",
+      "question": "Which restaurant was founded first, Papa Murphy's or Gino's Pizza and Spaghetti?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a87c13f5542996e4f30890c",
+      "question": "In what city did the \"Prince of tenors\" star in a film based on an opera by Giacomo Puccini?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "stream_a_smoke",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_indist_test_overlap",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8810485542997e5c09a590",
+      "question": "The Airport located next to the A13 handled how many passengers in 2016 ?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a881ea055429938390d3ef3",
+      "question": "Arabella Chapman graduated from which school that was opened as the Albany Free Academy?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a88c4175542997e5c09a6ae",
+      "question": "What is the real name of the clock one can see on a clear day from Denmark Hill?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a89007355429938390d4026",
+      "question": "What Brooklyn-based rapper has worked with both Rafeal Casal and Mos Def?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a89019a5542995153361259",
+      "question": "Mazda's Mazda6 belongs to which country's car manufacturer?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a89706055429951533612f9",
+      "question": "Scott Sandelin grew up in a town in what Minnesota county?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a89f58f5542992e4fca84af",
+      "question": "What station is 3 miles away from the railway station that was used in the film \"Brief Encounter\"?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8a70ea55429970aeb702e4",
+      "question": " VEU, the American television channel owned by Golden West Broadcasting was similar to a defunct television servied owned by who?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8a833855429970aeb702fe",
+      "question": "How many rooms are in the hotel that is home to the Cirque du Soleil show Mystere?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8abcab5542996c9b8d5f67",
+      "question": "Which was the last of four Alien films to feature Sigourney Weaver?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8ad8b65542992d82986fa2",
+      "question": "Who was from farther west, Max Neufeld or Eduard Zahariev?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8b036d55429971feec45fe",
+      "question": "Which is a record producer, Zach Bogosian or Daron Malakian?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8b3de95542997f31a41cc3",
+      "question": "In what year was the most famous statute at Po Lin Monastery built?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8b99a45542997f31a41d7f",
+      "question": "Who played the female lead in a 2007 Indian Telugu film that was an unofficial copy of a remake of Lina Wertmuller's 1974 film?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8bae135542996e8ac889b6",
+      "question": "Nathan Bridger was a character played by which actor and amateur boxer?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8c7ced5542995e66a4761c",
+      "question": "Josh Trank and Mike Valerio both work in what industry?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8ce15d554299653c1aa12f",
+      "question": "did Robert Wise have more award nominations than Zoltan Korda?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8d0e4e5542994ba4e3dbbf",
+      "question": "Which former Republican won the presidential nomination at the 2012 United States Libertarian National Convention? ",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8d12ca5542994ba4e3dbe2",
+      "question": "In what city is the company that Fastjet Tanzania was originally founded as a part of prior to rebranding based?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis",
+        "jev_debug_probe"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8db916554299441c6ba057",
+      "question": "Padosan had a supporting actor who is known as a successful playback singer in what language?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8ed10b5542995085b374a0",
+      "question": "Olivia DeJonge starred in an American horror film directed by Shyamalan called what",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8ee3a755429917b4a5be02",
+      "question": "College Humor is a 1933 American pre-Code musical comedy film that starred what American singer and actor who has a trademark warm bass-baritone voice?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "stream_a_smoke",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a8fae205542997ba9cb32ec",
+      "question": " What type of television show did Dylan Everett star in, in 2015?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a901f735542990a98493591",
+      "question": "The third emperor in the Year of the Four Emperors had how many wives? ",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a90997b5542995651fb51af",
+      "question": "The song Justice was used for a WWE event that took place on what day ?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5a90b1635542990a984936a9",
+      "question": "Who was the secretary to the Winter Queen?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab1d6545542997061209588",
+      "question": "At what age did Cieli di Toscana's singer become blind?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab2659e554299340b5254b2",
+      "question": "From March 631 to April 631, Farrukhzad Khosrau V was the king of an empire that succeeded which empire?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab28c89554299340b525513",
+      "question": "What rank was higher than Karl Hermann Frank's rank until April 1942?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab31864554299233954ff06",
+      "question": "What class of instrument does Apatim Majumdar play?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab32fc355429969a97a80fa",
+      "question": "Was Vanderbilt University or Emory University founded first?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab3bfd3554299233954ff99",
+      "question": " The Nike Hoop Summit has had many current NBA players as former participants, including what German player from the Dallas Mavericks?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab5a7f45542997d4ad1f1a5",
+      "question": "What organization does Sandra Pizzarello and Doctorate have in common?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab6087a554299110f2199be",
+      "question": "Do both Korematsu v. United States and Chaplinsky v. New Hampshire cases regard the rights of U. S. citizens?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "stream_a_smoke",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_calibration_overlap",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab6aa4c55429953192ad359",
+      "question": "In the NASA mission where Moon trees were taken into space, what was the nickname of the Command Module?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab6bf6d55429953192ad372",
+      "question": "Are Phlebodium and Pieris both species of ferns?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "stream_a_smoke",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab73b2e5542993667793f9b",
+      "question": "In what year was Kasper Schmeichel's father born?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "stream_a_smoke",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab7f2d05542993667794064",
+      "question": "The Van cat's eyes have what feline form of complete heterochromia, a condition that occurs in some other animals?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_calibration_overlap",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab7f6d35542993667794070",
+      "question": "What is the name of the Australian specialist electronic music magazine that features avant-rock, experimental sound art, and experimental hip hop?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab8ee035542991b5579f04b",
+      "question": "Are Hot Rod and The Memory of Our People both magazines?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab8ee805542991b5579f051",
+      "question": "The German who is credited with inventing the V-2 rocket and Saturn V was also a supervisor of what NASA program?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab941c2554299743d22ea88",
+      "question": "What is the pen name of author Carolyn Janice Cherry, who wrote the Fortress Series?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "stream_a_smoke",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab959905542996be2020497",
+      "question": "Pontiac marketed the 2+2 as the \"big brother\" to an automobile built by Pontiac between which years ?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis",
+        "jev_debug_probe"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab95a63554299743d22eb06",
+      "question": "Who was a student of Rolls Gracie and ran the Gracie Humaitá school in Rio de Janeiro?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab96ab755429970cfb8eacd",
+      "question": "Ellie Goulding worked with what other writers on her third studio album, Delirium?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab97d0a5542996be202051e",
+      "question": "Who was hung for assisting the attempted surrender of a defector from the American Continental Army to the British Army?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab985eb554299131ca42360",
+      "question": "Between Greyia and Calibanus, which genus contains more species?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis",
+        "jev_debug_probe"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ab98608554299131ca42362",
+      "question": "Where does the story take place in 1988 film The Moderns?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5aba52e655429939ce03dc94",
+      "question": "This term about a playwright who lived from 1564-1616 presented what about his works? ",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5aba74ad55429955dce3ee35",
+      "question": "Are Ural Federal University and California State Polytechnic University, Pomona both public universities?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5aba8d4655429901930fa82b",
+      "question": "Which writer, Karen Blixen or Woody Allen, has a broader range of artistic talents?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abae1055542996cc5e49ec9",
+      "question": "Which genus has more species, Mahonia or Diplazium?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abb03325542992ccd8e7eae",
+      "question": "The magazine that nominated George Rainsford for their Best Actor award in 2017 comes out every week on what day of the week?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abb14d85542996cc5e49f92",
+      "question": "Are Alexander Kluge and Sidney Salkow of the same nationality?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abb254c5542992ccd8e7f29",
+      "question": "What type of boat was the German submarine U-505 that was captured by the U.S. Navy in 1944?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abbd34d5542993f40c73bc6",
+      "question": "The Innviertel is a traditional Austrian region southeast of a river that is how many km long?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abc19705542993a06baf86e",
+      "question": "Black Book starred the actress and writer of what heritage?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abc3d215542993a06baf8a5",
+      "question": "Loch Shiel is part of the river that drains into the sea near the castle that sits west of what town?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abccf6755429965836004ab",
+      "question": "In what year was the British actress who starred in a film adaptation of a series of eight children's books written by P. L. Travers born?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abcf14f55429959677d6b5b",
+      "question": "La Machine a ecirire was written by what French writer, designer, playright, artist, and filmmaker, who is known for his novel, \"Les Enfants Terribles\"?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abcf299554299700f9d7936",
+      "question": "Are Tim Rice and Leslie Marmon Silko both lyricists?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abd0553554299700f9d7963",
+      "question": "Archie Norman will succeed Robert Swannell as chairman of what British multinational retailer that is headquartered in the city of Westminster, London?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abd516a5542992ac4f3825c",
+      "question": "What religion is the composer for India's first science fiction film series?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abe436455429976d4830ac6",
+      "question": "Which American actors and comedian played a New York City tailor in The Angel Levine?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abe9f7d5542997ec76fd331",
+      "question": "What football league did the person that Wilfred Bamnjo's nickname come from play and work at?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5abfad3c5542990832d3a197",
+      "question": "what was the American computer-animated fantasy film which  Aron Warner produced based on ",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac00f795542996f0d89cb16",
+      "question": "The Disney version of Ebenezer Scrooge was voiced by whom?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac047a3554299294b218f70",
+      "question": "Which bank has more branches, China CITIC Bank or UniCredit?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac0dcf25542996f0d89cc2c",
+      "question": "Who is writing a book about the Koch family who control the second-largest privately owned company in the United States?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_indist_test_overlap",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac15f6c5542994d76dccdf3",
+      "question": "Are both Miltoniopsis and Strobilanthes examples of a genus?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac1682855429964131be1d2",
+      "question": "A journal to which Jim Rasenberger contributes is the official journal of an institute located in what city?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac19f405542991316484b5b",
+      "question": "Pandikona and Berger Blanc Suisse are both what kinds of animals?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_indist_test_overlap",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac238c555429951e9e684ab",
+      "question": "According to the 2010 census, what was the population of the city in which Boyle's Thirty Acres was located?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac23f5255429951e9e684d8",
+      "question": "Jeff Perry the current star of the ABC political drama Scandal is in an upcoming thriller direct by who?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac299b155429967731025ad",
+      "question": "Human Shadow Etched in Stone is an exhibition to showcase which bombing that killed 129,000 people in 1945?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac35a7e554299741d48a257",
+      "question": "what language did the ethnic group which Torstein Ellingsen was its drumer  speaks ",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac3a2f35542993915413856",
+      "question": "What three other National forests are administered by the same people who administer the park in which the Art Loeb trail runs through?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac3b4cc554299741d48a2eb",
+      "question": "Whitford Lodge once held a branch of the bank that later became which national bank?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac3d9135542995c82c4ac4c",
+      "question": "What is the population of the city that Munsonville is in the northwest corner of?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac3e0f7554299194317388b",
+      "question": "Which actor does American Beauty and American Beauty have in common?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac43e0f554299076e296d8e",
+      "question": "What country are both Dafeng District and Jixi in?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ac54c435542993e66e822d1",
+      "question": "Where did Cale Gundy's brother play football in college?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_calibration_overlap",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5adbd1d25542994650320bf6",
+      "question": "What is the current job of the former partner in ice skating of Vladimir Fedorov?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5adbd70c55429947ff173843",
+      "question": " What is the title of the memoir written by the honoree of the Black and White Ball?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5adc46665542994650320cc8",
+      "question": "In what year was the composer of \"Anthem\" born?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5adc983c5542990d50227cb6",
+      "question": "In what Country is Sul America Esporte Clube in?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5adc9d145542994d58a2f67d",
+      "question": "Charles Coughlin was a controversial Canadian-American Roman Catholic who also started what rumor?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5adcbb815542994ed6169bde",
+      "question": "Beer Wars covers the differences between large corporate breweries, and small breweries, such as what brewery that is headquartered in Escondido, california?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5adcdf455542994ed6169c11",
+      "question": "What where both Hawker Hurricane and No. 1455 Flight apart of?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "stream_a_smoke",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5adce2ee5542992c1e3a2461",
+      "question": "What city that Lettuce Lake Park is just outside of is the largest in Hillsborough County, Florida? ",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5add24375542992c1e3a2542",
+      "question": "Are Werther and The Odyssey both operas?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5add2df85542992ae4cec4d6",
+      "question": "Are Chumbawamba and Spin Doctors from the same country?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5add566b5542995b365fab14",
+      "question": "What multinational networking and telecommunications equipment and services company used to occupy the space in Umea, Sweden that is now occupied by Minerva Gymnasium?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5add6cf45542992ae4cec55f",
+      "question": "What is the current occupation of the footballer replaced by Zdenek Zeman at the beginning of the 2012-13 A. S. Roma season?  ",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5addcb215542997dc7907033",
+      "question": "Which late 1980s and 1990s English super model was featured in the song nasty girl by The Notorious B.I.G.?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ade157e55429939a52fe802",
+      "question": "Jaroslav Kvapil the Czech poet was born in the Kingdom of Bohemia, also referred to by what name?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ade56ed5542997c77adee04",
+      "question": "Gérald Genta, a Swiss jewelllery designer, worked with what luxury Swiss watch manufacturer which was founded by American Watch,aker Florentine Ariosts Jones?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5adef1b35542993a75d263af",
+      "question": "which Mexican and American film actress is Ethel Houbiers  French voice of ",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5adf3e835542993a75d26442",
+      "question": "Which comic series involves characters such as Nick Fury and Baron von Strucker?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5adf51e05542995534e8c78a",
+      "question": "What is Diego Tonetto's Italian passport called?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae031c455429924de1b7055",
+      "question": "How many major novels did the author write, whose 1811 book was adapted for a 2008 film with a screenplay by Andrew Davies ?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae129115542990adbacf722",
+      "question": "A Pair of Brown Eyes and Wild Mountain Thyme is based from what artists song?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae1443855429920d5234362",
+      "question": "Alexander Petrovich Nikolayev received the title Hero of the Soviet Union and the Order of Lenin for his actions during the   the final major offensive of the European theatre of what war?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae14b5c55429920d52343aa",
+      "question": "Luke Rockhold defeated the MMA fighter who was the first to earn a win against which champion in the UFC?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "stream_a_smoke",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae1af14554299234fd042c4",
+      "question": "Are both William Beaudine and Richard Benjamin American actors?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae1c2d8554299234fd042ee",
+      "question": "When did  former Yugoslav which  Patricia Hy-Boulais eventually lost to in  1992 US Open became US citizen",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae1d4e8554299234fd04312",
+      "question": "Any Questions for Ben? was directed by which Australian producer and actor?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_validation_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_validation",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "nano_jev_indist_test_overlap",
+        "threshold_optimisation_poc",
+        "threshold_optimisation_stream_a",
+        "threshold_optimisation_nano_jev",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae2090a5542997f29b3c214",
+      "question": "Kieran Crichlow is a footballer from what island in the Lesser Antilles?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae22eae554299495565da30",
+      "question": "What was the 2010 population of the town where Black Crescent Mountain was located? ",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae361805542992e3233c3c9",
+      "question": "What university did the last Detroit Pistons player to wear the number retired in honor of a player nicknamed \"The Worm\" attend?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae382ee5542992e3233c430",
+      "question": "The Prussian General Carl von Clausewitz is associated with what type of realism?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae3ac665542994393b9e73f",
+      "question": "In the animal kingdom what type of sexuality is described as sexual behavior toward both male and females?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae46b615542995dadf24327",
+      "question": "Who has more scope of profession, Edward Dmytryk or Otto Preminger?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae47fe255429913cc204482",
+      "question": "This Australian racing driver currently drives the No. 22 Holden VF Commodore produced by Holden Commodore which manufactures what other models?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae4d3a55542990ba0bbb164",
+      "question": "What creature of American folklore gained notoriety in 1964?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae528ed5542993aec5ec16e",
+      "question": "What is the name of the film directed by Alex Cox  adapted from a 1606 play starring Diana Quick as the Dutchess?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae535bc55429960a22e0260",
+      "question": "The eldest daughter of Princess Louise of Denmark and Norway was the wife of a king whose motto was what?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae588cb55429960a22e0300",
+      "question": "Which plant, the Chaerophyllum or the Cryptanthus, can be found in various places across the world?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae5a4e5554299546bf82f01",
+      "question": "Which writer of \"Rewrite This Story\" are an American songwriting duo and composing team for musical theater, films, and television?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae5cf625542996de7b71a22",
+      "question": "What sports team included both of the brothers Case McCoy and Colt McCoy during different years?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_testing_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_test",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_train",
+        "qualitative_error_analysis"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae65b845542992ae0d162f1",
+      "question": "Where in the northernmost and largest freguesia can we find the Communications Museum?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae69e3f5542996d980e7c61",
+      "question": "At which university did the notable psychoanalyst associated with the University of Chicago serve most of his career as a professor of psychiatry?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae6fee3554299572ea54670",
+      "question": "The player who defeated Johnny Majors for the Heisman Trophy in 1956 was born in what year?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae701b2554299572ea54680",
+      "question": "The subject of the biography \"Name Dropper\" was born in what year?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae70ed7554299572ea546a1",
+      "question": "Victor Varnada directed Twisted Fortune, which starred which brother of Eddie Murphy?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae788fa55429952e35ea964",
+      "question": "The On Tour Forever album gave Blues Traveler the opportunity to display what musical trademark?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "stream_a_smoke",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae7e8f55542994a481bbe06",
+      "question": "Which fictional MI6 agent is a fictional character created by the British journalist and novelist Ian Fleming in 1952?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_validation_n200",
+        "threshold_optimisation_jev",
+        "jev_validation_diagnostics",
+        "stream_b_ablation_validation"
+      ],
+      "reuse": "validation",
+      "reuse_justification": "Used to choose thresholds or as prototype validation, and not as a held-out test set. Reused in the expanded validation split. Official partition is validation.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae80919554299540e5a56f6",
+      "question": "Isabella Kelly was born at a ruined castle characterized as one of the most isolated fortifications in Britain by who?",
+      "official_partition": "validation",
+      "purposes": [
+        "halt_gap_validation",
+        "prototype_training_n100",
+        "prototype_training_n200",
+        "stream_a_comparison_train",
+        "sentence_level_stream_a",
+        "nano_jev_experiment",
+        "jev_controller_training",
+        "jev_validation_diagnostics",
+        "stream_b_controller_training",
+        "stream_b_ablation_train",
+        "jev_debug_probe"
+      ],
+      "reuse": "train",
+      "reuse_justification": "Original 60-question prototype training set. It was never a held-out test set. Reused in the expanded training split. Official partition is validation, which is recorded on the row.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae81060554299540e5a572c",
+      "question": "Mutton Lane Cemetery is located in a town 13 mi north of where?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    },
+    {
+      "question_id": "5ae834e95542997ec272776a",
+      "question": "What song written by Jimmy Webb inspired the name of a supergroup including Johnny Cash?",
+      "official_partition": "validation",
+      "purposes": [
+        "prototype_testing_n200",
+        "jev_test_evaluation"
+      ],
+      "reuse": "quarantined",
+      "reuse_justification": "Previously evaluated as a held-out test question. Excluded from the expanded training, validation, and fresh-test splits.",
+      "excluded_from_fresh_test": true
+    }
+  ]
+}

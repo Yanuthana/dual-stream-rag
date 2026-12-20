@@ -1,0 +1,5 @@
+This directory holds the fresh test split.
+Do not generate retrieval trajectories, JEV scores, controller
+predictions, or threshold choices from these questions during
+development. src.data_loader.load_gold_json refuses this directory
+unless allow_sealed=True.

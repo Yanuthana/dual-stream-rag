@@ -1,0 +1,77 @@
+# Stream B retrieval-trajectory feature extraction for Step 5.
+# Historical prototype Stream B remains in src/trajectory_features.py.
+# This configuration does not train a controller or select final features.
+
+feature_config_id: stream_b_trajectory_v1
+feature_family_version: stream_b_v1
+verifier_history_version: verifier_history_v1
+step_index_version: step_index_v1
+
+seed: 42
+trajectory_config: data/expanded/trajectory_config.yaml
+trajectory_root: outputs/expanded/trajectories
+trajectory_manifest: outputs/expanded/trajectories/manifest.json
+jev_score_root: outputs/expanded/jev_scores
+jev_score_config: data/expanded/jev_score_config.yaml
+
+data:
+  train_json: data/expanded/train.json
+  split_manifest: data/expanded/split_manifest.json
+  sealed_fresh_test: data/expanded/sealed/fresh_test.json
+
+# Feature development uses training questions only.
+allowed_splits:
+  - train
+
+conditions:
+  - normal
+  - distractor
+  - ranking_degraded
+
+spacy:
+  model: en_core_web_sm
+  # Full pipeline is required for lemmas, POS tags, and noun chunks.
+  # Historical Stream B disabled parser, tagger, and lemmatizer.
+  disable: []
+  record_model_version: true
+
+entities:
+  lowercase: true
+  strip: true
+  collapse_whitespace: true
+
+lexical:
+  use_lemmas: true
+  drop_stopwords: true
+  drop_punctuation: true
+  min_token_length: 2
+  redundancy_jaccard_threshold: 0.80
+  # TF-IDF is not used. Jaccard and lemma overlap need no fitted vocabulary.
+
+progress:
+  rolling_window: 3
+  low_novelty_threshold: 0.20
+  low_entity_gain_threshold: 0.0
+
+bm25:
+  # Use original BM25 scores of retrieved sentences only.
+  score_fields_in_order:
+    - original_bm25_scores
+    - bm25_scores
+  forbidden_score_fields:
+    - ranking_scores
+
+pilot:
+  n_questions: 50
+  n_bridge: 30
+  n_comparison: 20
+  split: train
+  # Deterministic: first 30 bridge and first 20 comparison questions in train order.
+
+outputs:
+  root: outputs/expanded/stream_b_features
+  reports_dir: reports
+
+preservation:
+  historical_stream_b: src/trajectory_features.py
+  historical_controller: src/stopping_controller.py

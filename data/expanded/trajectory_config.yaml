@@ -1,0 +1,83 @@
+# Development retrieval-trajectory generation for the expanded HotpotQA splits.
+# Retrieval settings match the frozen prototype in config.yaml.
+# Fresh-test questions under data/expanded/sealed/ are not loaded.
+
+seed: 42
+retrieval_config_id: expanded_dev_bm25_v2
+ranking_degradation_version: ranking_degraded_score_noise_v1
+historical_ranking_degradation_version: ranking_degraded_topk_shuffle_v1
+
+data:
+  train_json: data/expanded/train.json
+  validation_json: data/expanded/validation.json
+  split_manifest: data/expanded/split_manifest.json
+  preparation_config: data/expanded/preparation_config.yaml
+  sealed_fresh_test: data/expanded/sealed/fresh_test.json
+
+retrieval:
+  top_k: 3
+  max_loops: 6
+  followup_strategy: entity_augmented
+  spacy_model: en_core_web_sm
+  # Continue until max_loops or the remaining sentence corpus is empty.
+  # The stopping controller is not consulted.
+  stop_on_controller: false
+  stop_on_sufficiency: false
+
+conditions:
+  - normal
+  - distractor
+  - ranking_degraded
+
+robustness:
+  distractor_n: 20
+  distractor_seed: 42
+  # Sample distractor passages from other questions in the same development split.
+  # The sealed fresh test is never used as a distractor pool.
+  distractor_pool: same_split
+  # Injected passages whose title already exists in the question corpus are skipped
+  # so TITLE|||SENT_IDX identifiers remain unique.
+  distractor_unique_titles: true
+  ranking_perturbation_prob: 0.3
+  ranking_perturbation_seed: 42
+  # Frozen after the Step 3.1 training pilot. Historical top-3 shuffle is preserved
+  # under outputs/expanded/trajectories/historical/ranking_degraded_topk_shuffle_v1/.
+  ranking_mechanism: bm25_score_noise
+  ranking_mechanism_id: score_noise_sigma0.30
+  ranking_noise_sigma: 0.30
+  ranking_score_normalization: minmax_remaining_candidates
+  preserve_original_bm25_scores: true
+  # Prototype robustness.py seeds RNGs with Python hash(), which is process-random
+  # unless PYTHONHASHSEED is fixed. Development generation uses SHA-256 instead.
+  seed_derivation: sha256
+
+labelling:
+  match: title_and_sentence_index
+  sufficient_rule: all_supporting_facts_present
+  record_prototype_substring_diagnostic: true
+
+pilot:
+  n_questions: 20
+  n_bridge: 12
+  n_comparison: 8
+  split: train
+
+outputs:
+  root: outputs/expanded/trajectories
+  reports_dir: reports
+  checkpoint_every: 25
+
+preservation:
+  prototype_files:
+    src/retriever.py: f822b41d4645a5b7b5374b32d521d214c8f108d57e3ce6affa3034a038832bfe
+    src/robustness.py: a9945ad3a088d0cc1caec9835da3f765a945905ab0cf056cfa7545216882a9d1
+    src/labels.py: b35666acc29ed3267306c1bb9a61205b74b8412b13fe4269c7f8ecd4c396b54a
+    src/trajectory_generator.py: ca420fa194f77ef9306b4729a0f903fcaaedd49d78c4659aa8480368b23ff856
+    scripts/generate_trajectories.py: 21a00ad012a6c4a2d09b1e1186b4299b17a96912ad5fe377740ff39a25d61af5
+    config.yaml: feb0fc7fb98e02c54f2e0082489c76176a6354f2c3aea846f6189a3b4574c14a
+    config_poc100.yaml: 81ec60fc884a56df2561d8885881981a539b603dec756794f35eeb49f464c6fb
+    outputs/trajectories/normal/trajectories.jsonl: 19fef9117083483dd8687b1e9e24e7fc3497b272b2ed64829510746b76e39372
+    outputs/trajectories/distractor/trajectories.jsonl: 846b9b16194fa7f666375f0b646fa7715cb766bef78ae1083bc718be427a41f7
+    outputs/trajectories/ranking_degraded/trajectories.jsonl: eba8c90de8dbe47e450e0cc1d77f87e26fdada5d2e0c976b4584c76175ffed09
+    data/hotpot_n100_seed42.gold.json: 3fcdb4fbc9487aadf8b5ca5619221e2420e489c63f60b03f02c430689b176da2
+    data/hotpot_n200_seed42.gold.json: 44b5ae02129d5e6d621024c373708f9fc3223e0c9f95df6d2f145a8b5aa05f0a

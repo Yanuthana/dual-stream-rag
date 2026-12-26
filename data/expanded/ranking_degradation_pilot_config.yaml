@@ -1,0 +1,83 @@
+# Pre-registered Step 3.1 ranking-degradation pilot.
+# This grid was written before any candidate mechanism was executed.
+# Mechanism selection uses only the 100-question training sample below.
+# Validation and sealed fresh-test questions are out of scope for this pilot.
+
+seed: 42
+pilot_id: ranking_degradation_pilot_v1
+sample:
+  split: train
+  n_questions: 100
+  n_bridge: 79
+  n_comparison: 21
+  selection: stratified_sha256
+  selection_key: "{seed}:ranking_degradation_pilot_v1:{question_id}"
+
+retrieval:
+  top_k: 3
+  max_loops: 6
+  followup_strategy: entity_augmented
+  spacy_model: en_core_web_sm
+
+# Reference conditions reuse the existing Step 3 training trajectories.
+reference_conditions:
+  - normal
+  - distractor
+  - ranking_degraded_historical
+
+# Candidate mechanisms. Gold answers and supporting facts are never used.
+candidate_configurations:
+  - id: pool_shuffle_n6_p0.3
+    approach: candidate_pool_ranking_perturbation
+    strength: mild
+    pool_size: 6
+    perturbation_prob: 0.3
+    notes: Shuffle a BM25 pool of 6, then take top-3. Same firing probability as the historical top-3 shuffle.
+
+  - id: pool_shuffle_n10_p0.5
+    approach: candidate_pool_ranking_perturbation
+    strength: moderate
+    pool_size: 10
+    perturbation_prob: 0.5
+    notes: Shuffle a BM25 pool of 10 on half of the steps, then take top-3.
+
+  - id: pool_shuffle_n15_p1.0
+    approach: candidate_pool_ranking_perturbation
+    strength: stronger
+    pool_size: 15
+    perturbation_prob: 1.0
+    notes: Always shuffle a BM25 pool of 15, then take top-3.
+
+  - id: score_noise_sigma0.05
+    approach: bm25_score_perturbation
+    strength: mild
+    noise_sigma: 0.05
+    score_normalization: minmax_remaining_candidates
+    notes: Add small Gaussian noise to min-max normalised BM25 scores of all remaining candidates.
+
+  - id: score_noise_sigma0.15
+    approach: bm25_score_perturbation
+    strength: moderate
+    noise_sigma: 0.15
+    score_normalization: minmax_remaining_candidates
+    notes: Moderate Gaussian noise on min-max normalised remaining-candidate BM25 scores.
+
+  - id: score_noise_sigma0.30
+    approach: bm25_score_perturbation
+    strength: stronger
+    noise_sigma: 0.30
+    score_normalization: minmax_remaining_candidates
+    notes: Stronger Gaussian noise on min-max normalised remaining-candidate BM25 scores.
+
+selection_principles:
+  - Do not choose a configuration merely because it has the lowest sufficiency rate.
+  - Prefer a mechanism that changes the retrieved sentence set, not only within-step order.
+  - Prefer meaningful but not unrealistically severe degradation.
+  - Require a mixture of successful and unsuccessful trajectories.
+  - Keep ranking degradation separate from distractor injection.
+  - Preserve original BM25 scores separately from ranking scores.
+  - Freeze the recommended configuration before examining validation results.
+
+outputs:
+  root: outputs/expanded/ranking_degradation_pilot
+  reports_dir: reports

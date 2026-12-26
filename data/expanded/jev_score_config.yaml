@@ -1,0 +1,130 @@
+# Frozen Stream A JEV scoring configuration for Step 4.
+# Selected from repository evidence of the controller-integration JEV path.
+# Do not switch to Nano-JEV, MiniLM, NLI, Qwen, or a newer JEV alias.
+
+score_config_id: jev_stream_a_full_evidence_v1
+input_preparation_version: jev_full_accumulated_evidence_v1
+trajectory_config: data/expanded/trajectory_config.yaml
+trajectory_root: outputs/expanded/trajectories
+trajectory_manifest: outputs/expanded/trajectories/manifest.json
+latest_trajectory_validation: outputs/expanded/trajectories/ranking_degradation_validation.json
+step3_validation_snapshot: outputs/expanded/trajectories/validation.json
+
+data:
+  train_json: data/expanded/train.json
+  validation_json: data/expanded/validation.json
+  split_manifest: data/expanded/split_manifest.json
+  sealed_fresh_test: data/expanded/sealed/fresh_test.json
+
+splits:
+  - train
+  - validation
+
+conditions:
+  - normal
+  - distractor
+  - ranking_degraded
+
+expected_questions:
+  train: 1000
+  validation: 300
+
+ranking_degradation_version: ranking_degraded_score_noise_v1
+historical_ranking_degradation_version: ranking_degraded_topk_shuffle_v1
+historical_ranking_root: outputs/expanded/trajectories/historical/ranking_degraded_topk_shuffle_v1
+
+stream_a:
+  implementation: typesafe_jev
+  package: typesafe-sdk
+  local_or_api: external_api
+  # Previous controller-integration runs requested the alias jev-latest.
+  # Those responses resolved to jev-1.14.0. Current TypeSafe docs still map
+  # jev-latest to jev-1.14.0. Step 4 pins the versioned id so an alias move
+  # cannot silently change the selected model.
+  historical_requested_alias: jev-latest
+  model: jev-1.14.0
+  expected_response_model: jev-1.14.0
+  refuse_models_containing:
+    - nano
+  noul_question_name: sufficient
+  noul_instructions: Do the paragraphs state every fact needed to answer the question?
+  noul_true: each step from the question to its answer is stated in the paragraphs
+  noul_false: at least one step from the question to its answer is not stated in the paragraphs
+  score_field: noul
+  score_min: 0.0
+  score_max: 1.0
+  score_interpretation: >
+    TypeSafe documents the Noul value as the probability of a yes answer.
+    This project treats it as a JEV sufficiency score, not as an independently
+    calibrated probability on the expanded HotpotQA development set.
+  input_usd_per_million: 0.042
+  output_tokens_billed: false
+
+input_preparation:
+  # Retrieval already selected BM25 sentences. The selected JEV path did not
+  # apply a second sentence filter, packing scheme, or local truncation.
+  retrieval_sentence_selection: bm25_unseen_top_k
+  post_retrieval_sentence_selection: none
+  evidence_source: runtime.steps[].accumulated_evidence
+  evidence_construction: space_joined_accumulated_sentence_texts
+  state_fields:
+    - question
+    - paragraphs
+  local_truncation: false
+  max_evidence_chars: null
+  jev_default_context_tokens: 32000
+  include_gold_answer: false
+  include_gold_supporting_facts: false
+  include_sufficiency_label: false
+  include_retrieval_condition: false
+  include_ranking_noise: false
+
+thresholds:
+  # Frozen from previous validation-only JEV experiments on the 40-question
+  # prototype validation split. Not re-optimised on the expanded validation set.
+  raw_jev_original_f1: 0.40
+  raw_jev_diagnostic: 0.70
+  stream_a_only_controller: 0.60
+  dual_stream_controller: 0.55
+  # Sequential Stream A-only diagnostics use the later frozen raw-score cutoff.
+  primary_raw_score: 0.70
+  comparison_raw_score: 0.40
+
+cache:
+  root: outputs/expanded/jev_scores
+  historical_jev_cache: outputs/jev_eval/cache/jev/stream_a_jev_cache.json
+  reuse_historical_if_hash_and_model_match: true
+  checkpoint_every: 25
+  max_retries: 3
+  retry_backoff_sec: 1.5
+  concurrency: 4
+
+pilot:
+  n_questions: 20
+  n_bridge: 12
+  n_comparison: 8
+  split: train
+  # Same deterministic training sample used by the trajectory pilot.
+  reuse_trajectory_pilot_ids: true
+
+outputs:
+  root: outputs/expanded/jev_scores
+  reports_dir: reports
+  plots_dir: outputs/expanded/jev_scores/plots
+
+preservation:
+  prototype_files:
+    src/retriever.py: f822b41d4645a5b7b5374b32d521d214c8f108d57e3ce6affa3034a038832bfe
+    src/robustness.py: a9945ad3a088d0cc1caec9835da3f765a945905ab0cf056cfa7545216882a9d1
+    src/labels.py: b35666acc29ed3267306c1bb9a61205b74b8412b13fe4269c7f8ecd4c396b54a
+    src/trajectory_generator.py: ca420fa194f77ef9306b4729a0f903fcaaedd49d78c4659aa8480368b23ff856
+    scripts/generate_trajectories.py: 21a00ad012a6c4a2d09b1e1186b4299b17a96912ad5fe377740ff39a25d61af5
+    config.yaml: feb0fc7fb98e02c54f2e0082489c76176a6354f2c3aea846f6189a3b4574c14a
+    config_poc100.yaml: 81ec60fc884a56df2561d8885881981a539b603dec756794f35eeb49f464c6fb
+    outputs/trajectories/normal/trajectories.jsonl: 19fef9117083483dd8687b1e9e24e7fc3497b272b2ed64829510746b76e39372
+    outputs/trajectories/distractor/trajectories.jsonl: 846b9b16194fa7f666375f0b646fa7715cb766bef78ae1083bc718be427a41f7
+    outputs/trajectories/ranking_degraded/trajectories.jsonl: eba8c90de8dbe47e450e0cc1d77f87e26fdada5d2e0c976b4584c76175ffed09
+    data/hotpot_n100_seed42.gold.json: 3fcdb4fbc9487aadf8b5ca5619221e2420e489c63f60b03f02c430689b176da2
+    data/hotpot_n200_seed42.gold.json: 44b5ae02129d5e6d621024c373708f9fc3223e0c9f95df6d2f145a8b5aa05f0a
+    src/semantic_verifier.py: b9cfd6e28d948e4f7aa9d6aea5a7318650263a255d50d40d2b0c8864ec0f8088
+    tests/test_stream_a_jev.py: 836ee3cbd75571782c5bde6cf6adc61ed3eaef399e87dd6530f8b2911f89f6c5

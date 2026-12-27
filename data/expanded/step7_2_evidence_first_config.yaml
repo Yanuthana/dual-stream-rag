@@ -1,0 +1,199 @@
+# Step 7.2 — evidence sufficiency-first controller review.
+# This is a retrospective development analysis of existing Step 7 and 7.1
+# experiments. Validation outcomes from those steps are already known.
+# The sealed fresh-test split is not loaded.
+# These revised priorities and trade-offs were recorded before Step 7.2
+# comparison tables were generated.
+# Original Step 7 / 7.1 artifacts and the frozen controller are preserved.
+
+experiment_id: step7_2_evidence_first_v1
+schema_version: controller_schema_v1
+seed: 42
+retrospective_development_analysis: true
+independent_confirmation: false
+
+trajectory_config: data/expanded/trajectory_config.yaml
+trajectory_root: outputs/expanded/trajectories
+jev_score_root: outputs/expanded/jev_scores
+feature_root: outputs/expanded/stream_b_feasibility/features
+step7_config: data/expanded/step7_controller_config.yaml
+step7_1_config: data/expanded/step7_1_controller_config.yaml
+step7_outputs: outputs/expanded/step7_controller
+step7_1_outputs: outputs/expanded/step7_1_controller
+frozen_controller: outputs/expanded/final_controller
+split_manifest: data/expanded/split_manifest.json
+sealed_fresh_test: data/expanded/sealed/fresh_test.json
+
+allowed_splits:
+  - train
+  - validation
+
+conditions:
+  - normal
+  - distractor
+  - ranking_degraded
+
+expected_questions:
+  train: 1000
+  validation: 300
+
+retrieval:
+  max_loops: 6
+  top_k: 3
+
+selected_stream_b_features:
+  - entity_accum_unique_count
+  - n_unique_titles
+  - question_keyword_coverage
+  - bm25_mean_ratio_to_first
+
+# Bounded replay of existing saved models and rule configurations.
+# This is not a new hyperparameter search.
+thresholds:
+  dense_start: 0.05
+  dense_stop: 0.99
+  dense_step: 0.01
+
+operating_points:
+  rarely_stop_budget_exhaustion_rate: 0.80
+  rarely_stop_avg_steps: 5.50
+  cost_targets:
+    - 3.5
+    - 4.0
+    - 4.5
+    - 5.0
+  cost_tolerance: 0.10
+  evidence_targets:
+    - 0.60
+    - 0.65
+    - 0.70
+  evidence_match_tolerance: 0.01
+  preservation_targets:
+    - 0.90
+    - 0.95
+    - 0.98
+
+previous_selection:
+  rule: reliability_first_then_min_avg_steps
+  max_premature_stop_rate: 0.20
+  note: >
+    Among configurations satisfying a premature-stop rate of 20% or less,
+    Step 7.1 selected the configuration with the lowest average retrieval
+    steps. That rule can prefer a cheaper operating point even when a more
+    conservative existing threshold would collect more complete supporting
+    evidence.
+
+# Revised research priorities. Efficiency remains important, but it must not
+# be improved by sacrificing substantial recoverable supporting evidence.
+priorities:
+  primary: evidence_sufficiency
+  secondary: stopping_reliability
+  third: robustness
+  fourth: efficiency
+  principle: >
+    Collect sufficient supporting evidence first, avoid incorrect stopping
+    decisions second, and reduce unnecessary retrieval costs without
+    sacrificing reliability.
+
+metrics:
+  complete_evidence_at_termination: >
+    Percentage of trajectories ending with all required gold supporting
+    facts collected, including controller STOP, budget exhaustion, and
+    environment exhaustion.
+  supporting_fact_recall: >
+    Mean of retrieved required supporting facts divided by required
+    supporting facts at termination. coverage_ratio is the same quantity.
+  supporting_fact_precision: >
+    Retrieved annotated supporting-fact sentences divided by unique
+    retrieved sentences. HotpotQA annotations may omit genuinely useful
+    sentences, so a non-annotated sentence is not automatically irrelevant.
+  missing_supporting_facts: >
+    Mean number of required supporting facts still missing at termination.
+  insufficient_evidence_termination: >
+    Percentage of trajectories ending without complete supporting evidence,
+    including premature STOP and insufficient-evidence budget exhaustion.
+  recoverable_trajectory: >
+    A trajectory whose full six-step retrieval eventually collects every
+    required supporting fact.
+  achievable_evidence_preservation: >
+    Trajectories ending with complete evidence among recoverable
+    trajectories, divided by the number of recoverable trajectories.
+    The numerator is counted only inside the recoverable group.
+  recoverable_premature_stop: >
+    Controller STOP while supporting evidence is incomplete, on a
+    trajectory that later reaches complete evidence within the six-step
+    budget.
+  unrecoverable_retrieval_failure: >
+    Trajectory that never collects complete supporting evidence within
+    the six-step budget. A stopping controller cannot recover evidence
+    the retriever never finds.
+
+acceptable_tradeoffs:
+  evidence_sufficiency_margin: 0.010
+  supporting_fact_recall_margin: 0.010
+  preservation_margin: 0.010
+  recoverable_premature_stop_margin: 0.010
+  premature_stop_margin: 0.010
+  avg_retrieval_steps_margin: 0.10
+  worst_condition_sufficiency_margin: 0.030
+  extra_steps_justified_if_complete_evidence_gain: 0.010
+  note: >
+    An increase in average retrieval steps is acceptable when it produces
+    at least a 1.0 percentage-point gain in complete-evidence termination
+    or recoverable-evidence preservation. A controller that rarely issues
+    STOP is not treated as an adaptive success merely because it approaches
+    the full-budget evidence ceiling.
+
+selection:
+  analysis_type: retrospective_development_review
+  do_not_overwrite_frozen_controller: true
+  do_not_activate_revised_configuration: true
+  sealed_test_forbidden: true
+  exclude_rarely_stop_from_primary_recommendation: true
+  primary_rule: >
+    Among existing operating points that still issue STOP often enough to
+    remain adaptive, maximise complete-evidence termination. Break ties by
+    higher supporting-fact recall, lower recoverable premature-stop rate,
+    higher worst-condition evidence sufficiency, then fewer average
+    retrieval steps, then the simpler controller.
+  dual_stream_meaningful_evidence_gain: >
+    A dual-stream controller is treated as a meaningful evidence-collection
+    improvement over the equivalent JEV-only controller of the same
+    architecture only when Stream B improves complete-evidence termination,
+    supporting-fact recall, or recoverable-evidence preservation beyond the
+    practical margins, without obtaining that gain only by rarely issuing
+    STOP or by using a different architecture. Extra retrieval alone is not
+    attributed to Stream B. Matched-cost and matched-evidence comparisons
+    are required before claiming a Stream B advantage.
+  scenario_a: dual_stream_improves_evidence_collection
+  scenario_b: mixed_evidence_cost_tradeoff
+  scenario_c: no_meaningful_dual_stream_evidence_advantage
+  recommendation_status: pending_review_not_activated
+
+bootstrap:
+  iterations: 2000
+  seed: 42
+  group_by: question_id
+  note: >
+    All retrieval conditions belonging to the same question stay together
+    during resampling. Intervals are exploratory development findings.
+
+runtime:
+  reuse_step7_1_measurements: true
+  note: >
+    Controller overhead is taken from the saved Step 7.1 runtime table.
+    Live retrieval and JEV latency remain unmeasured until Step 8.
+
+outputs:
+  root: outputs/expanded/step7_2_evidence_first
+  reports_dir: reports
+  plots_dir: outputs/expanded/step7_2_evidence_first/plots
+  recommendation: outputs/expanded/step7_2_evidence_first/results/recommendation.json
+
+historical:
+  step7_report: reports/step7_controller_training_report.md
+  step7_1_report: reports/step7_1_controller_investigation_report.md
+  frozen_config: outputs/expanded/final_controller/final_controller_config.json
+  note: >
+    Step 7, Step 7.1, and frozen controller artifacts are preserved and
+    are not overwritten by Step 7.2.

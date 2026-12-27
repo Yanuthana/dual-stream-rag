@@ -1,0 +1,117 @@
+# Step 7 — dual-stream controller training, dataset-size experiments,
+# and validation-only threshold selection.
+# The sealed fresh-test split is not loaded. Reliability targets below were
+# frozen before any Step 7 threshold sweep was inspected.
+
+experiment_id: step7_controller_v1
+schema_version: controller_schema_v1
+model_version: step7_logistic_v1
+seed: 42
+subset_seeds:
+  - 42
+  - 43
+  - 44
+
+trajectory_config: data/expanded/trajectory_config.yaml
+trajectory_root: outputs/expanded/trajectories
+jev_score_root: outputs/expanded/jev_scores
+feature_root: outputs/expanded/stream_b_feasibility/features
+step6_feature_selection: outputs/expanded/stream_b_feasibility/results/phase7_feature_selection.json
+split_manifest: data/expanded/split_manifest.json
+sealed_fresh_test: data/expanded/sealed/fresh_test.json
+
+allowed_splits:
+  - train
+  - validation
+
+conditions:
+  - normal
+  - distractor
+  - ranking_degraded
+
+expected_questions:
+  train: 1000
+  validation: 300
+
+retrieval:
+  max_loops: 6
+  top_k: 3
+
+# Step 6 compact Stream B set. retrieval_step is a progress baseline, not a
+# Stream B feature. Prototype aliases and constant overlap features are excluded.
+selected_stream_b_features:
+  - entity_accum_unique_count
+  - n_unique_titles
+  - question_keyword_coverage
+  - bm25_mean_ratio_to_first
+
+entity_features:
+  - entity_accum_unique_count
+  - n_unique_titles
+
+relevance_features:
+  - question_keyword_coverage
+  - bm25_mean_ratio_to_first
+
+prototype_features:
+  - prototype_new_entity_count
+  - prototype_new_entity_ratio
+  - prototype_doc_overlap_ratio
+  - prototype_new_doc_count
+  - prototype_score_margin
+  - prototype_saturation_flag
+  - retrieval_step
+
+training:
+  model_type: logistic_regression
+  penalty: l2
+  C: 1.0
+  solver: lbfgs
+  max_iter: 2000
+  class_weight: balanced
+  question_equal_weights: true
+  scaler: standard
+  impute: median
+
+dataset_sizes:
+  - 100
+  - 200
+  - 400
+  - 600
+  - 800
+  - 1000
+
+thresholds:
+  grid_start: 0.10
+  grid_stop: 0.95
+  grid_step: 0.05
+  refine_step: 0.01
+  refine_radius: 0.05
+
+# Frozen before reviewing Step 7 threshold results.
+# Premature-stop rate uses all evaluated trajectories as the denominator.
+reliability:
+  max_premature_stop_rate: 0.20
+  selection_rule: reliability_first_then_min_avg_steps
+  fallback_rule: lowest_premature_stop_then_min_avg_steps
+  frozen_before_threshold_review: true
+
+bootstrap:
+  iterations: 400
+  seed: 42
+
+tree:
+  enabled: true
+  max_depth: 3
+  min_samples_leaf: 20
+
+outputs:
+  root: outputs/expanded/step7_controller
+  reports_dir: reports
+  plots_dir: outputs/expanded/step7_controller/plots
+
+historical:
+  prototype_controller: outputs/jev_eval/models/controller_normal_logistic_regression.json
+  prototype_meta: outputs/jev_eval/models/training_meta_normal_logistic_regression.json
+  prototype_results: outputs/jev_eval/results.json
+  note: Historical prototype results used a different split, trajectory cache, and F1-based threshold. They are not Step 7 validation results.

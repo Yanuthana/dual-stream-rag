@@ -1,0 +1,72 @@
+# Step 6 — full Stream B candidate feature generation and feasibility experiments.
+# This configuration does not train the final controller, retune JEV thresholds,
+# or load the sealed fresh-test split.
+
+feature_config_id: stream_b_feasibility_v1
+feature_family_version: stream_b_full_v1
+step5_feature_family_version: stream_b_v1
+seed: 42
+
+trajectory_config: data/expanded/trajectory_config.yaml
+trajectory_root: outputs/expanded/trajectories
+jev_score_root: outputs/expanded/jev_scores
+jev_score_config: data/expanded/jev_score_config.yaml
+
+data:
+  train_json: data/expanded/train.json
+  validation_json: data/expanded/validation.json
+  split_manifest: data/expanded/split_manifest.json
+  sealed_fresh_test: data/expanded/sealed/fresh_test.json
+
+allowed_splits:
+  - train
+  - validation
+
+conditions:
+  - normal
+  - distractor
+  - ranking_degraded
+
+expected_questions:
+  train: 1000
+  validation: 300
+
+spacy:
+  model: en_core_web_sm
+
+lexical:
+  redundancy_jaccard_threshold: 0.80
+
+progress:
+  rolling_window: 3
+  low_novelty_threshold: 0.20
+  low_entity_gain_threshold: 0.0
+  prototype_saturation_window: 2
+  prototype_saturation_threshold: 1.0
+
+bm25:
+  score_fields_in_order:
+    - original_bm25_scores
+    - bm25_scores
+  forbidden_score_fields:
+    - ranking_scores
+
+diagnostics:
+  # Frozen diagnostic JEV cutoffs from previous validation-only experiments.
+  # These are not re-optimised in Step 6.
+  high_jev_threshold: 0.70
+  comparison_jev_threshold: 0.40
+  logistic_max_iter: 1000
+  logistic_class_weight: balanced
+  bootstrap_iterations: 400
+  correlation_abs_threshold: 0.90
+
+outputs:
+  root: outputs/expanded/stream_b_feasibility
+  reports_dir: reports
+  plots_dir: outputs/expanded/stream_b_feasibility/plots
+
+preservation:
+  historical_stream_b: src/trajectory_features.py
+  step5_stream_b: src/stream_b_features.py
+  historical_controller: src/stopping_controller.py

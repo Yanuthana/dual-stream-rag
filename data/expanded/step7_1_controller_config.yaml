@@ -1,0 +1,163 @@
+# Step 7.1 — final controller architecture investigation.
+# The sealed fresh-test split is not loaded.
+# The model-selection procedure below was recorded before any Step 7.1
+# validation outcome was inspected.
+
+experiment_id: step7_1_controller_v1
+schema_version: controller_schema_v1
+model_version: step7_1_controller_v1
+seed: 42
+
+trajectory_config: data/expanded/trajectory_config.yaml
+trajectory_root: outputs/expanded/trajectories
+jev_score_root: outputs/expanded/jev_scores
+feature_root: outputs/expanded/stream_b_feasibility/features
+step6_feature_selection: outputs/expanded/stream_b_feasibility/results/phase7_feature_selection.json
+step7_config: data/expanded/step7_controller_config.yaml
+step7_outputs: outputs/expanded/step7_controller
+split_manifest: data/expanded/split_manifest.json
+sealed_fresh_test: data/expanded/sealed/fresh_test.json
+
+allowed_splits:
+  - train
+  - validation
+
+conditions:
+  - normal
+  - distractor
+  - ranking_degraded
+
+expected_questions:
+  train: 1000
+  validation: 300
+
+retrieval:
+  max_loops: 6
+  top_k: 3
+
+selected_stream_b_features:
+  - entity_accum_unique_count
+  - n_unique_titles
+  - question_keyword_coverage
+  - bm25_mean_ratio_to_first
+
+training:
+  model_type: logistic_regression
+  penalty: l2
+  C: 1.0
+  solver: lbfgs
+  max_iter: 2000
+  class_weight: balanced
+  question_equal_weights: true
+  scaler: standard
+  impute: median
+
+thresholds:
+  grid_start: 0.10
+  grid_stop: 0.95
+  grid_step: 0.05
+  refine_step: 0.01
+  refine_radius: 0.05
+  dense_start: 0.05
+  dense_stop: 0.99
+  dense_step: 0.01
+
+# Historical Step 7 reliability target. This remains the primary operating
+# constraint for final selection. Sensitivity analyses at 5/10/15% are
+# reported separately and are not used to rewrite the primary target.
+reliability:
+  max_premature_stop_rate: 0.20
+  sensitivity_targets:
+    - 0.05
+    - 0.10
+    - 0.15
+    - 0.20
+  selection_rule: reliability_first_then_min_avg_steps
+  fallback_rule: lowest_premature_stop_then_min_avg_steps
+  frozen_before_step7_1_results: true
+
+operating_points:
+  cost_targets:
+    - 3.5
+    - 4.0
+    - 4.5
+    - 5.0
+  cost_tolerance: 0.10
+  rarely_stop_budget_exhaustion_rate: 0.80
+  rarely_stop_avg_steps: 5.50
+
+pareto:
+  objectives:
+    premature_stop_rate: minimize
+    avg_retrieval_steps: minimize
+    evidence_sufficiency_at_termination: maximize
+  dominance: >
+    Point A dominates point B when A is no worse on all three objectives and
+    strictly better on at least one. Premature-stop rate and average steps are
+    minimized; evidence sufficiency at termination is maximized.
+
+tree_search:
+  max_depth: [2, 3, 4, 5]
+  min_samples_leaf: [20, 50, 100]
+  class_weight: [balanced, null]
+  cv_folds: 5
+  grouped_by: question_id
+  selection_split: train_grouped_cv
+  threshold_split: validation
+
+boosting:
+  enabled: true
+  max_depth: 3
+  max_iter: 50
+  learning_rate: 0.10
+  min_samples_leaf: 50
+  class_weight: balanced
+
+bootstrap:
+  iterations: 2000
+  seed: 42
+
+# Practical comparison margins frozen before Step 7.1 validation review.
+selection:
+  primary_reliability_target: 0.20
+  margins:
+    premature_stop_rate: 0.010
+    avg_retrieval_steps: 0.10
+    evidence_sufficiency_at_termination: 0.010
+    worst_condition_premature_stop_rate: 0.030
+  primary_objective: >
+    Meet the frozen 20% premature-stop constraint, then minimise average
+    retrieval steps, then prefer higher evidence sufficiency at termination,
+    then prefer the simpler controller.
+  dual_stream_meaningful_improvement: >
+    A dual-stream controller is treated as a meaningful improvement over the
+    equivalent JEV-only controller of the same architecture only when Stream B
+    improves premature-stop reliability or retrieval cost beyond the practical
+    margins, without a worst-condition premature-stop regression larger than
+    0.030, and without obtaining the reliability gain only by rarely issuing
+    STOP. Architecture, threshold, or extra retrieval cannot be attributed to
+    Stream B.
+  scenario_a: dual_stream_meaningful_improvement
+  scenario_b: mixed_tradeoff
+  scenario_c: no_meaningful_dual_stream_gain
+  default_demo_rule: >
+    If Scenario A holds, the default demonstration policy is the selected
+    dual-stream controller. Otherwise the default demonstration policy is the
+    more reliable and efficient supported configuration among the frozen
+    proposed dual-stream candidate and the frozen JEV-only reference, using
+    the primary objective above. Both remain selectable.
+
+runtime:
+  warmup: 20
+  repeats: 200
+  stream_b_sample_trajectories: 60
+
+outputs:
+  root: outputs/expanded/step7_1_controller
+  reports_dir: reports
+  plots_dir: outputs/expanded/step7_1_controller/plots
+  frozen_root: outputs/expanded/final_controller
+
+historical:
+  step7_report: reports/step7_controller_training_report.md
+  note: Step 7 artifacts are preserved and are not overwritten by Step 7.1.
